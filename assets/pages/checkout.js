@@ -27,7 +27,7 @@
       r: { no: "", msg: "", ok: false, busy: false },
       rv: { no: "", items: [], sku: "", rating: 0, comment: "", name: "", busy: false, err: "", done: false, msg: "" },
       regions: [
-        { id: "west_my", label: S.west_my.label, rate: `${KK.rm(S.west_my.firstKgSen)} first kg + ${KK.rm(S.west_my.addKgSen)}/kg · free from ${KK.rm0(S.freeWestThresholdSen)}` },
+        { id: "west_my", label: S.west_my.label, rate: `${KK.rm(S.west_my.firstKgSen)} first kg + ${KK.rm(S.west_my.addKgSen)}/kg · free from ${KK.rm0(S.freeWestThresholdSen)} (up to ${S.freeWestMaxKg || 15} kg)` },
         { id: "east_my", label: S.east_my.label, rate: `${KK.rm(S.east_my.firstKgSen)} first kg + ${KK.rm(S.east_my.addKgSen)}/kg` }
       ],
       init() {
@@ -129,6 +129,7 @@
           if (p) bits.push(...KK.optionLabels(p, l.options));
         }
         bits.push((l.turnaround === "express" ? "Express (+20%)" : "Standard") + " turnaround");
+        if (l.setup_fee_sen) bits.push("+" + KK.rm(l.setup_fee_sen) + " print setup");
         return bits.join(" · ");
       },
       validate() {

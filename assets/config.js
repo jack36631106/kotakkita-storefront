@@ -4,7 +4,7 @@
    ===================================================================== */
 window.STORE_CONFIG = {
   brand: "KotakKita",                     // KotakKita
-  tagline: "Corrugated mailer boxes, water-resistant paper mailer bags, FSC folding cartons & packing add-ons from 50 pcs",
+  tagline: "Plastic-free mailer boxes, rain-safe paper bags, FSC folding cartons & packing essentials — low upfront cost from 50 pcs",
   currency: "MYR",
   region: "MY",                           // expandable: SG / ID / TH
 
@@ -27,8 +27,13 @@ window.STORE_CONFIG = {
   shipping: {
     west_my: { label: "West Malaysia (Peninsular)", firstKgSen: 800, addKgSen: 200 },
     east_my: { label: "East Malaysia (Sabah, Sarawak, Labuan)", firstKgSen: 1800, addKgSen: 1000 },
-    freeWestThresholdSen: 30000           // free West MY shipping from RM 300
+    freeWestThresholdSen: 30000,          // free West MY shipping from RM 300 (up to 15 kg)
+    freeWestMaxKg: 15                     // excess weight above 15 kg billed at addKgSen/kg
   },
+
+  // Low-MOQ print setup & digital proof fee (applied per printed non-carton line below waiveQty; waived at 250+ pcs)
+  printSetupFeeSen: 2500,                 // RM 25.00
+  printSetupWaiveQty: 250,
 
   // Turnaround (working days in production before dispatch). Mirrored in server.mjs
   turnaround: {

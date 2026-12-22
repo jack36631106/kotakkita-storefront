@@ -66,13 +66,23 @@
   KK.fromSen = (p) => p.pricing_tiers[p.pricing_tiers.length - 1].unit_price_sen;
   KK.tierLabel = (t) => (t.max === null ? `${t.min}+` : `${t.min}–${t.max}`);
 
-  /* ---------- shipping (weight-based, grams) ---------- */
+  /* ---------- shipping (weight-based, grams; free West MY from RM 300 up to 15 kg) ---------- */
   KK.shippingSen = (region, grams, subtotalSen) => {
     if (!grams) return 0;
-    if (region === "west_my" && subtotalSen >= C.shipping.freeWestThresholdSen) return 0;
     const r = C.shipping[region] || C.shipping.west_my;
     const kg = Math.max(1, Math.ceil(grams / 1000));
+    if (region === "west_my" && subtotalSen >= C.shipping.freeWestThresholdSen) {
+      const cap = C.shipping.freeWestMaxKg || 15;
+      return kg > cap ? (kg - cap) * r.addKgSen : 0;
+    }
     return r.firstKgSen + (kg - 1) * r.addKgSen;
+  };
+
+  /* ---------- low-MOQ print setup fee (waived at 250+ pcs & on folding cartons) ---------- */
+  KK.setupSen = (p, qty, mode) => {
+    if (!p || !KK.isPrinted(mode) || p.printed_only) return 0;
+    if (qty >= (C.printSetupWaiveQty || 250)) return 0;
+    return C.printSetupFeeSen || 0;
   };
 
   /* ---------- reference numbers e.g. EP-261124-K8M4 ---------- */
@@ -109,9 +119,10 @@
       const options = KK.isPrinted(mode) ? KK.cleanOptions(p, it.options) : null;
       const turnaround = KK.turn(it.turnaround);
       const unit = KK.unitSen(p, qty, mode, options, turnaround);
-      subtotal += unit * qty;
+      const setup = KK.setupSen(p, qty, mode);
+      subtotal += unit * qty + setup;
       grams += p.weight_grams * qty;
-      return { ...it, mode, qty, options, turnaround, title: p.title, unit_price_sen: unit, line_sen: unit * qty };
+      return { ...it, mode, qty, options, turnaround, title: p.title, unit_price_sen: unit, setup_fee_sen: setup, line_sen: unit * qty + setup };
     }).filter(Boolean);
     return { lines, subtotal, grams };
   };
@@ -641,9 +652,9 @@
   KK.inkTextClass = (id) => ({ white: "ink-white-text", navy: "ink-navy-text", forest: "ink-forest-text", rust: "ink-rust-text" }[id] || "ink-dark-text");
 
   const I18N = {
-    en: { about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us", cta_sub: "Free West MY shipping from RM 300 · Plastic-free packaging · Mon–Fri 9am–6pm MYT" },
-    bm: { about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami", cta_sub: "Penghantaran percuma Semenanjung dari RM 300 · Bebas plastik · Isn–Jum 9pg–6ptg MYT" },
-    zh: { about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们", cta_sub: "西马满 RM 300 免运费 · 无塑环保包装 · 周一至五 9am–6pm MYT" }
+    en: { about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us", cta_sub: "Free West MY shipping from RM 300 (up to 15 kg) · Gang-run eco packaging · Mon–Fri 9am–6pm MYT" },
+    bm: { about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami", cta_sub: "Penghantaran percuma Semenanjung dari RM 300 (hingga 15 kg) · Bebas plastik · Isn–Jum 9pg–6ptg MYT" },
+    zh: { about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们", cta_sub: "西马满 RM 300 免运费 (限 15 kg) · 无塑环保拼版包装 · 周一至五 9am–6pm MYT" }
   };
   KK.t = (k) => {
     const lang = (window.Alpine && Alpine.store("lang") && Alpine.store("lang").code) || KK.load("kk_lang", "en");
@@ -954,7 +965,7 @@
       </div>
       <div class="border-b border-ink/10 bg-kraftlt px-5 py-3 text-[15px]">
         <template x-if="$store.cart.freeLeft > 0"><p>Add <b x-text="KK.rm($store.cart.freeLeft)"></b> more for <b>free West Malaysia shipping</b></p></template>
-        <template x-if="$store.cart.freeLeft === 0"><p class="font-semibold">You've unlocked free West Malaysia shipping</p></template>
+        <template x-if="$store.cart.freeLeft === 0"><p class="font-semibold">Free West MY shipping unlocked (up to 15 kg)</p></template>
         <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-stamp transition-all" :style="'width:'+$store.cart.freePct+'%'"></div></div>
       </div>
       <div class="flex-1 overflow-y-auto px-5 py-3">
@@ -964,7 +975,7 @@
             <div class="img-well h-16 w-20 shrink-0 overflow-hidden rounded-lg" x-html="KK.productPic(KK.product(l.sku), l.demo_logo)"></div>
             <div class="min-w-0 flex-1">
               <div class="flex justify-between gap-2"><p class="font-semibold leading-tight" x-text="l.title"></p><p class="whitespace-nowrap font-semibold" x-text="KK.rm(l.line_sen)"></p></div>
-              <p class="text-[13px] text-ink/60" x-text="(KK.isPrinted(l.mode) ? 'Printed · ' + KK.inkLabel(l.ink) + (KK.optionLabels(KK.product(l.sku), l.options).length ? ' · ' + KK.optionLabels(KK.product(l.sku), l.options).join(' · ') : '') : 'Plain stock') + (l.turnaround==='express' ? ' · Express' : '') + ' · ' + KK.rm(l.unit_price_sen) + '/pc'"></p>
+              <p class="text-[13px] text-ink/60" x-text="(KK.isPrinted(l.mode) ? 'Printed · ' + KK.inkLabel(l.ink) + (KK.optionLabels(KK.product(l.sku), l.options).length ? ' · ' + KK.optionLabels(KK.product(l.sku), l.options).join(' · ') : '') + (l.setup_fee_sen ? ' · +' + KK.rm(l.setup_fee_sen) + ' setup' : '') : 'Plain stock') + (l.turnaround==='express' ? ' · Express' : '') + ' · ' + KK.rm(l.unit_price_sen) + '/pc'"></p>
               <div class="mt-2 flex items-center gap-2">
                 <input type="number" inputmode="numeric" class="h-10 w-24 rounded-lg border border-ink/20 px-2 text-base" :min="KK.product(l.sku).moq" :step="KK.product(l.sku).moq < 10 ? 1 : 10" :value="l.qty" @change="$store.cart.setQty(l.key, $event.target.value)" :aria-label="'Quantity for '+l.title">
                 <span class="text-[13px] text-ink/50" x-text="'MOQ '+KK.product(l.sku).moq"></span>

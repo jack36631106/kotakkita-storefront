@@ -28,7 +28,7 @@ window.CATALOG = [
     inner_dimensions_mm: "150x110x50", outer_dimensions_mm: "156x114x53",
     material_spec: "250 gsm natural brown kraft E-Flute corrugated — plain stock default, optional logo print upgrade",
     flute: "E-Flute", gsm: 250, weight_grams: 65, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 50, benchmark_moq_qty: 500, benchmark_unit_sen: 140,
+    print_surcharge_sen: 55, benchmark_moq_qty: 500, benchmark_unit_sen: 185,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250" },
@@ -36,9 +36,10 @@ window.CATALOG = [
       { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 160 },
-      { min: 100, max: 249, unit_price_sen: 130 },
-      { min: 250, max: null, unit_price_sen: 105 }
+      { min: 50, max: 99, unit_price_sen: 135 },
+      { min: 100, max: 249, unit_price_sen: 115 },
+      { min: 250, max: 499, unit_price_sen: 95 },
+      { min: 500, max: null, unit_price_sen: 82 }
     ],
     dieline_url: "dielines/MB-XS.pdf"
   },
@@ -51,7 +52,7 @@ window.CATALOG = [
     inner_dimensions_mm: "200x150x60", outer_dimensions_mm: "206x154x63",
     material_spec: "250 gsm natural brown kraft E-Flute corrugated — plain stock default, optional logo print upgrade",
     flute: "E-Flute", gsm: 250, weight_grams: 95, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 55, benchmark_moq_qty: 500, benchmark_unit_sen: 195,
+    print_surcharge_sen: 60, benchmark_moq_qty: 500, benchmark_unit_sen: 240,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250" },
@@ -59,9 +60,10 @@ window.CATALOG = [
       { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 220 },
-      { min: 100, max: 249, unit_price_sen: 180 },
-      { min: 250, max: null, unit_price_sen: 145 }
+      { min: 50, max: 99, unit_price_sen: 175 },
+      { min: 100, max: 249, unit_price_sen: 150 },
+      { min: 250, max: 499, unit_price_sen: 125 },
+      { min: 500, max: null, unit_price_sen: 110 }
     ],
     dieline_url: "dielines/MB-S.pdf"
   },
@@ -74,7 +76,7 @@ window.CATALOG = [
     inner_dimensions_mm: "250x200x80", outer_dimensions_mm: "256x204x83",
     material_spec: "250 gsm natural brown kraft E-Flute corrugated — plain stock default, optional logo print upgrade",
     flute: "E-Flute", gsm: 250, weight_grams: 140, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 65, benchmark_moq_qty: 500, benchmark_unit_sen: 250,
+    print_surcharge_sen: 70, benchmark_moq_qty: 500, benchmark_unit_sen: 320,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250" },
@@ -82,9 +84,10 @@ window.CATALOG = [
       { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 290 },
-      { min: 100, max: 249, unit_price_sen: 235 },
-      { min: 250, max: null, unit_price_sen: 195 }
+      { min: 50, max: 99, unit_price_sen: 225 },
+      { min: 100, max: 249, unit_price_sen: 195 },
+      { min: 250, max: 499, unit_price_sen: 165 },
+      { min: 500, max: null, unit_price_sen: 145 }
     ],
     dieline_url: "dielines/MB-M.pdf"
   },
@@ -97,16 +100,17 @@ window.CATALOG = [
     inner_dimensions_mm: "300x220x100", outer_dimensions_mm: "307x225x104",
     material_spec: "300 gsm heavy B-Flute natural brown kraft — extra crush resistance, optional logo print upgrade",
     flute: "B-Flute", gsm: 300, weight_grams: 210, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 80, benchmark_moq_qty: 500, benchmark_unit_sen: 340,
+    print_surcharge_sen: 85, benchmark_moq_qty: 500, benchmark_unit_sen: 420,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-300" },
       { type: "Heavy B-Flute", doc: "Edge-crush tested corrugated specification", ref: "KK-ECT-B300" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 390 },
-      { min: 100, max: 249, unit_price_sen: 320 },
-      { min: 250, max: null, unit_price_sen: 265 }
+      { min: 50, max: 99, unit_price_sen: 315 },
+      { min: 100, max: 249, unit_price_sen: 275 },
+      { min: 250, max: 499, unit_price_sen: 235 },
+      { min: 500, max: null, unit_price_sen: 205 }
     ],
     dieline_url: "dielines/MB-L.pdf"
   },
@@ -119,16 +123,17 @@ window.CATALOG = [
     inner_dimensions_mm: "360x280x120", outer_dimensions_mm: "367x285x124",
     material_spec: "300 gsm heavy B-Flute natural brown kraft — plain stock default, optional logo print upgrade",
     flute: "B-Flute", gsm: 300, weight_grams: 290, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 95, benchmark_moq_qty: 500, benchmark_unit_sen: 430,
+    print_surcharge_sen: 100, benchmark_moq_qty: 500, benchmark_unit_sen: 520,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-300" },
       { type: "Heavy B-Flute", doc: "Edge-crush tested corrugated specification", ref: "KK-ECT-B300" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 490 },
-      { min: 100, max: 249, unit_price_sen: 410 },
-      { min: 250, max: null, unit_price_sen: 345 }
+      { min: 50, max: 99, unit_price_sen: 410 },
+      { min: 100, max: 249, unit_price_sen: 360 },
+      { min: 250, max: 499, unit_price_sen: 310 },
+      { min: 500, max: null, unit_price_sen: 275 }
     ],
     dieline_url: "dielines/MB-XL.pdf"
   },
@@ -146,16 +151,17 @@ window.CATALOG = [
     inner_dimensions_mm: "220x320 mm", outer_dimensions_mm: "220x320 mm (+50 mm seal flap)",
     material_spec: "160 gsm recycled kraft + eco plant-wax water-resistant coating, peel-and-seal + tear strip",
     flute: "—", gsm: 160, weight_grams: 28, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 35, benchmark_moq_qty: 1000, benchmark_unit_sen: 60,
+    print_surcharge_sen: 35, benchmark_moq_qty: 1000, benchmark_unit_sen: 75,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Water-Resistant Barrier", doc: "Plant-wax moisture barrier spec (rain-safe transit)", ref: "KK-WR-160" },
       { type: "100% Plastic-Free", doc: "Recycled kraft fibre, zero poly film", ref: "KK-PLF-BAG" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 85 },
-      { min: 100, max: 249, unit_price_sen: 68 },
-      { min: 250, max: null, unit_price_sen: 55 }
+      { min: 50, max: 99, unit_price_sen: 75 },
+      { min: 100, max: 249, unit_price_sen: 62 },
+      { min: 250, max: 499, unit_price_sen: 52 },
+      { min: 500, max: null, unit_price_sen: 45 }
     ],
     dieline_url: "dielines/PM-S.pdf"
   },
@@ -168,16 +174,17 @@ window.CATALOG = [
     inner_dimensions_mm: "280x380 mm", outer_dimensions_mm: "280x380 mm (+60 mm seal flap)",
     material_spec: "180 gsm thickened kraft/recycled paper + aqueous water-resistant coating (tear-resistant)",
     flute: "—", gsm: 180, weight_grams: 42, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 40, benchmark_moq_qty: 1000, benchmark_unit_sen: 80,
+    print_surcharge_sen: 40, benchmark_moq_qty: 1000, benchmark_unit_sen: 95,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "KK-WR-180" },
       { type: "Recycled Kraft", doc: "180 gsm high-tear kraft paper mill sheet", ref: "KK-RCY-180" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 115 },
-      { min: 100, max: 249, unit_price_sen: 92 },
-      { min: 250, max: null, unit_price_sen: 75 }
+      { min: 50, max: 99, unit_price_sen: 98 },
+      { min: 100, max: 249, unit_price_sen: 82 },
+      { min: 250, max: 499, unit_price_sen: 68 },
+      { min: 500, max: null, unit_price_sen: 59 }
     ],
     dieline_url: "dielines/PM-M.pdf"
   },
@@ -190,16 +197,17 @@ window.CATALOG = [
     inner_dimensions_mm: "350x450x80 mm", outer_dimensions_mm: "350x450x80 mm",
     material_spec: "200 gsm double-ply heavy recycled kraft + water-resistant coating + 80 mm expandable gusset",
     flute: "—", gsm: 200, weight_grams: 64, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 50, benchmark_moq_qty: 1000, benchmark_unit_sen: 110,
+    print_surcharge_sen: 50, benchmark_moq_qty: 1000, benchmark_unit_sen: 130,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Extra-Thick 200gsm", doc: "Double-ply tear-resistant kraft spec", ref: "KK-HD-200" },
       { type: "Water-Resistant Barrier", doc: "Moisture-shielded outer coating", ref: "KK-WR-200" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 155 },
-      { min: 100, max: 249, unit_price_sen: 125 },
-      { min: 250, max: null, unit_price_sen: 102 }
+      { min: 50, max: 99, unit_price_sen: 135 },
+      { min: 100, max: 249, unit_price_sen: 115 },
+      { min: 250, max: 499, unit_price_sen: 95 },
+      { min: 500, max: null, unit_price_sen: 82 }
     ],
     dieline_url: "dielines/PM-L.pdf"
   },
@@ -217,16 +225,17 @@ window.CATALOG = [
     inner_dimensions_mm: "45x45x115", outer_dimensions_mm: "47x47x117",
     material_spec: "350 gsm smooth FSC paperboard + full-color CMYK print + water-based matte/satin varnish",
     flute: "—", gsm: 350, weight_grams: 18, moq: 100, supports_custom: true, printed_only: true,
-    print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 120,
+    print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 190,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Certified Board", doc: "350 gsm FSC-certified virgin folding board", ref: "KK-FSC-350" },
       { type: "Water-Based Varnish", doc: "Aqueous protective coating (zero plastic film)", ref: "KK-AQ-VAR" }
     ],
     pricing_tiers: [
-      { min: 100, max: 249, unit_price_sen: 185 },
-      { min: 250, max: 499, unit_price_sen: 135 },
-      { min: 500, max: null, unit_price_sen: 98 }
+      { min: 100, max: 249, unit_price_sen: 260 },
+      { min: 250, max: 499, unit_price_sen: 190 },
+      { min: 500, max: 999, unit_price_sen: 135 },
+      { min: 1000, max: null, unit_price_sen: 105 }
     ],
     dieline_url: "dielines/FC-COS.pdf"
   },
@@ -239,16 +248,17 @@ window.CATALOG = [
     inner_dimensions_mm: "70x70x120", outer_dimensions_mm: "72x72x122",
     material_spec: "350 gsm smooth FSC paperboard + full-color CMYK print + water-based protective varnish",
     flute: "—", gsm: 350, weight_grams: 26, moq: 100, supports_custom: true, printed_only: true,
-    print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 150,
+    print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 230,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Certified Board", doc: "350 gsm FSC-certified virgin folding board", ref: "KK-FSC-350" },
       { type: "Water-Based Varnish", doc: "Aqueous protective coating (zero plastic film)", ref: "KK-AQ-VAR" }
     ],
     pricing_tiers: [
-      { min: 100, max: 249, unit_price_sen: 225 },
-      { min: 250, max: 499, unit_price_sen: 165 },
-      { min: 500, max: null, unit_price_sen: 120 }
+      { min: 100, max: 249, unit_price_sen: 310 },
+      { min: 250, max: 499, unit_price_sen: 225 },
+      { min: 500, max: 999, unit_price_sen: 165 },
+      { min: 1000, max: null, unit_price_sen: 128 }
     ],
     dieline_url: "dielines/FC-SUP.pdf"
   },
@@ -261,16 +271,17 @@ window.CATALOG = [
     inner_dimensions_mm: "120x80x160", outer_dimensions_mm: "122x82x162",
     material_spec: "350 gsm food-safe FSC paperboard + full-color CMYK print + water-based satin coating",
     flute: "—", gsm: 350, weight_grams: 45, moq: 100, supports_custom: true, printed_only: true,
-    print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 195,
+    print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 295,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Food-Grade FSC", doc: "Virgin food-contact FSC board certificate", ref: "KK-FSC-FOOD" },
       { type: "Soy / Water Ink", doc: "Low-migration food packaging ink spec", ref: "KK-INK-FOOD" }
     ],
     pricing_tiers: [
-      { min: 100, max: 249, unit_price_sen: 295 },
-      { min: 250, max: 499, unit_price_sen: 225 },
-      { min: 500, max: null, unit_price_sen: 170 }
+      { min: 100, max: 249, unit_price_sen: 380 },
+      { min: 250, max: 499, unit_price_sen: 280 },
+      { min: 500, max: 999, unit_price_sen: 210 },
+      { min: 1000, max: null, unit_price_sen: 165 }
     ],
     dieline_url: "dielines/FC-FOD.pdf"
   },
@@ -288,38 +299,38 @@ window.CATALOG = [
     inner_dimensions_mm: "48 mm × 50 m", outer_dimensions_mm: "48 mm × 50 m",
     material_spec: "80 gsm natural kraft paper + natural rubber/starch adhesive (zero plastic OPP)",
     flute: "—", gsm: 80, weight_grams: 240, moq: 5, supports_custom: false, printed_only: false,
-    print_surcharge_sen: 0, benchmark_moq_qty: 36, benchmark_unit_sen: 650,
+    print_surcharge_sen: 0, benchmark_moq_qty: 36, benchmark_unit_sen: 850,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "100% Plastic-Free", doc: "Unbleached kraft paper tape without OPP film", ref: "KK-TP-48" },
       { type: "Recyclable with Box", doc: "Repulpable adhesive specification", ref: "KK-RCY-TP" }
     ],
     pricing_tiers: [
-      { min: 5, max: 9, unit_price_sen: 690 },
-      { min: 10, max: 24, unit_price_sen: 590 },
-      { min: 25, max: null, unit_price_sen: 490 }
+      { min: 5, max: 9, unit_price_sen: 650 },
+      { min: 10, max: 24, unit_price_sen: 550 },
+      { min: 25, max: null, unit_price_sen: 460 }
     ],
     dieline_url: "dielines/AC-TAPE.pdf"
   },
   {
     sku: "AC-FILL", tier: "addon", touchpoint: 4, family: "filler_paper", rollout_phase: "P0",
     shape: "honeycomb", surface: "kraft", added_on: "2026-12-01",
-    title: "Kraft Cushioning Filler Paper 30 cm × 30 m", category: "accessory",
+    title: "Kraft Cushioning Filler Paper 38 cm × 50 m", category: "accessory",
     industries: ["beauty", "electronics", "food", "supplements", "accessories"],
     fits_guide: "Expandable 3D honeycomb kraft filler paper — protects glass jars & gadgets without bubble wrap",
-    inner_dimensions_mm: "300 mm × 30 m roll", outer_dimensions_mm: "300 mm × 30 m roll",
-    material_spec: "80 gsm die-cut expandable kraft cushioning paper (stretches 1.6× up to 48 m)",
-    flute: "—", gsm: 80, weight_grams: 720, moq: 1, supports_custom: false, printed_only: false,
-    print_surcharge_sen: 0, benchmark_moq_qty: 20, benchmark_unit_sen: 1800,
+    inner_dimensions_mm: "380 mm × 50 m roll", outer_dimensions_mm: "380 mm × 50 m roll",
+    material_spec: "80 gsm die-cut expandable kraft cushioning paper (stretches 1.6× up to 80 m)",
+    flute: "—", gsm: 80, weight_grams: 1350, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 20, benchmark_unit_sen: 2200,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Replaces Bubble Wrap", doc: "100% kraft 3D honeycomb protective wrap", ref: "KK-FILL-80" },
       { type: "Recyclable", doc: "Single-stream paper recycling compatible", ref: "KK-RCY-KR" }
     ],
     pricing_tiers: [
-      { min: 1, max: 4, unit_price_sen: 2100 },
-      { min: 5, max: 9, unit_price_sen: 1850 },
-      { min: 10, max: null, unit_price_sen: 1590 }
+      { min: 1, max: 4, unit_price_sen: 1690 },
+      { min: 5, max: 9, unit_price_sen: 1490 },
+      { min: 10, max: null, unit_price_sen: 1290 }
     ],
     dieline_url: "dielines/AC-FILL.pdf"
   },
@@ -331,16 +342,16 @@ window.CATALOG = [
     fits_guide: "Ready-made eco seal stickers for mailer boxes & wrap — grab plain/stock or add your logo",
     inner_dimensions_mm: "50x50 mm", outer_dimensions_mm: "50x50 mm",
     material_spec: "90 gsm uncoated kraft paper sticker + water-based acrylic adhesive (zero vinyl)",
-    flute: "—", gsm: 90, weight_grams: 1, moq: 100, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 8, benchmark_moq_qty: 1000, benchmark_unit_sen: 12,
+    flute: "—", gsm: 90, weight_grams: 1, moq: 250, supports_custom: true, printed_only: false,
+    print_surcharge_sen: 8, benchmark_moq_qty: 1000, benchmark_unit_sen: 16,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Uncoated Kraft", doc: "Paper facestock without BOPP plastic film", ref: "KK-STKR-90" }
     ],
     pricing_tiers: [
-      { min: 100, max: 249, unit_price_sen: 18 },
       { min: 250, max: 499, unit_price_sen: 14 },
-      { min: 500, max: null, unit_price_sen: 10 }
+      { min: 500, max: 999, unit_price_sen: 11 },
+      { min: 1000, max: null, unit_price_sen: 8 }
     ],
     dieline_url: "dielines/AC-STKR.pdf"
   },
@@ -352,16 +363,16 @@ window.CATALOG = [
     fits_guide: "Ready-made thank-you inserts for Mailer Boxes & Bags — add in 1 click or print custom notes",
     inner_dimensions_mm: "148x105 mm", outer_dimensions_mm: "148x105 mm",
     material_spec: "300 gsm uncoated FSC recycled card — writable & 100% plastic-free",
-    flute: "—", gsm: 300, weight_grams: 5, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 20, benchmark_moq_qty: 1000, benchmark_unit_sen: 30,
+    flute: "—", gsm: 300, weight_grams: 5, moq: 100, supports_custom: true, printed_only: false,
+    print_surcharge_sen: 20, benchmark_moq_qty: 1000, benchmark_unit_sen: 38,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Recycled", doc: "300 gsm recycled uncoated card mill sheet", ref: "KK-CARD-300" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 45 },
-      { min: 100, max: 249, unit_price_sen: 35 },
-      { min: 250, max: null, unit_price_sen: 26 }
+      { min: 100, max: 249, unit_price_sen: 38 },
+      { min: 250, max: 499, unit_price_sen: 28 },
+      { min: 500, max: null, unit_price_sen: 22 }
     ],
     dieline_url: "dielines/AC-CARD.pdf"
   },
@@ -378,16 +389,17 @@ window.CATALOG = [
     inner_dimensions_mm: "200x150x60", outer_dimensions_mm: "206x154x63",
     material_spec: "250 gsm white-top E-Flute corrugated — uncoated matte finish, optional custom logo print",
     flute: "E-Flute", gsm: 250, weight_grams: 95, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 55, benchmark_moq_qty: 500, benchmark_unit_sen: 210,
+    print_surcharge_sen: 60, benchmark_moq_qty: 500, benchmark_unit_sen: 260,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
       { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "KK-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 240 },
-      { min: 100, max: 249, unit_price_sen: 195 },
-      { min: 250, max: null, unit_price_sen: 160 }
+      { min: 50, max: 99, unit_price_sen: 195 },
+      { min: 100, max: 249, unit_price_sen: 168 },
+      { min: 250, max: 499, unit_price_sen: 142 },
+      { min: 500, max: null, unit_price_sen: 125 }
     ],
     dieline_url: "dielines/MB-S.pdf"
   },
@@ -400,16 +412,17 @@ window.CATALOG = [
     inner_dimensions_mm: "250x200x80", outer_dimensions_mm: "256x204x83",
     material_spec: "250 gsm white-top E-Flute corrugated — uncoated matte finish, optional custom logo print",
     flute: "E-Flute", gsm: 250, weight_grams: 140, moq: 50, supports_custom: true, printed_only: false,
-    print_surcharge_sen: 65, benchmark_moq_qty: 500, benchmark_unit_sen: 270,
+    print_surcharge_sen: 70, benchmark_moq_qty: 500, benchmark_unit_sen: 350,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
       { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
-      { min: 50, max: 99, unit_price_sen: 310 },
-      { min: 100, max: 249, unit_price_sen: 255 },
-      { min: 250, max: null, unit_price_sen: 210 }
+      { min: 50, max: 99, unit_price_sen: 250 },
+      { min: 100, max: 249, unit_price_sen: 215 },
+      { min: 250, max: 499, unit_price_sen: 185 },
+      { min: 500, max: null, unit_price_sen: 162 }
     ],
     dieline_url: "dielines/MB-M.pdf"
   },
@@ -432,9 +445,9 @@ window.CATALOG = [
       { type: "BPA-Free Paper", doc: "Uncoated paper thermal label specification", ref: "KK-LBL-100", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
-      { min: 1, max: 4, unit_price_sen: 1590 },
-      { min: 5, max: 9, unit_price_sen: 1390 },
-      { min: 10, max: null, unit_price_sen: 1190 }
+      { min: 1, max: 4, unit_price_sen: 1290 },
+      { min: 5, max: 9, unit_price_sen: 1120 },
+      { min: 10, max: null, unit_price_sen: 980 }
     ],
     dieline_url: "dielines/AC-STKR.pdf"
   },
@@ -468,18 +481,18 @@ window.CATALOG = [
     shape: "mailer", surface: "kraft", added_on: "2026-12-15",
     title: "Beauty & Gift Launch Bundle (50 Parcels)", category: "bundle",
     industries: ["beauty", "accessories", "supplements", "food"],
-    fits_guide: "All-in-one pack: 50 × Mailer Box S + 1 × Kraft Tape + 1 × Honeycomb Roll + 100 × Seal Stickers + 50 × Thank-You Cards",
+    fits_guide: "All-in-one pack: 50 × Mailer Box S + 5 × Kraft Tape + 1 × Honeycomb Roll (38cm×50m) + 250 × Seal Stickers + 100 × Thank-You Cards",
     inner_dimensions_mm: "200x150x60", outer_dimensions_mm: "Bundle pack (5 items)",
     material_spec: "100% plastic-free mono-material parcel bundle — ships flat in 2–3 working days",
-    flute: "E-Flute", gsm: 250, weight_grams: 6060, moq: 1, supports_custom: false, printed_only: false,
-    print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 16500,
+    flute: "E-Flute", gsm: 250, weight_grams: 8050, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 21000,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "100% Plastic-Free", doc: "Matched recyclable box, tape, filler & seal kit", ref: "KK-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
-      { min: 1, max: 2, unit_price_sen: 15900 },
-      { min: 3, max: null, unit_price_sen: 14500 }
+      { min: 1, max: 2, unit_price_sen: 18900 },
+      { min: 3, max: null, unit_price_sen: 17500 }
     ],
     dieline_url: "dielines/MB-S.pdf"
   },
@@ -488,18 +501,18 @@ window.CATALOG = [
     shape: "mailerbag", surface: "kraft", added_on: "2026-12-15",
     title: "Apparel Rain-Safe Bundle (50 Parcels)", category: "bundle",
     industries: ["apparel", "accessories"],
-    fits_guide: "Ready-to-ship clothing bundle: 50 × Water-Resistant Mailer Bag M + 100 × Eco Seal Stickers + 50 × Thank-You Cards",
+    fits_guide: "Ready-to-ship clothing bundle: 50 × Water-Resistant Mailer Bag M + 250 × Eco Seal Stickers + 100 × Thank-You Cards",
     inner_dimensions_mm: "280x380 mm", outer_dimensions_mm: "Bundle pack (3 items)",
     material_spec: "180 gsm rain-safe kraft mailer bags + uncoated paper stickers & FSC recycled thank-you cards",
-    flute: "—", gsm: 180, weight_grams: 2450, moq: 1, supports_custom: false, printed_only: false,
-    print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 9500,
+    flute: "—", gsm: 180, weight_grams: 2850, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 12200,
     supplier_doc_verified: true,
     eco_badges: [
       { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "KK-WR-180", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
     ],
     pricing_tiers: [
-      { min: 1, max: 2, unit_price_sen: 8900 },
-      { min: 3, max: null, unit_price_sen: 7900 }
+      { min: 1, max: 2, unit_price_sen: 10900 },
+      { min: 3, max: null, unit_price_sen: 9900 }
     ],
     dieline_url: "dielines/PM-M.pdf"
   }
@@ -666,6 +679,15 @@ window.PLATFORM_ADDONS = [
     description: "+RM 15.00 / order — converts low-res Canva PNGs or screenshots into print-ready vectors before proof."
   },
   {
+    code: "ADDON-SETUP",
+    title: "Low-MOQ Print Setup & Digital Proof Fee (waived at 250+ pcs)",
+    charge_type: "per_order",
+    amount_sen: 2500,
+    pct: 0,
+    benchmark_source: "Malaysia digital short-run pre-press setup & proof handling",
+    description: "RM 25.00 / printed item line under 250 pcs (free for 250+ pcs, plain stock, and FSC Folding Cartons where CMYK setup is included)."
+  },
+  {
     code: "ADDON-EXPRESS",
     title: "Express Production Turnaround (2–3 Working Days)",
     charge_type: "percent",
@@ -765,7 +787,7 @@ window.PRODUCT_GROUPS = [
     bespoke: [],
     items: [
       { code: "AC-TAPE", label: "Kraft Paper Packing Tape (48 mm × 50 m)", href: "products.html#ac-tape" },
-      { code: "AC-FILL", label: "Kraft Cushioning Filler Paper (30 cm × 30 m)", href: "products.html#ac-fill" },
+      { code: "AC-FILL", label: "Kraft Cushioning Filler Paper (38 cm × 50 m)", href: "products.html#ac-fill" },
       { code: "AC-STKR", label: "Eco Kraft Seal Stickers (50 mm)", href: "products.html#ac-stkr" },
       { code: "AC-CARD", label: "FSC Recycled Thank-You Cards (A6)", href: "products.html#ac-card" },
       { code: "AC-LBL", label: "Thermal Waybill Labels A6 (500/roll)", href: "products.html#ac-lbl" }

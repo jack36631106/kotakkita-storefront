@@ -267,7 +267,7 @@
               </tbody>
             </table>
           </div>
-          <p class="mt-1 text-[13px] text-ink/60" x-show="p && printed" x-text="'Printing adds ' + KK.rm(p ? p.print_surcharge_sen : 0) + '/pc over base stock' + (optionsExtra ? ', options add ' + KK.rm(optionsExtra) + '/pc' : '') + '.'"></p>
+          <p class="mt-1 text-[13px] text-ink/60" x-show="p && printed" x-text="'Printing adds ' + KK.rm(p ? p.print_surcharge_sen : 0) + '/pc over base stock' + (optionsExtra ? ', options add ' + KK.rm(optionsExtra) + '/pc' : '') + (setup ? ', plus ' + KK.rm(setup) + ' setup & digital proof fee (free at ' + (STORE_CONFIG.printSetupWaiveQty || 250) + '+ pcs).' : (p && !p.printed_only ? ' (setup fee waived at ' + (STORE_CONFIG.printSetupWaiveQty || 250) + '+ pcs!).' : '.'))"></p>
 
           <!-- total -->
           <div class="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-ink/15 pt-4">

@@ -36,8 +36,11 @@ if (!hasProducts) {
 const SHIPPING = {
   west_my: { firstKgSen: 800, addKgSen: 200 },
   east_my: { firstKgSen: 1800, addKgSen: 1000 },
-  freeWestThresholdSen: 30000
+  freeWestThresholdSen: 30000,
+  freeWestMaxKg: 15
 };
+const PRINT_SETUP_FEE_SEN = 2500;
+const PRINT_SETUP_WAIVE_QTY = 250;
 const TURNAROUND = {
   standard: { printedDays: 7, plainDays: 2, pct: 0 },
   express: { printedDays: 3, plainDays: 1, pct: 20 }
@@ -100,9 +103,11 @@ function addWorkdaysMY(days) {
 
 function shippingSen(region, grams, subtotalSen) {
   if (!grams) return 0;
-  if (region === "west_my" && subtotalSen >= SHIPPING.freeWestThresholdSen) return 0;
   const r = SHIPPING[region] || SHIPPING.west_my;
   const kg = Math.max(1, Math.ceil(grams / 1000));
+  if (region === "west_my" && subtotalSen >= SHIPPING.freeWestThresholdSen) {
+    return kg > SHIPPING.freeWestMaxKg ? (kg - SHIPPING.freeWestMaxKg) * r.addKgSen : 0;
+  }
   return r.firstKgSen + (kg - 1) * r.addKgSen;
 }
 
@@ -424,9 +429,10 @@ async function handleApi(req, res, urlPath) {
       const options = isPrinted(mode) ? cleanOptions(p.options, it.options) : null;
       const baseUnit = tierFor(p.pricing_tiers, qty).unit_price_sen + (isPrinted(mode) ? (p.print_surcharge_sen || 0) + optionsSen(p.options, options) : 0);
       const unit = applyTurnaround(baseUnit, turnaround);
+      const setupFeeSen = isPrinted(mode) && !p.printed_only && qty < PRINT_SETUP_WAIVE_QTY ? PRINT_SETUP_FEE_SEN : 0;
 
       maxDays = Math.max(maxDays, isPrinted(mode) ? TURNAROUND[turnaround].printedDays : TURNAROUND[turnaround].plainDays);
-      subtotal += unit * qty;
+      subtotal += unit * qty + setupFeeSen;
       grams += p.weight_grams * qty;
 
       const ti = it.template_inputs || null;
@@ -445,6 +451,7 @@ async function handleApi(req, res, urlPath) {
         title: p.title,
         qty,
         unit_price_sen: unit,
+        setup_fee_sen: setupFeeSen,
         mode,
         ink: isPrinted(mode) ? (INKS.includes(it.ink) ? it.ink : "dark") : null,
         artwork_path: mode === "upload" && ART_PATH_RE.test(artPath) ? artPath : null,

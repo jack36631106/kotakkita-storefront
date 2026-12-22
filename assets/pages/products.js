@@ -265,7 +265,8 @@
       get q() { return Math.max(this.p.moq, parseInt(this.qty, 10) || this.p.moq); },
       get tierObj() { return KK.tierFor(this.p, this.q); },
       get unit() { return KK.unitSen(this.p, this.q, this.mode, this.opts, this.turnaround); },
-      cell(q, t) { return KK.unitSen(this.p, q, this.mode, this.opts, t) * q; },
+      cell(q, t) { return KK.unitSen(this.p, q, this.mode, this.opts, t) * q + KK.setupSen(this.p, q, this.mode); },
+      get setup() { return KK.setupSen(this.p, this.q, this.mode); },
       get optionsExtra() { return this.printed ? KK.optionsSen(this.p, this.opts) : 0; },
       get matrixQtys() {
         const p = this.p; if (!p) return [];
@@ -275,7 +276,7 @@
         return [...set].sort((a, b) => a - b).slice(0, 7);
       },
       get dates() { return KK.datesFor([{ mode: this.printed ? this.mode : "plain", turnaround: this.turnaround }], "west_my"); },
-      get total() { return this.unit * this.q; },
+      get total() { return this.unit * this.q + this.setup; },
       get bench() { return (this.p.benchmark_moq_qty || 500) * (this.p.benchmark_unit_sen || 0); },
       get freed() { return this.bench - this.total; },
       get benchNote() {
@@ -284,7 +285,8 @@
       get nextTier() {
         const t = this.p.pricing_tiers.find((t) => t.min > this.q);
         if (!t) return "";
-        return `Add ${t.min - this.q} more to pay ${KK.rm(KK.unitSen(this.p, t.min, this.mode, this.opts, this.turnaround))}/pc.`;
+        const waiveNote = this.setup > 0 && t.min >= (STORE_CONFIG.printSetupWaiveQty || 250) ? " & waive the RM 25 setup fee" : "";
+        return `Add ${t.min - this.q} more to pay ${KK.rm(KK.unitSen(this.p, t.min, this.mode, this.opts, this.turnaround))}/pc${waiveNote}.`;
       },
       bump(d) {
         const step = this.p.moq >= 100 ? 50 : this.p.moq >= 20 ? 10 : this.p.moq >= 6 ? 6 : 1;
