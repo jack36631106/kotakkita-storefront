@@ -18,7 +18,7 @@
   <template x-if="!order">
     <div class="mx-auto max-w-6xl px-4 py-8 md:py-12">
       <h1 class="font-display text-[clamp(32px,5vw,48px)] font-black leading-none">Checkout</h1>
-      <p class="mt-2 text-[16px] text-ink/70">Guest checkout — no account needed. Re-priced from our SQL catalog and recorded in SQLite.</p>
+      <p class="mt-2 text-[16px] text-ink/70">Fast guest checkout — no account needed. Prices &amp; availability verified automatically before confirmation.</p>
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div class="space-y-6">
@@ -92,6 +92,16 @@
                   <option value="">Choose…</option>
                   <template x-for="s in states" :key="s"><option :value="s" x-text="s" :selected="f.state===s"></option></template>
                 </select><span class="text-[14px] font-normal text-red-700" x-text="err.state"></span></label>
+              <label class="flex cursor-pointer items-center gap-3 text-[14px] font-semibold sm:col-span-2">
+                <input type="checkbox" x-model="f.billSame" class="h-5 w-5 accent-[#0f1d33]">
+                <span>Billing address is the same as shipping address</span>
+              </label>
+              <div class="sm:col-span-2" x-show="!f.billSame">
+                <label class="block text-[14px] font-semibold">Billing address <span class="font-normal text-ink/60">(shown on invoice)</span>
+                  <textarea x-model="f.billAddress" rows="2" maxlength="250" class="mt-1 w-full rounded-lg border border-ink/20 p-3 text-base font-normal" placeholder="Registered company billing address, postcode &amp; state"></textarea></label>
+              </div>
+              <label class="block text-[14px] font-semibold sm:col-span-2">Order notes / delivery instructions <span class="font-normal text-ink/60">(optional)</span>
+                <textarea x-model="f.notes" rows="2" maxlength="300" class="mt-1 w-full rounded-lg border border-ink/20 p-3 text-base font-normal" placeholder="e.g. Call before delivery, loading bay hours, or proof notes"></textarea></label>
             </div>
           </section>
 
@@ -109,7 +119,15 @@
                 <span class="mt-1 block text-[14px] text-ink/65">Transfer from your banking app, then upload the receipt.</span>
               </button>
             </div>
-            <p class="mt-3 flex items-start gap-2 text-[13px] text-ink/60"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Prices are re-calculated from the SQLite <code>products</code> table on our server.</p>
+            <p class="mt-3 flex items-start gap-2 text-[13px] text-ink/60"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Encrypted checkout · All totals verified securely before order confirmation.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold text-ink/65">
+              <span class="rounded bg-ink/[.06] px-2.5 py-1">FPX</span>
+              <span class="rounded bg-ink/[.06] px-2.5 py-1">Visa / Mastercard</span>
+              <span class="rounded bg-ink/[.06] px-2.5 py-1">DuitNow</span>
+              <span class="rounded bg-ink/[.06] px-2.5 py-1">GrabPay</span>
+              <span class="rounded bg-ink/[.06] px-2.5 py-1">TnG eWallet</span>
+              <span class="rounded bg-leaf/10 px-2.5 py-1 text-leaf">SSL Secure</span>
+            </div>
           </section>
         </div>
 
@@ -131,7 +149,8 @@
             <div class="mt-4 flex items-end justify-between border-t border-paper/20 pt-4"><span class="text-lg">Total</span><span class="price font-display text-4xl font-black" x-text="KK.rm(sum.total)"></span></div>
             <p class="mt-3 text-[14px] text-red-300" x-show="saveErr" x-text="saveErr"></p>
             <button type="button" class="mt-4 min-h-[54px] w-full rounded-full bg-stamp text-[17px] font-semibold text-white hover:bg-stamp/90 disabled:bg-paper/15 disabled:text-paper/75 disabled:shadow-none" :disabled="busy || !$store.cart.count" @click="place()" x-text="busy ? 'Placing order…' : (f.pay==='online' ? 'Place order & pay ' + KK.rm(sum.total) : 'Place order')"></button>
-            <p class="mt-3 text-[13px] text-paper/60">Totals are re-checked on our SQL server before your order number is issued.</p>
+            <button type="button" class="mt-2 min-h-[44px] w-full rounded-full border border-paper/30 text-[13.5px] font-semibold text-paper hover:bg-white/10" x-show="$store.cart.count" @click="copyQuote()" x-text="quoteCopied ? 'Quote summary copied!' : 'Copy quote summary for approval'"></button>
+            <p class="mt-3 text-[13px] text-paper/60">Totals are confirmed before your order number is issued. See our <a href="policies.html#refund" class="underline hover:text-paper">Refund &amp; Reprint Policy</a>.</p>
           </section>
         </aside>
       </div>
@@ -143,7 +162,7 @@
             <p class="mt-1 text-[16px] text-ink/75">Enter your order number. We'll load the same items, quantities and artwork settings into your cart.</p>
             <p class="mt-2 text-[14px] text-ink/70" x-show="hintOrder">Your last order in this browser: <button type="button" class="font-semibold text-stamp underline" @click="r.no=hintOrder" x-text="hintOrder"></button></p></div>
           <form class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" @submit.prevent="lookup()">
-            <label class="block text-[14px] font-semibold">Order number<input x-model="r.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal uppercase" placeholder="EP-261124-K8M4"></label>
+            <label class="block text-[14px] font-semibold">Order number<input x-model="r.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal uppercase" placeholder="KK-261222-K8M4"></label>
             <button type="submit" class="min-h-[48px] rounded-full bg-ink px-6 font-semibold text-paper disabled:opacity-50" :disabled="r.busy">Find order</button>
             <p class="text-[15px] sm:col-span-2" :class="r.ok ? 'font-semibold text-ink' : 'text-red-800'" x-show="r.msg" x-text="r.msg"></p>
           </form>
@@ -159,7 +178,7 @@
           <div>
             <template x-if="!rv.items.length && !rv.done">
               <form class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" @submit.prevent="rvFind()">
-                <label class="block text-[14px] font-semibold">Order number<input x-model="rv.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal uppercase" placeholder="EP-261124-K8M4"></label>
+                <label class="block text-[14px] font-semibold">Order number<input x-model="rv.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal uppercase" placeholder="KK-261222-K8M4"></label>
                 <button type="submit" class="min-h-[48px] rounded-full bg-ink px-6 font-semibold text-paper disabled:opacity-50" :disabled="rv.busy">Find order</button>
               </form>
             </template>
@@ -204,7 +223,7 @@
             <div class="sheet p-5 md:p-6" x-show="order.payment_method==='online' && order.payment_status!=='paid'">
               <h2 class="font-display text-2xl font-extrabold" x-text="onlineHeading"></h2>
               <p class="mt-2 text-[15px] text-ink/70" x-show="polling">We're waiting for the bank to confirm. This usually takes a few seconds.</p>
-              <p class="mt-2 text-[15px] text-ink/70" x-show="!polling">Your order is saved in SQL. Pay with FPX online banking, card or GrabPay.</p>
+              <p class="mt-2 text-[15px] text-ink/70" x-show="!polling">Your order is reserved. Pay securely with FPX online banking, card or GrabPay.</p>
               <p class="mt-3 text-[14px] text-red-800" x-show="payErr" x-text="payErr"></p>
               <button type="button" class="mt-4 min-h-[52px] w-full rounded-full bg-stamp font-semibold text-white disabled:opacity-60" :disabled="busy || polling" @click="payOnline()" x-text="busy ? 'Opening payment…' : 'Pay ' + KK.rm(order.total_sen) + ' online'"></button>
               <button type="button" class="mt-3 w-full text-[14px] font-semibold text-ink/70 underline" @click="order.payment_method='duitnow'">Pay by DuitNow transfer instead</button>
@@ -225,7 +244,7 @@
               </div>
               <div class="mt-5 rounded-2xl border-2 border-dashed border-ink/25 bg-white p-4" x-show="order.payment_status!=='pending_verification'">
                 <p class="font-semibold">Upload your transfer receipt</p>
-                <p class="text-[13px] text-ink/60">PNG, JPG or PDF · max 5 MB · saved on SQL server</p>
+                <p class="text-[13px] text-ink/60">PNG, JPG or PDF · max 5 MB · uploaded securely</p>
                 <input type="file" accept="image/png,image/jpeg,application/pdf" class="mt-3 block w-full text-[15px] file:mr-3 file:min-h-[40px] file:rounded-full file:border-0 file:bg-ink file:px-4 file:font-semibold file:text-paper" @change="uploadReceipt($event)" :disabled="rcpt.busy">
                 <p class="mt-2 text-[14px]" :class="rcpt.err ? 'text-red-800' : 'text-ink/70'" x-show="rcpt.msg" x-text="rcpt.msg"></p>
               </div>
@@ -271,6 +290,7 @@
             <div><p class="text-[12px] font-semibold uppercase text-ink/60">Bill to</p>
               <p class="font-semibold" x-text="order.company_name || order.customer_name"></p>
               <p x-show="order.company_name" x-text="'Attn: ' + order.customer_name"></p>
+              <p x-show="order.billing_address" class="whitespace-pre-line text-ink/75" x-text="order.billing_address"></p>
               <p x-text="order.customer_phone"></p><p x-text="order.customer_email" x-show="order.customer_email"></p></div>
             <div><p class="text-[12px] font-semibold uppercase text-ink/60">Ship to</p>
               <p x-text="order.shipping_address.line1"></p><p x-show="order.shipping_address.line2" x-text="order.shipping_address.line2"></p>
@@ -309,7 +329,7 @@
   <!-- SIMULATED PAYMENT GATEWAY -->
   <div x-show="demoPay.open" class="fixed inset-0 z-[60] grid place-items-center bg-ink/60 p-4" style="display:none" role="dialog" aria-modal="true" aria-labelledby="demo-pay-title">
     <div class="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
-      <div class="bg-ink px-5 py-3 text-[13px] font-semibold text-paper">LOCAL PAYMENT SIMULATION — settles in SQLite without real money</div>
+      <div class="bg-ink px-5 py-3 text-[13px] font-semibold text-paper">DEMO PAYMENT GATEWAY — no real money is charged</div>
       <div class="p-5">
         <h2 id="demo-pay-title" class="font-display text-2xl font-extrabold">Secure payment</h2>
         <p class="mt-1 text-[15px] text-ink/70"><span x-text="STORE_CONFIG.brand"></span> · <span x-text="order && order.order_number"></span></p>

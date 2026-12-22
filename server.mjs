@@ -52,7 +52,8 @@ const DEMO_LOGOS = ["beauty", "bakery", "apparel", "candle", "coffee", "jewel", 
 const MODES = ["plain", "template", "upload"];
 const TEMPLATES = ["center", "stamp", "corner"];
 const PAY_METHODS = ["online", "duitnow"];
-const ORDER_RE = /^EP-\d{6}-[A-Z0-9]{4}$/;
+const INKS = ["dark", "white", "navy", "forest", "rust"];
+const ORDER_RE = /^(KK|EP)-\d{6}-[A-Z0-9]{4}$/;
 const INQ_RE = /^INQ-\d{6}-[A-Z0-9]{4}$/;
 const ART_PATH_RE = /^\d{4}-\d{2}-\d{2}\/ART-\d{6}-[A-Z0-9]{4}-[A-Za-z0-9_.-]{1,80}$/;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,24}$/i;
@@ -445,7 +446,7 @@ async function handleApi(req, res, urlPath) {
         qty,
         unit_price_sen: unit,
         mode,
-        ink: isPrinted(mode) ? (it.ink === "white" ? "white" : "dark") : null,
+        ink: isPrinted(mode) ? (INKS.includes(it.ink) ? it.ink : "dark") : null,
         artwork_path: mode === "upload" && ART_PATH_RE.test(artPath) ? artPath : null,
         artwork_name: mode === "upload" ? clip(it.artwork_name, 120) || null : null,
         demo_logo: mode === "upload" && DEMO_LOGOS.includes(it.demo_logo) ? it.demo_logo : null,
@@ -475,7 +476,7 @@ async function handleApi(req, res, urlPath) {
     };
 
     for (let attempt = 0; attempt < 5; attempt++) {
-      const orderNo = refNo("EP");
+      const orderNo = refNo("KK");
       try {
         db.prepare(
           `INSERT INTO orders (

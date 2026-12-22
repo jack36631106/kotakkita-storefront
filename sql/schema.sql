@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS products (
   touchpoint INT NOT NULL DEFAULT 1 CHECK (touchpoint BETWEEN 0 AND 5),
   family TEXT NOT NULL DEFAULT 'mailer_box',
   rollout_phase TEXT NOT NULL DEFAULT 'P0' CHECK (rollout_phase IN ('P0','P1','P2')),
-  category TEXT NOT NULL CHECK (category IN ('mailer_box','mailer_bag','folding_carton','accessory')),
+  category TEXT NOT NULL CHECK (category IN ('mailer_box','mailer_bag','folding_carton','accessory','bundle')),
   shape TEXT NOT NULL DEFAULT 'mailer' CHECK (shape IN (
     'mailer','mailerbag','tuckbox','round','rect','tape','honeycomb','card',
     'samplekit','rigidbox','sleeve','tissue','tag','carrybag','dustbag','pouch'

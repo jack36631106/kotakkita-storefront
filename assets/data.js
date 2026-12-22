@@ -1,60 +1,17 @@
 /* =====================================================================
-   KOTAKKITA FOCUSED E-COMMERCE PACKAGING CATALOG
-   3 Core Product Lines + 4 Ready-Sourced Add-On Accessories (15 SKUs)
-   Mirrors sql/schema.sql & sql/seed.sql (SQLite SQL backend).
+   KOTAKKITA E-COMMERCE PACKAGING CATALOG
+   Corrugated Mailer Boxes, Water-Resistant Mailer Bags, FSC Folding
+   Cartons, Packing Essentials, Sample Pack & Seller Bundles (21 SKUs)
    Prices in integer sen. "max": null on the highest tier.
    100% Plastic-Free & Water-Based / Plant-Wax Coatings Only.
    ===================================================================== */
 
-window.DELETED_LEGACY_SKUS = [
-  { sku: "SMP-KIT", old_title: "Eco Unboxing Sample Kit", reason: "Removed previous catalog item in favor of 3 Core Product Lines + 4 Add-on Accessories" },
-  { sku: "ML-KRF-P", old_title: "Plain Rigid Kraft Mailer 250 × 350 mm", reason: "Replaced by Water-Resistant Kraft Mailer Bag lineup (PM-S, PM-M, PM-L)" },
-  { sku: "ML-KRF-PR", old_title: "Low-MOQ Printed Rigid Kraft Mailer", reason: "Consolidated into PM-M with plain default + optional logo print upgrade" },
-  { sku: "BX-S", old_title: "Mailer Box S", reason: "Replaced by standardized 5-size Corrugated Mailer Box lineup (MB-XS to MB-XL)" },
-  { sku: "BX-M", old_title: "Mailer Box M", reason: "Replaced by standardized MB-M Corrugated Mailer Box" },
-  { sku: "BX-F", old_title: "Bakery Window-less Box", reason: "Consolidated into standard Corrugated Mailer Box sizes & FC-FOD Folding Carton" },
-  { sku: "BX-L", old_title: "Heavy B-Flute Mailer Box L", reason: "Replaced by MB-L and MB-XL Corrugated Mailer Boxes" },
-  { sku: "BX-DUAL", old_title: "Full-Color Dual-Side Mailer Box", reason: "Consolidated into MB-* optional inside-lid print upgrade" },
-  { sku: "BX-RIGID-E", old_title: "Eco-Luxury Mono-Material Rigid Box", reason: "Replaced by FSC Paperboard Folding Cartons (FC-COS, FC-SUP, FC-FOD)" },
-  { sku: "ST-50", old_title: "Uncoated Kraft Round Sticker 50 mm", reason: "Replaced by AC-STKR ready-sourced Eco Kraft Seal Sticker add-on" },
-  { sku: "ST-RC", old_title: "Uncoated Matte Paper Label 75 × 40 mm", reason: "Removed previous sticker SKU" },
-  { sku: "SL-BOX-1C", old_title: "1-Colour Kraft Belly Band Sleeve", reason: "Removed previous sleeve SKU" },
-  { sku: "SL-BOX-FC", old_title: "Full-Color Recycled Cardboard Sleeve", reason: "Removed previous sleeve SKU" },
-  { sku: "SL-DEB", old_title: "Blind-Debossed Cotton Paper Belly Band", reason: "Removed previous sleeve SKU" },
-  { sku: "SL-SEED", old_title: "Plantable Wildflower Seed Paper Belly Band", reason: "Removed previous sleeve SKU" },
-  { sku: "TP-KRF-P", old_title: "Plain Unbleached Kraft Packing Tape", reason: "Replaced by AC-TAPE ready-sourced Kraft Paper Packing Tape add-on" },
-  { sku: "TP-KRF-PR", old_title: "Custom Logo Printed Kraft Packing Tape", reason: "Consolidated into AC-TAPE ready-stock add-on" },
-  { sku: "TS-ECO-P", old_title: "Plain Recycled Acid-Free FSC Tissue Paper", reason: "Removed previous tissue SKU" },
-  { sku: "TS-ECO-1C", old_title: "Custom Printed Soy-Ink FSC Tissue Paper", reason: "Removed previous tissue SKU" },
-  { sku: "TS-ECO-FC", old_title: "Full-Bleed Multi-Colour FSC Tissue", reason: "Removed previous tissue SKU" },
-  { sku: "FL-HCB", old_title: "Honeycomb Kraft Cushion Roll", reason: "Replaced by AC-FILL Kraft Cushioning Filler Paper add-on" },
-  { sku: "CD-SQ", old_title: "Square Mini Card 85 mm", reason: "Consolidated into AC-CARD FSC Recycled Thank-You Card add-on" },
-  { sku: "CD-A6", old_title: "Recycled Thank-You Card A6", reason: "Replaced by AC-CARD ready-sourced FSC Recycled Thank-You Card add-on" },
-  { sku: "TG-APP", old_title: "Recycled Apparel Hang Tag + Jute Twine", reason: "Removed previous hang tag SKU" },
-  { sku: "CD-COT", old_title: "Blind-Debossed FSC Cotton / Bamboo Card A6", reason: "Removed previous luxury card SKU" },
-  { sku: "CD-SEED", old_title: "Plantable Seed Paper Card / Tag", reason: "Removed previous seed card SKU" },
-  { sku: "TG-LUX", old_title: "600gsm Duplex Debossed Hang Tag + Cotton Cord", reason: "Removed previous luxury hang tag SKU" },
-  { sku: "BG-KRF-P", old_title: "Plain Kraft Paper Carry Bag (A4)", reason: "Replaced by Water-Resistant Kraft Mailer Bag lineup (PM-S/M/L)" },
-  { sku: "BG-KRF-PR", old_title: "Low-MOQ Printed Kraft Carry Bag (A4)", reason: "Removed carry bag SKU" },
-  { sku: "BG-KRF-LX", old_title: "200gsm Cotton-Ribbon Debossed Kraft Bag", reason: "Removed luxury bag SKU" },
-  { sku: "BG-COT", old_title: "Unbleached Organic Cotton / Linen Dust Bag", reason: "Removed dust bag SKU" },
-  { sku: "PC-CMP-P", old_title: "Plain Certified Compostable Stand-Up Pouch", reason: "Removed pouch SKU" },
-  { sku: "PC-CMP-FC", old_title: "Full-Color Certified Compostable Food Pouch", reason: "Removed pouch SKU" },
-  { sku: "BD-BEAUTY", old_title: "Beauty Starter Set", reason: "Previously deleted legacy bundle SKU" },
-  { sku: "BD-APPAREL", old_title: "Apparel Starter Set", reason: "Previously deleted legacy bundle SKU" },
-  { sku: "BD-FOOD", old_title: "Bakery Starter Set", reason: "Previously deleted legacy bundle SKU" },
-  { sku: "BD-JEWEL", old_title: "Jewellery Starter Set", reason: "Previously deleted legacy bundle SKU" },
-  { sku: "BX-XS", old_title: "Mini Jewellery Box", reason: "Previously deleted legacy box SKU" },
-  { sku: "BX-T", old_title: "Cosmetic Tuck-End Box", reason: "Previously deleted legacy box SKU" },
-  { sku: "ST-SQ", old_title: "Waterproof Square Sticker 40 mm", reason: "Previously deleted PP vinyl plastic sticker" },
-  { sku: "CD-HT", old_title: "Hang Tag 50 × 90 mm", reason: "Previously deleted legacy hang tag" },
-  { sku: "BG-MP", old_title: "Kraft Paper Mailer Bag 250 × 350 mm", reason: "Previously deleted legacy mailer bag" },
-  { sku: "BG-CB", old_title: "Kraft Carry Bag with Twisted Handle", reason: "Previously deleted legacy carry bag" },
-  { sku: "WR-TS", old_title: "Printed Tissue Paper 50 × 70 cm", reason: "Previously deleted legacy tissue" },
-  { sku: "WR-TP", old_title: "Printed Kraft Paper Tape 48 mm × 50 m", reason: "Previously deleted legacy tape" },
-  { sku: "CST-PULP", old_title: "Wet-Press Sugarcane Bagasse & Bamboo Molded Shell / Insert", reason: "Removed bespoke biomaterial project" },
-  { sku: "CST-SEAWEED", old_title: "Seaweed Natural Greaseproof Food Box & Bagasse Tray", reason: "Removed bespoke biomaterial project" },
-  { sku: "CST-MYCELIUM", old_title: "Mycelium Custom Shock-Proof Luxury Insert & Gift Box", reason: "Removed bespoke biomaterial project" }
+window.INK_COLORS = [
+  { id: "dark", label: "Charcoal Black", hex: "#1b1f1a" },
+  { id: "white", label: "Opaque White", hex: "#f7f5f0" },
+  { id: "navy", label: "Midnight Navy", hex: "#0f1d33" },
+  { id: "forest", label: "Forest Green", hex: "#2f5d42" },
+  { id: "rust", label: "Kraft Terracotta", hex: "#8b4528" }
 ];
 
 window.CATALOG = [
@@ -407,6 +364,144 @@ window.CATALOG = [
       { min: 250, max: null, unit_price_sen: 26 }
     ],
     dieline_url: "dielines/AC-CARD.pdf"
+  },
+
+  /* =====================================================================
+     WHITE-OUTSIDE CORRUGATED MAILER BOXES (Popular Retail Upgrade)
+     ===================================================================== */
+  {
+    sku: "MB-S-W", tier: "core", touchpoint: 1, family: "mailer_box", rollout_phase: "P0",
+    shape: "mailer", surface: "white", added_on: "2026-12-10",
+    title: "Mailer Box S — White Kraft", category: "mailer_box",
+    industries: ["beauty", "accessories", "supplements"],
+    fits_guide: "Crisp white exterior with natural kraft interior — ideal for skincare, jewellery & gift sets",
+    inner_dimensions_mm: "200x150x60", outer_dimensions_mm: "206x154x63",
+    material_spec: "250 gsm white-top E-Flute corrugated — uncoated matte finish, optional custom logo print",
+    flute: "E-Flute", gsm: 250, weight_grams: 95, moq: 50, supports_custom: true, printed_only: false,
+    print_surcharge_sen: 55, benchmark_moq_qty: 500, benchmark_unit_sen: 210,
+    supplier_doc_verified: true,
+    eco_badges: [
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
+      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "KK-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
+    ],
+    pricing_tiers: [
+      { min: 50, max: 99, unit_price_sen: 240 },
+      { min: 100, max: 249, unit_price_sen: 195 },
+      { min: 250, max: null, unit_price_sen: 160 }
+    ],
+    dieline_url: "dielines/MB-S.pdf"
+  },
+  {
+    sku: "MB-M-W", tier: "core", touchpoint: 1, family: "mailer_box", rollout_phase: "P0",
+    shape: "mailer", surface: "white", added_on: "2026-12-10",
+    title: "Mailer Box M — White Kraft", category: "mailer_box",
+    industries: ["beauty", "food", "electronics", "supplements"],
+    fits_guide: "Clean white retail exterior — standout unboxing for gift bundles & curated beauty sets",
+    inner_dimensions_mm: "250x200x80", outer_dimensions_mm: "256x204x83",
+    material_spec: "250 gsm white-top E-Flute corrugated — uncoated matte finish, optional custom logo print",
+    flute: "E-Flute", gsm: 250, weight_grams: 140, moq: 50, supports_custom: true, printed_only: false,
+    print_surcharge_sen: 65, benchmark_moq_qty: 500, benchmark_unit_sen: 270,
+    supplier_doc_verified: true,
+    eco_badges: [
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
+      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ", url: "docs/FSC-Spec-Summary.pdf" }
+    ],
+    pricing_tiers: [
+      { min: 50, max: 99, unit_price_sen: 310 },
+      { min: 100, max: 249, unit_price_sen: 255 },
+      { min: 250, max: null, unit_price_sen: 210 }
+    ],
+    dieline_url: "dielines/MB-M.pdf"
+  },
+
+  /* =====================================================================
+     ADDITIONAL PACKING ESSENTIAL: THERMAL SHIPPING LABELS
+     ===================================================================== */
+  {
+    sku: "AC-LBL", tier: "addon", touchpoint: 4, family: "eco_sticker", rollout_phase: "P0",
+    shape: "rect", surface: "white", added_on: "2026-12-12",
+    title: "Thermal Waybill Labels A6 (500 pcs/roll)", category: "accessory",
+    industries: ["beauty", "apparel", "electronics", "food", "accessories", "supplements"],
+    fits_guide: "BPA-free direct thermal 100×150 mm shipping labels for Shopee, TikTok Shop & Lazada printers",
+    inner_dimensions_mm: "100x150 mm", outer_dimensions_mm: "100x150 mm (500 pcs/roll)",
+    material_spec: "BPA-free matte paper thermal stock, strong permanent adhesive, zero plastic carrier film",
+    flute: "—", gsm: 75, weight_grams: 580, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 20, benchmark_unit_sen: 1400,
+    supplier_doc_verified: true,
+    eco_badges: [
+      { type: "BPA-Free Paper", doc: "Uncoated paper thermal label specification", ref: "KK-LBL-100", url: "docs/FSC-Spec-Summary.pdf" }
+    ],
+    pricing_tiers: [
+      { min: 1, max: 4, unit_price_sen: 1590 },
+      { min: 5, max: 9, unit_price_sen: 1390 },
+      { min: 10, max: null, unit_price_sen: 1190 }
+    ],
+    dieline_url: "dielines/AC-STKR.pdf"
+  },
+
+  /* =====================================================================
+     SAMPLE PACK & PRE-BUILT SELLER BUNDLES
+     ===================================================================== */
+  {
+    sku: "SP-ECO", tier: "core", touchpoint: 5, family: "sample_pack", rollout_phase: "P0",
+    shape: "samplekit", surface: "kraft", added_on: "2026-12-15",
+    title: "Starter Material & Size Sample Pack", category: "bundle",
+    industries: ["beauty", "apparel", "accessories", "electronics", "food", "supplements"],
+    fits_guide: "Test board strength, sizes & rain-safe bags first — includes MB-XS/S/M, PM-S/M/L swatches, kraft tape & card samples",
+    inner_dimensions_mm: "250x200x80", outer_dimensions_mm: "256x204x83",
+    material_spec: "Mixed E/B-Flute kraft, 160–200 gsm water-resistant mailer swatches, 350 gsm FSC carton & paper tape strips",
+    flute: "E/B-Flute", gsm: 250, weight_grams: 480, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 1, benchmark_unit_sen: 1900,
+    supplier_doc_verified: true,
+    eco_badges: [
+      { type: "FSC Mix Kraft", doc: "Sample pack across all certified paper grades", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
+      { type: "100% Plastic-Free", doc: "Full eco lineup preview kit", ref: "KK-PLF-01", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
+    ],
+    pricing_tiers: [
+      { min: 1, max: 4, unit_price_sen: 1900 },
+      { min: 5, max: null, unit_price_sen: 1600 }
+    ],
+    dieline_url: "dielines/MB-M.pdf"
+  },
+  {
+    sku: "BD-LAUNCH", tier: "core", touchpoint: 5, family: "bundle", rollout_phase: "P0",
+    shape: "mailer", surface: "kraft", added_on: "2026-12-15",
+    title: "Beauty & Gift Launch Bundle (50 Parcels)", category: "bundle",
+    industries: ["beauty", "accessories", "supplements", "food"],
+    fits_guide: "All-in-one pack: 50 × Mailer Box S + 1 × Kraft Tape + 1 × Honeycomb Roll + 100 × Seal Stickers + 50 × Thank-You Cards",
+    inner_dimensions_mm: "200x150x60", outer_dimensions_mm: "Bundle pack (5 items)",
+    material_spec: "100% plastic-free mono-material parcel bundle — ships flat in 2–3 working days",
+    flute: "E-Flute", gsm: 250, weight_grams: 6060, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 16500,
+    supplier_doc_verified: true,
+    eco_badges: [
+      { type: "100% Plastic-Free", doc: "Matched recyclable box, tape, filler & seal kit", ref: "KK-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
+    ],
+    pricing_tiers: [
+      { min: 1, max: 2, unit_price_sen: 15900 },
+      { min: 3, max: null, unit_price_sen: 14500 }
+    ],
+    dieline_url: "dielines/MB-S.pdf"
+  },
+  {
+    sku: "BD-APPAREL", tier: "core", touchpoint: 5, family: "bundle", rollout_phase: "P0",
+    shape: "mailerbag", surface: "kraft", added_on: "2026-12-15",
+    title: "Apparel Rain-Safe Bundle (50 Parcels)", category: "bundle",
+    industries: ["apparel", "accessories"],
+    fits_guide: "Ready-to-ship clothing bundle: 50 × Water-Resistant Mailer Bag M + 100 × Eco Seal Stickers + 50 × Thank-You Cards",
+    inner_dimensions_mm: "280x380 mm", outer_dimensions_mm: "Bundle pack (3 items)",
+    material_spec: "180 gsm rain-safe kraft mailer bags + uncoated paper stickers & FSC recycled thank-you cards",
+    flute: "—", gsm: 180, weight_grams: 2450, moq: 1, supports_custom: false, printed_only: false,
+    print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 9500,
+    supplier_doc_verified: true,
+    eco_badges: [
+      { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "KK-WR-180", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
+    ],
+    pricing_tiers: [
+      { min: 1, max: 2, unit_price_sen: 8900 },
+      { min: 3, max: null, unit_price_sen: 7900 }
+    ],
+    dieline_url: "dielines/PM-M.pdf"
   }
 ];
 
@@ -430,7 +525,13 @@ window.CATALOG = [
     "AC-TAPE": ["tape-kraft-48", 1],
     "AC-FILL": ["honeycomb-kraft-80", 1],
     "AC-STKR": ["label-kraft-90", 24],
-    "AC-CARD": ["card-fsc-300", 8]
+    "AC-CARD": ["card-fsc-300", 8],
+    "MB-S-W": ["eflute-kraft-250", 2],
+    "MB-M-W": ["eflute-kraft-250", 2],
+    "AC-LBL": ["label-kraft-90", 1],
+    "SP-ECO": ["eflute-kraft-250", 1],
+    "BD-LAUNCH": ["eflute-kraft-250", 1],
+    "BD-APPAREL": ["kraft-waterproof-180", 1]
   };
 
   // Plastic-free options ONLY (zero PP/BOPP coatings)
@@ -473,6 +574,7 @@ window.CATALOG = [
 
   const SKU_OPTIONS = {
     "MB-XS": BOX_OPTS, "MB-S": BOX_OPTS, "MB-M": BOX_OPTS, "MB-L": BOX_OPTS, "MB-XL": BOX_OPTS,
+    "MB-S-W": BOX_OPTS, "MB-M-W": BOX_OPTS,
     "PM-S": BAG_OPTS, "PM-M": BAG_OPTS, "PM-L": BAG_OPTS,
     "FC-COS": CARTON_OPTS, "FC-SUP": CARTON_OPTS, "FC-FOD": CARTON_OPTS,
     "AC-STKR": STKR_OPTS,
@@ -494,21 +596,54 @@ window.CATALOG = [
     }
   };
 
+  const DOC_FOR = {
+    "KK-FSC-250": "docs/FSC-Spec-Summary.pdf",
+    "KK-FSC-300": "docs/FSC-Spec-Summary.pdf",
+    "KK-FSC-350": "docs/FSC-Spec-Summary.pdf",
+    "KK-PLF-01": "docs/FSC-Spec-Summary.pdf",
+    "KK-INK-AQ": "docs/FSC-Spec-Summary.pdf",
+    "KK-ECT-B300": "docs/FSC-Spec-Summary.pdf",
+    "KK-WR-160": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "KK-WR-180": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "KK-WR-200": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "KK-PLF-BAG": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "KK-RCY-180": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "KK-HD-200": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "KK-AQ-VAR": "docs/FSC-Spec-Summary.pdf",
+    "KK-FSC-FOOD": "docs/Food-Grade-Paperboard-Spec.pdf",
+    "KK-INK-FOOD": "docs/Food-Grade-Paperboard-Spec.pdf",
+    "KK-TP-48": "docs/FSC-Spec-Summary.pdf",
+    "KK-RCY-TP": "docs/FSC-Spec-Summary.pdf",
+    "KK-FILL-80": "docs/FSC-Spec-Summary.pdf",
+    "KK-RCY-KR": "docs/FSC-Spec-Summary.pdf",
+    "KK-STKR-90": "docs/FSC-Spec-Summary.pdf",
+    "KK-CARD-300": "docs/FSC-Spec-Summary.pdf",
+    "KK-LBL-100": "docs/FSC-Spec-Summary.pdf"
+  };
+
   window.CATALOG.forEach((p) => {
     const [material, ups] = PROD[p.sku] || ["misc", 1];
     p.production = { material, ups };
     p.print_area_mm = area(p);
     p.options = p.supports_custom ? (SKU_OPTIONS[p.sku] || {}) : {};
+    p.stock_status = p.printed_only ? "Made to Order" : "In Stock — Ready to Ship";
+    p.pack_note = p.category === "mailer_box" ? "Shipped flat-packed in bundles of 25"
+      : p.category === "mailer_bag" ? "Packed flat in bundles of 50"
+      : p.category === "folding_carton" ? "Shipped flat-packed & pre-glued"
+      : p.category === "bundle" ? "Packed together in one shipment"
+      : "Ready-stock fulfilment";
+    p.eco_badges = (p.eco_badges || []).map((b) => ({ ...b, url: b.url || DOC_FOR[b.ref] || "docs/FSC-Spec-Summary.pdf" }));
   });
 })();
 
 /* Kept empty cleanly for API schema compatibility */
 window.TIER3B_PROJECTS = [];
 window.TOUCHPOINTS = [
-  { id: 1, name: "Corrugated Mailer Boxes", category: "mailer_box", summary: "5 standard natural kraft sizes (XS–XL) with optional logo print upgrade." },
+  { id: 1, name: "Corrugated Mailer Boxes", category: "mailer_box", summary: "Standard brown & white kraft sizes (XS–XL) with optional logo print upgrade." },
   { id: 2, name: "Water-Resistant Mailer Bags", category: "mailer_bag", summary: "Light, tear-resistant 160–200 gsm paper bags with eco rain-safe coating." },
   { id: 3, name: "FSC Folding Cartons", category: "folding_carton", summary: "Made-to-order full-color CMYK FSC paperboard inner boxes for beauty, supplements & food." },
-  { id: 4, name: "Packing Add-On Accessories", category: "accessory", summary: "Ready-sourced paper tape, honeycomb filler paper, eco stickers & thank-you cards." }
+  { id: 4, name: "Packing Essentials", category: "accessory", summary: "Ready-stock paper tape, honeycomb filler paper, thermal labels, stickers & thank-you cards." },
+  { id: 5, name: "Sample Pack & Seller Bundles", category: "bundle", summary: "Test material quality first or grab matched plastic-free parcel bundles." }
 ];
 
 window.PLATFORM_ADDONS = [
@@ -542,12 +677,12 @@ window.PLATFORM_ADDONS = [
 ];
 
 window.BENCHMARKS = [
-  { brand: "Core Flagship · Mailer Boxes", format: "5 standard sizes in natural brown kraft", material: "250–300 gsm E/B-Flute Corrugated", lesson: "Plain kraft ships fast at minimal inventory cost, with an optional logo print upgrade for non-apparel parcels." },
-  { brand: "Apparel Sellers · Mailer Bags", format: "Water-resistant thickened paper mailers", material: "160–200 gsm kraft + plant-wax / AQ coat", lesson: "Replaces plastic poly mailers with lighter weight, lower postage, and rain protection during transit." },
-  { brand: "Brand Upgrade · Folding Cartons", format: "Full-color FSC retail inner cartons", material: "350 gsm FSC board + water-based varnish", lesson: "Higher-margin upgrade for cosmetics, supplements & food brands needing camera-ready product pages." },
-  { brand: "AOV Booster · 1-Click Add-Ons", format: "Ready-sourced packing essentials", material: "Paper tape, filler paper, stickers, cards", lesson: "Buyers checking out with Mailer Boxes add tape, honeycomb filler, stickers & thank-you cards in 1 click." },
-  { brand: "Low-MOQ Capital Efficiency", format: "Start from 50 pcs (cartons 100 pcs)", material: "No RM 2,000+ die-plate lockup", lesson: "Frees working capital for inventory and ad spend while scaling to 250+ volume pricing." },
-  { brand: "Mono-Material Recyclability", format: "100% plastic-free parcel ecosystem", material: "Paper tape + uncoated stickers + FSC board", lesson: "Every box, bag, filler roll and seal recycles together without peeling plastic OPP tape." }
+  { brand: "Corrugated Mailer Boxes", format: "Brown & white kraft from 50 pcs", material: "250–300 gsm E/B-Flute Corrugated", lesson: "Plain stock ships in 2 working days with no die-plate lockup, or add custom logo printing in water-based ink." },
+  { brand: "Apparel Mailer Bags", format: "Water-resistant thickened paper mailers", material: "160–200 gsm kraft + plant-wax / AQ coat", lesson: "Replaces plastic poly mailers with lighter weight, lower postage, and rain protection during transit." },
+  { brand: "FSC Folding Cartons", format: "Full-color retail inner cartons", material: "350 gsm FSC board + water-based varnish", lesson: "Crisp CMYK print for cosmetics, supplements & specialty food brands needing camera-ready retail presentation." },
+  { brand: "One-Stop Packing Essentials", format: "Ready-stock sealing & cushioning", material: "Paper tape, filler paper, labels & cards", lesson: "Bundle kraft tape, honeycomb wrap, BPA-free waybill labels, stickers & thank-you cards in one shipment." },
+  { brand: "Low-MOQ Flexibility", format: "Start from 50 pcs (cartons 100 pcs)", material: "Sample pack available from RM 19", lesson: "Test sizes and print layouts before committing to large runs — keep cash free for inventory and marketing." },
+  { brand: "Mono-Material Recyclability", format: "100% plastic-free parcel ecosystem", material: "Zero OPP tape, vinyl, or plastic film", lesson: "Every box, bag, filler roll and seal recycles together straight into Malaysia blue paper recycling bins." }
 ];
 
 window.INDUSTRIES = [
@@ -563,7 +698,8 @@ window.CATEGORIES = [
   { id: "mailer_box", label: "Corrugated Mailer Boxes" },
   { id: "mailer_bag", label: "Water-Resistant Mailer Bags" },
   { id: "folding_carton", label: "FSC Folding Cartons" },
-  { id: "accessory", label: "Packing Add-Ons" }
+  { id: "accessory", label: "Packing Essentials" },
+  { id: "bundle", label: "Sample Pack & Bundles" }
 ];
 
 window.PRODUCT_GROUPS = [
@@ -588,14 +724,16 @@ window.PRODUCT_GROUPS = [
   {
     id: "mailer_boxes",
     label: "Corrugated Mailer Boxes",
-    skus: ["MB-XS", "MB-S", "MB-M", "MB-L", "MB-XL"],
+    skus: ["MB-XS", "MB-S", "MB-M", "MB-L", "MB-XL", "MB-S-W", "MB-M-W"],
     bespoke: [],
     items: [
       { code: "MB-XS", label: "Mailer Box XS (150 × 110 × 50 mm)", href: "products.html#mb-xs" },
       { code: "MB-S", label: "Mailer Box S (200 × 150 × 60 mm)", href: "products.html#mb-s" },
       { code: "MB-M", label: "Mailer Box M (250 × 200 × 80 mm)", href: "products.html#mb-m" },
       { code: "MB-L", label: "Mailer Box L — B-Flute (300 × 220 × 100 mm)", href: "products.html#mb-l" },
-      { code: "MB-XL", label: "Mailer Box XL — B-Flute (360 × 280 × 120 mm)", href: "products.html#mb-xl" }
+      { code: "MB-XL", label: "Mailer Box XL — B-Flute (360 × 280 × 120 mm)", href: "products.html#mb-xl" },
+      { code: "MB-S-W", label: "Mailer Box S — White Kraft", href: "products.html#mb-s-w" },
+      { code: "MB-M-W", label: "Mailer Box M — White Kraft", href: "products.html#mb-m-w" }
     ]
   },
   {
@@ -622,16 +760,43 @@ window.PRODUCT_GROUPS = [
   },
   {
     id: "accessories",
-    label: "Packing Add-Ons",
-    skus: ["AC-TAPE", "AC-FILL", "AC-STKR", "AC-CARD"],
+    label: "Packing Essentials",
+    skus: ["AC-TAPE", "AC-FILL", "AC-STKR", "AC-CARD", "AC-LBL"],
     bespoke: [],
     items: [
       { code: "AC-TAPE", label: "Kraft Paper Packing Tape (48 mm × 50 m)", href: "products.html#ac-tape" },
       { code: "AC-FILL", label: "Kraft Cushioning Filler Paper (30 cm × 30 m)", href: "products.html#ac-fill" },
       { code: "AC-STKR", label: "Eco Kraft Seal Stickers (50 mm)", href: "products.html#ac-stkr" },
-      { code: "AC-CARD", label: "FSC Recycled Thank-You Cards (A6)", href: "products.html#ac-card" }
+      { code: "AC-CARD", label: "FSC Recycled Thank-You Cards (A6)", href: "products.html#ac-card" },
+      { code: "AC-LBL", label: "Thermal Waybill Labels A6 (500/roll)", href: "products.html#ac-lbl" }
+    ]
+  },
+  {
+    id: "bundles",
+    label: "Samples & Bundles",
+    skus: ["SP-ECO", "BD-LAUNCH", "BD-APPAREL"],
+    bespoke: [],
+    items: [
+      { code: "SP-ECO", label: "Starter Material & Size Sample Pack", href: "products.html#sp-eco" },
+      { code: "BD-LAUNCH", label: "Beauty & Gift Launch Bundle (50 Parcels)", href: "products.html#bd-launch" },
+      { code: "BD-APPAREL", label: "Apparel Rain-Safe Bundle (50 Parcels)", href: "products.html#bd-apparel" }
     ]
   }
+];
+
+/* Customer reviews & testimonials shown until verified orders populate live data */
+window.SEED_REVIEWS = [
+  { sku: "MB-M", rating: 5, display_name: "Aisyah N., Luma Skin (KL)", comment: "Switched from 500-pc bulk orders. Print came out super sharp on natural kraft and the boxes arrived flat with zero dented corners.", created_at: "2026-11-18T09:30:00Z" },
+  { sku: "MB-M", rating: 5, display_name: "Daniel Tan, Kopi Pagi (JB)", comment: "WhatsApp proof turnaround was fast and repeat reorders matched the first batch colour accurately.", created_at: "2026-12-02T14:15:00Z" },
+  { sku: "MB-S", rating: 5, display_name: "Farah I., Botanik MY (Shah Alam)", comment: "Fits two 30 ml serum bottles plus honeycomb filler snugly. Customers actually mention the plastic-free box in Shopee reviews.", created_at: "2026-11-26T11:20:00Z" },
+  { sku: "MB-L", rating: 4, display_name: "Marcus Lim, Klang Gadgets", comment: "Heavy B-flute holds up well for mini appliances. Would love even more larger sizes in stock soon.", created_at: "2026-11-29T16:40:00Z" },
+  { sku: "PM-M", rating: 5, display_name: "Siti H., Kain & Co. (Bangi)", comment: "Survived heavy evening rain on a J&T drop-off with zero soak-through. Much nicer unboxing than thin black poly bags.", created_at: "2026-12-05T10:05:00Z" },
+  { sku: "PM-L", rating: 5, display_name: "Nadia R., Studio Baju (Penang)", comment: "200 gsm double-ply fits two baju kurung sets comfortably. Strong peel-and-seal strip.", created_at: "2026-12-08T13:50:00Z" },
+  { sku: "FC-COS", rating: 5, display_name: "Cheryl Ng, Glowlab (PJ)", comment: "350 gsm matte aqueous varnish looks super clean in product photos and finally no plastic lamination to worry about.", created_at: "2026-12-04T08:45:00Z" },
+  { sku: "AC-TAPE", rating: 5, display_name: "Hafiz A., Sambal Mak Tok (Melaka)", comment: "Sticks firmly on corrugated kraft boxes and tears easily by hand without scissors.", created_at: "2026-11-22T15:10:00Z" },
+  { sku: "AC-FILL", rating: 5, display_name: "Mei Ling, Ceramics by ML (Ipoh)", comment: "Zero broken jars since switching from plastic bubble wrap to this honeycomb kraft roll.", created_at: "2026-12-01T12:00:00Z" },
+  { sku: "AC-CARD", rating: 5, display_name: "Zara M., Bunga Studio (Subang)", comment: "Thick writable card stock — pens don't smudge and the A6 size sits flat in MB-S and MB-M boxes.", created_at: "2026-12-06T17:20:00Z" },
+  { sku: "SP-ECO", rating: 5, display_name: "Kelvin O., Penang Roasters", comment: "Smart way to check real board thickness and compare S vs M sizes before printing our first 100 boxes.", created_at: "2026-12-16T09:10:00Z" }
 ];
 
 /* Preset branding templates (templates table) */

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Order — KotakKita</title>
+<meta name="description" content="Check live production, artwork proof, and courier tracking status for your KotakKita packaging order.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg">
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+<div id="site-header"></div>
+
+<main class="kraft-field min-h-[70vh]" x-data="orderTracker" x-cloak>
+  <div class="mx-auto max-w-4xl px-5 py-12 md:py-16">
+    <p class="eyebrow text-ink/70" data-n="01"><span class="rule"></span>Order Status</p>
+    <h1 class="mt-4 font-display text-[clamp(34px,5vw,56px)] leading-[1.02]">Track your <span class="serif-it">order.</span></h1>
+    <p class="mt-3 max-w-xl text-[16px] text-ink/70">Enter your KotakKita order number (e.g. <code>KK-261222-A7K2</code>) to check payment verification, print proof approval, production progress, and courier tracking.</p>
+
+    <section class="sheet mt-8 p-6 md:p-8">
+      <form class="flex flex-col gap-3 sm:flex-row" @submit.prevent="check()">
+        <label class="flex-1"><span class="sr-only">Order number</span>
+          <input x-model="no" type="text" placeholder="KK-261222-A7K2" class="h-12 w-full rounded-xl border border-ink/20 bg-white px-4 text-base uppercase">
+        </label>
+        <button type="submit" class="min-h-[48px] rounded-full bg-navy px-7 font-semibold text-cream disabled:opacity-50" :disabled="busy" x-text="busy ? 'Checking…' : 'Track order'"></button>
+      </form>
+      <p class="mt-3 text-[14px] text-ink/65" x-show="hint">Your recent order on this device: <button type="button" class="font-semibold text-[#247396] underline" @click="no=hint; check()" x-text="hint"></button></p>
+      <p class="mt-3 text-[14px] text-red-700" x-show="err" x-text="err"></p>
+
+      <template x-if="status">
+        <div class="mt-8 border-t border-ink/10 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-[.16em] text-ink/55">Order Reference</p>
+              <h2 class="font-display text-3xl" x-text="foundNo"></h2>
+            </div>
+            <span class="rounded-full px-4 py-1.5 text-[13px] font-bold" :class="badge.cls" x-text="badge.text"></span>
+          </div>
+
+          <!-- 4-step progress -->
+          <ol class="mt-8 grid gap-4 sm:grid-cols-4">
+            <template x-for="(step, idx) in steps" :key="step.label">
+              <li class="rounded-2xl border p-4" :class="step.done ? 'border-leaf bg-leaf/5' : step.active ? 'border-navy bg-navy/5' : 'border-ink/10 bg-paper/50'">
+                <span class="inline-grid h-7 w-7 place-items-center rounded-full text-[12px] font-bold" :class="step.done ? 'bg-leaf text-white' : step.active ? 'bg-navy text-cream' : 'bg-ink/10 text-ink/60'" x-text="step.done ? '✓' : (idx + 1)"></span>
+                <p class="mt-3 text-[14px] font-bold" x-text="step.label"></p>
+                <p class="mt-1 text-[12.5px] text-ink/65" x-text="step.sub"></p>
+              </li>
+            </template>
+          </ol>
+
+          <div class="mt-6 rounded-2xl bg-[#eaf3f4] p-4 text-[14px] text-[#15465b]" x-show="status.tracking_number">
+            <b>Courier Tracking Number:</b> <span class="price font-semibold" x-text="status.tracking_number"></span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a :href="'checkout.html#reorder'" class="inline-flex min-h-[46px] items-center rounded-full border-2 border-ink px-5 text-[14px] font-semibold hover:bg-ink hover:text-paper">Reorder this batch</a>
+            <a :href="KK.waLink('Hi! I would like an update on my order ' + foundNo + '.')" target="_blank" rel="noopener" class="inline-flex min-h-[46px] items-center rounded-full bg-[#1f8f4e] px-5 text-[14px] font-semibold text-white">WhatsApp support</a>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="card p-5">
+        <h3 class="font-display text-xl">Typical fulfilment timeline</h3>
+        <ul class="mt-2 space-y-1.5 text-[14px] text-ink/70">
+          <li><b>Plain Stock:</b> Ships in 2 working days (1 day Express).</li>
+          <li><b>Custom Printed:</b> Proof sent within 24h; ships 7 working days after approval (3 days Express).</li>
+          <li><b>Courier Transit:</b> 1–3 days West MY · 3–6 days East MY.</li>
+        </ul>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-display text-xl">Need to amend artwork or address?</h3>
+        <p class="mt-2 text-[14px] text-ink/70">Changes are accepted before written proof approval or dispatch. Reach our support team Mon–Fri, 9am–6pm MYT with your order number.</p>
+        <a :href="KK.waLink('Hi! I need to update details on my KotakKita order.')" class="mt-3 inline-block text-[14px] font-semibold text-[#247396] underline">Message on WhatsApp →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div id="cart-drawer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/renders/manifest.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener("alpine:init", () => {
+  Alpine.data("orderTracker", () => ({
+    no: "", foundNo: "", status: null, busy: false, err: "",
+    get hint() { const o = KK.load("kk_orders", []); return o.length ? o[0].order_number : ""; },
+    get badge() {
+      const s = this.status && this.status.payment_status;
+      if (this.status && this.status.fulfillment_status === "shipped") return { text: "Dispatched", cls: "bg-leaf text-white" };
+      if (s === "paid") return { text: "Confirmed · Paid", cls: "bg-leaf text-white" };
+      if (s === "pending_verification") return { text: "Verifying Payment", cls: "bg-kraftlt text-ink" };
+      return { text: "Awaiting Payment", cls: "bg-paper text-ink" };
+    },
+    get steps() {
+      const st = this.status || {};
+      const paid = st.payment_status === "paid";
+      const proofDone = st.proof_status === "approved" || st.proof_status === "not_required";
+      const prodDone = st.fulfillment_status === "shipped" || st.fulfillment_status === "delivered";
+      return [
+        { label: "Order & Payment", sub: paid ? "Payment confirmed" : st.payment_status === "pending_verification" ? "Receipt under review" : "Awaiting payment", done: paid, active: !paid },
+        { label: "Artwork Proof", sub: st.proof_status === "not_required" ? "Plain stock — skipped" : st.proof_status === "approved" ? "Approved for press" : "Digital proof sent via WhatsApp", done: paid && proofDone, active: paid && !proofDone },
+        { label: "Production", sub: prodDone ? "Packed & ready" : "Quality check & folding", done: prodDone, active: paid && proofDone && !prodDone },
+        { label: "Shipped", sub: st.tracking_number ? "In courier transit" : "Tracking sent on dispatch", done: st.fulfillment_status === "delivered", active: st.fulfillment_status === "shipped" }
+      ];
+    },
+    async check() {
+      const q = this.no.trim().toUpperCase();
+      this.err = ""; this.status = null;
+      if (!/^(KK|EP)-\d{6}-[A-Z0-9]{4}$/.test(q)) {
+        this.err = "Please enter a valid order number, e.g. KK-261222-A7K2.";
+        return;
+      }
+      this.busy = true;
+      try {
+        const st = await KK.db.orderStatus({ order_number: q });
+        if (!st) this.err = "No order found for that number. Please check your confirmation message or WhatsApp us.";
+        else { this.foundNo = q; this.status = st; }
+      } catch (e) {
+        this.err = "Could not check order status right now. Please try again.";
+      }
+      this.busy = false;
+    }
+  }));
+});
+</script>
+<script src="assets/vendor/alpine.min.js"></script>
+</body>
+</html>

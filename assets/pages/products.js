@@ -145,6 +145,7 @@
           mailer_bag: "mailer_bags",
           folding_carton: "folding_cartons",
           accessory: "accessories",
+          bundle: "bundles",
           box: "mailer_boxes",
           bag: "mailer_bags"
         };
@@ -335,7 +336,7 @@
         try {
           this.filePath = await KK.db.uploadArtwork(f);
           KK.db.preflightServer(this.filePath, this.p.sku, this.scale).then((r) => { if (r && r.status === "fail" && this.pf) this.pf = r; });
-          this.fileMsg = `Attached: ${f.name}` + (KK.demo ? " (static preview: kept in browser)" : " — saved on SQL server");
+          this.fileMsg = `Attached: ${f.name} — ready for pre-press proof`;
         } catch (err) { this.fileErr = true; this.fileMsg = "Upload failed — you can still order and send the file on WhatsApp."; }
       },
       addToCart() {

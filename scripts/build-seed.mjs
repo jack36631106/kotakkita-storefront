@@ -13,12 +13,61 @@ vm.runInNewContext(readFileSync(new URL("assets/data.js", root), "utf8"), ctx);
 
 const {
   CATALOG,
-  DELETED_LEGACY_SKUS,
   TIER3B_PROJECTS,
   PLATFORM_ADDONS,
   TEMPLATES,
   STORE_CONFIG
 } = ctx.window;
+
+const DELETED_LEGACY_SKUS = [
+  { sku: "SMP-KIT", old_title: "Eco Unboxing Sample Kit", reason: "Replaced by SP-ECO Starter Material & Size Sample Pack" },
+  { sku: "ML-KRF-P", old_title: "Plain Rigid Kraft Mailer 250 × 350 mm", reason: "Replaced by Water-Resistant Kraft Mailer Bag lineup (PM-S, PM-M, PM-L)" },
+  { sku: "ML-KRF-PR", old_title: "Low-MOQ Printed Rigid Kraft Mailer", reason: "Consolidated into PM-M with plain default + optional logo print upgrade" },
+  { sku: "BX-S", old_title: "Mailer Box S", reason: "Replaced by standardized Mailer Box lineup (MB-XS to MB-XL)" },
+  { sku: "BX-M", old_title: "Mailer Box M", reason: "Replaced by standardized MB-M Corrugated Mailer Box" },
+  { sku: "BX-F", old_title: "Bakery Window-less Box", reason: "Consolidated into standard Corrugated Mailer Box sizes & FC-FOD Folding Carton" },
+  { sku: "BX-L", old_title: "Heavy B-Flute Mailer Box L", reason: "Replaced by MB-L and MB-XL Corrugated Mailer Boxes" },
+  { sku: "BX-DUAL", old_title: "Full-Color Dual-Side Mailer Box", reason: "Consolidated into MB-* optional inside-lid print upgrade" },
+  { sku: "BX-RIGID-E", old_title: "Eco-Luxury Mono-Material Rigid Box", reason: "Replaced by FSC Paperboard Folding Cartons (FC-COS, FC-SUP, FC-FOD)" },
+  { sku: "ST-50", old_title: "Uncoated Kraft Round Sticker 50 mm", reason: "Replaced by AC-STKR ready-sourced Eco Kraft Seal Sticker add-on" },
+  { sku: "ST-RC", old_title: "Uncoated Matte Paper Label 75 × 40 mm", reason: "Removed previous sticker SKU" },
+  { sku: "SL-BOX-1C", old_title: "1-Colour Kraft Belly Band Sleeve", reason: "Removed previous sleeve SKU" },
+  { sku: "SL-BOX-FC", old_title: "Full-Color Recycled Cardboard Sleeve", reason: "Removed previous sleeve SKU" },
+  { sku: "SL-DEB", old_title: "Blind-Debossed Cotton Paper Belly Band", reason: "Removed previous sleeve SKU" },
+  { sku: "SL-SEED", old_title: "Plantable Wildflower Seed Paper Belly Band", reason: "Removed previous sleeve SKU" },
+  { sku: "TP-KRF-P", old_title: "Plain Unbleached Kraft Packing Tape", reason: "Replaced by AC-TAPE ready-sourced Kraft Paper Packing Tape add-on" },
+  { sku: "TP-KRF-PR", old_title: "Custom Logo Printed Kraft Packing Tape", reason: "Consolidated into AC-TAPE ready-stock add-on" },
+  { sku: "TS-ECO-P", old_title: "Plain Recycled Acid-Free FSC Tissue Paper", reason: "Removed previous tissue SKU" },
+  { sku: "TS-ECO-1C", old_title: "Custom Printed Soy-Ink FSC Tissue Paper", reason: "Removed previous tissue SKU" },
+  { sku: "TS-ECO-FC", old_title: "Full-Bleed Multi-Colour FSC Tissue", reason: "Removed previous tissue SKU" },
+  { sku: "FL-HCB", old_title: "Honeycomb Kraft Cushion Roll", reason: "Replaced by AC-FILL Kraft Cushioning Filler Paper add-on" },
+  { sku: "CD-SQ", old_title: "Square Mini Card 85 mm", reason: "Consolidated into AC-CARD FSC Recycled Thank-You Card add-on" },
+  { sku: "CD-A6", old_title: "Recycled Thank-You Card A6", reason: "Replaced by AC-CARD ready-sourced FSC Recycled Thank-You Card add-on" },
+  { sku: "TG-APP", old_title: "Recycled Apparel Hang Tag + Jute Twine", reason: "Removed previous hang tag SKU" },
+  { sku: "CD-COT", old_title: "Blind-Debossed FSC Cotton / Bamboo Card A6", reason: "Removed previous luxury card SKU" },
+  { sku: "CD-SEED", old_title: "Plantable Seed Paper Card / Tag", reason: "Removed previous seed card SKU" },
+  { sku: "TG-LUX", old_title: "600gsm Duplex Debossed Hang Tag + Cotton Cord", reason: "Removed previous luxury hang tag SKU" },
+  { sku: "BG-KRF-P", old_title: "Plain Kraft Paper Carry Bag (A4)", reason: "Replaced by Water-Resistant Kraft Mailer Bag lineup (PM-S/M/L)" },
+  { sku: "BG-KRF-PR", old_title: "Low-MOQ Printed Kraft Carry Bag (A4)", reason: "Removed carry bag SKU" },
+  { sku: "BG-KRF-LX", old_title: "200gsm Cotton-Ribbon Debossed Kraft Bag", reason: "Removed luxury bag SKU" },
+  { sku: "BG-COT", old_title: "Unbleached Organic Cotton / Linen Dust Bag", reason: "Removed dust bag SKU" },
+  { sku: "PC-CMP-P", old_title: "Plain Certified Compostable Stand-Up Pouch", reason: "Removed pouch SKU" },
+  { sku: "PC-CMP-FC", old_title: "Full-Color Certified Compostable Food Pouch", reason: "Removed pouch SKU" },
+  { sku: "BD-BEAUTY", old_title: "Beauty Starter Set", reason: "Replaced by BD-LAUNCH" },
+  { sku: "BD-FOOD", old_title: "Bakery Starter Set", reason: "Previously deleted legacy bundle SKU" },
+  { sku: "BD-JEWEL", old_title: "Jewellery Starter Set", reason: "Previously deleted legacy bundle SKU" },
+  { sku: "BX-XS", old_title: "Mini Jewellery Box", reason: "Previously deleted legacy box SKU" },
+  { sku: "BX-T", old_title: "Cosmetic Tuck-End Box", reason: "Previously deleted legacy box SKU" },
+  { sku: "ST-SQ", old_title: "Waterproof Square Sticker 40 mm", reason: "Previously deleted PP vinyl plastic sticker" },
+  { sku: "CD-HT", old_title: "Hang Tag 50 × 90 mm", reason: "Previously deleted legacy hang tag" },
+  { sku: "BG-MP", old_title: "Kraft Paper Mailer Bag 250 × 350 mm", reason: "Previously deleted legacy mailer bag" },
+  { sku: "BG-CB", old_title: "Kraft Carry Bag with Twisted Handle", reason: "Previously deleted legacy carry bag" },
+  { sku: "WR-TS", old_title: "Printed Tissue Paper 50 × 70 cm", reason: "Previously deleted legacy tissue" },
+  { sku: "WR-TP", old_title: "Printed Kraft Paper Tape 48 mm × 50 m", reason: "Previously deleted legacy tape" },
+  { sku: "CST-PULP", old_title: "Wet-Press Sugarcane Bagasse & Bamboo Molded Shell / Insert", reason: "Removed bespoke biomaterial project" },
+  { sku: "CST-SEAWEED", old_title: "Seaweed Natural Greaseproof Food Box & Bagasse Tray", reason: "Removed bespoke biomaterial project" },
+  { sku: "CST-MYCELIUM", old_title: "Mycelium Custom Shock-Proof Luxury Insert & Gift Box", reason: "Removed bespoke biomaterial project" }
+];
 
 const q = (v) => (v === null || v === undefined ? "NULL" : `'${String(v).replace(/'/g, "''")}'`);
 const json = (v) => q(JSON.stringify(v));

@@ -8,13 +8,14 @@
       recent: [],
       init() { this.recent = KK.recent().slice(0, 6); },
 
-      /* 02 · categories (4 product-type groups) */
+      /* 02 · categories (5 product-type groups) */
       get categories() {
         const lead = {
           mailer_boxes: "MB-M",
           mailer_bags: "PM-M",
           folding_cartons: "FC-COS",
-          accessories: "AC-FILL"
+          accessories: "AC-FILL",
+          bundles: "SP-ECO"
         };
         return (window.PRODUCT_GROUPS || []).filter((g) => g.id !== "popular").map((g) => {
           const items = (g.skus || []).map(KK.product).filter(Boolean);
@@ -33,7 +34,32 @@
       /* 04 · shop grid */
       get shopList() {
         if (this.shopTab === "new") return CATALOG.slice().sort((a, b) => (b.added_on || "").localeCompare(a.added_on || "")).slice(0, 8);
-        return ["MB-M", "MB-S", "PM-M", "FC-COS", "FC-FOD", "AC-TAPE", "AC-FILL", "AC-CARD"].map(KK.product).filter(Boolean);
+        return ["MB-M", "MB-M-W", "PM-M", "FC-COS", "SP-ECO", "BD-LAUNCH", "AC-TAPE", "AC-FILL"].map(KK.product).filter(Boolean);
+      },
+
+      /* Size matcher calculator */
+      sz: { l: "", w: "", h: "" },
+      get sizeMatch() {
+        const L = parseFloat(this.sz.l) || 0, W = parseFloat(this.sz.w) || 0, H = parseFloat(this.sz.h) || 0;
+        if (!L || !W) return null;
+        const dims = [L, W].sort((a, b) => b - a);
+        const pad = 15;
+        const boxes = CATALOG.filter((p) => p.category === "mailer_box" && p.surface === "kraft").filter((p) => {
+          const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
+          if (n.length < 3) return false;
+          const bDims = [n[0], n[1]].sort((a, b) => b - a);
+          return bDims[0] >= dims[0] + pad && bDims[1] >= dims[1] + pad && n[2] >= (H ? H + 8 : 0);
+        });
+        if (boxes.length) return { sku: boxes[0].sku, p: boxes[0], note: `Comfortably fits ${L} × ${W}${H ? " × " + H : ""} mm with ~15 mm cushion space.` };
+        if (!H || H <= 40) {
+          const bags = CATALOG.filter((p) => p.category === "mailer_bag").filter((p) => {
+            const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
+            const bDims = [n[0], n[1]].sort((a, b) => b - a);
+            return bDims[0] >= dims[0] + 20 && bDims[1] >= dims[1] + 20;
+          });
+          if (bags.length) return { sku: bags[0].sku, p: bags[0], note: `Recommended rain-safe paper mailer for flat/soft items.` };
+        }
+        return { sku: null, p: null, note: "Exceeds standard stock sizes — request a custom dieline quote." };
       },
 
       /* 03 · true facts only */
@@ -55,12 +81,12 @@
       ],
 
       faq: [
-        ["What are your 3 main packaging lines?", "1) Corrugated Mailer Boxes (5 standard sizes XS–XL in natural kraft, plain stock default with optional logo print), 2) Water-Resistant & Extra-Thick Paper Mailer Bags (3 apparel sizes S–L), and 3) FSC Paperboard Folding Cartons (brand-grade CMYK cartons for cosmetics, supplements & food)."],
+        ["What are your main packaging lines?", "Corrugated Mailer Boxes (brown & white kraft, XS–XL), Water-Resistant Paper Mailer Bags (S–L), FSC Paperboard Folding Cartons (CMYK inner boxes for beauty, supplements & food), Packing Essentials (kraft tape, honeycomb wrap, thermal labels, stickers & cards), plus Sample Packs and Seller Bundles."],
         ["Are your paper mailer bags waterproof for rainy transit?", "Yes. PM-S, PM-M and PM-L use thickened 160–200 gsm kraft/recycled paper finished with an eco plant-wax or aqueous water-resistant barrier coating so they resist rain splashes without plastic poly film."],
-        ["Do Corrugated Mailer Boxes require printing?", "No — plain natural brown kraft stock is our primary ready-stock option for fastest dispatch and lowest cost. You can toggle Preset Template or Add Logo Print (+print surcharge) anytime in the 3D Studio."],
-        ["Why do FSC Folding Cartons have a 100-pc minimum & custom print?", "Our FSC Folding Cartons (FC-COS, FC-SUP, FC-FOD) are 350 gsm smooth retail inner boxes built for brands showcasing products on store/marketplace pages, printed full-color CMYK with water-based varnish included."],
-        ["Can I add tape, filler paper, stickers and cards to my box order?", "Yes — all 4 Packing Add-On Accessories (AC-TAPE, AC-FILL, AC-STKR, AC-CARD) are ready-sourced stock items you can add in 1 click directly inside the 3D Studio or Cart Drawer."],
-        ["How do I pay & verify orders?", "FPX online banking, Visa/Mastercard, GrabPay, or DuitNow transfer with receipt upload. All totals are re-calculated from our SQLite products table on server.mjs."]
+        ["Can I order samples before committing to 50 or 100 pcs?", "Yes — grab the Starter Material & Size Sample Pack (SP-ECO) for RM 19 to test board thickness, mailer sizes, rain-safe bags, paper tape, and card stock before placing your main order."],
+        ["Do Corrugated Mailer Boxes require printing?", "No — plain kraft stock ships fastest in 2 working days at our lowest price. You can switch to Logo Template or Add Logo Print in the 3D Studio anytime."],
+        ["Why do FSC Folding Cartons have a 100-pc minimum & custom print?", "Our FSC Folding Cartons (FC-COS, FC-SUP, FC-FOD) are 350 gsm smooth retail inner boxes printed full-color CMYK with water-based protective varnish included."],
+        ["How do I pay & approve artwork?", "Pay via FPX online banking, Visa/Mastercard, GrabPay, or DuitNow transfer. Every custom-printed order receives a final digital proof on WhatsApp for written approval before production begins."]
       ]
     }));
 

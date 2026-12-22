@@ -42,7 +42,7 @@
                 <label class="text-[13px] text-ink/60">Width<input type="number" inputmode="numeric" min="1" x-model="f.w" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base text-ink" placeholder="200"></label>
                 <label class="text-[13px] text-ink/60">Height<input type="number" inputmode="numeric" min="0" x-model="f.h" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base text-ink" placeholder="80"></label>
               </div>
-              <p class="mt-1 text-[13px] text-ink/60">Flat items (cards, sleeves, pouches): leave height empty.</p>
+              <p class="mt-1 text-[13px] text-ink/60">Flat items (cards, mailer bags, stickers): leave height empty.</p>
             </fieldset>
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -59,27 +59,36 @@
               <textarea x-model="f.notes" rows="3" maxlength="600" class="mt-1 w-full rounded-lg border border-ink/20 bg-white p-3 text-base font-normal" placeholder="e.g. Custom 280×180×90 mm brown kraft mailer box with 1-color logo, or custom FSC folding carton for 60 ml bottle"></textarea></label>
 
             <div class="grid gap-4 sm:grid-cols-2">
-              <label class="block text-[14px] font-semibold">Your name
+              <label class="block text-[14px] font-semibold">Your name *
                 <input x-model="f.name" autocomplete="name" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal">
                 <span class="mt-1 block text-[14px] font-normal text-red-700" x-show="err.name" x-text="err.name"></span></label>
-              <label class="block text-[14px] font-semibold">WhatsApp number
+              <label class="block text-[14px] font-semibold">Company / brand name
+                <input x-model="f.company" autocomplete="organization" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal" placeholder="Optional — for corporate quotes"></label>
+              <label class="block text-[14px] font-semibold">WhatsApp number *
                 <input x-model="f.phone" type="tel" inputmode="tel" autocomplete="tel" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal" placeholder="012-345 6789">
                 <span class="mt-1 block text-[14px] font-normal text-red-700" x-show="err.phone" x-text="err.phone"></span></label>
+              <label class="block text-[14px] font-semibold">Email address
+                <input x-model="f.email" type="email" autocomplete="email" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal" placeholder="Optional — to receive PDF quote"></label>
+              <label class="block text-[14px] font-semibold">Target delivery date
+                <input x-model="f.targetDate" type="date" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal"></label>
+              <label class="block text-[14px] font-semibold">Artwork / brief file <span class="font-normal text-ink/60">(optional)</span>
+                <input type="file" accept=".png,.jpg,.jpeg,.svg,.pdf,.ai" @change="onFile($event)" class="mt-1 block w-full text-[13px] file:mr-2 file:min-h-[40px] file:rounded-full file:border-0 file:bg-ink file:px-3 file:text-xs file:font-semibold file:text-paper">
+                <span class="mt-1 block text-[12px] text-ink/60" x-show="fileName" x-text="'Attached: ' + fileName"></span></label>
             </div>
           </div>
 
           <p class="mt-4 text-[14px] text-red-700" x-show="saveErr" x-text="saveErr"></p>
           <button type="submit" class="mt-6 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-stamp text-[17px] font-semibold text-white hover:bg-stamp/90 disabled:opacity-60" :disabled="busy">
-            <span x-text="busy ? 'Saving to SQL…' : 'Save quote & open WhatsApp'"></span></button>
+            <span x-text="busy ? 'Submitting request…' : 'Submit quote & open WhatsApp'"></span></button>
         </form>
       </template>
 
       <!-- SUCCESS -->
       <template x-if="done">
         <div>
-          <p class="text-[14px] font-semibold text-stamp">Request recorded in SQL</p>
+          <p class="text-[14px] font-semibold text-stamp">Enquiry received</p>
           <h1 class="font-display text-[clamp(30px,4.5vw,44px)] font-black leading-[1.05]">Reference <span class="whitespace-nowrap" x-text="ref"></span></h1>
-          <p class="mt-2 text-[16px] text-ink/70">Send this message on WhatsApp so we can start your partner quote.</p>
+          <p class="mt-2 text-[16px] text-ink/70">Our packaging team typically replies within 1 working day. Continue on WhatsApp to attach extra reference photos.</p>
           <pre class="mt-4 whitespace-pre-wrap rounded-xl bg-white p-4 font-sans text-[15px]" x-text="msg"></pre>
           <div class="mt-4 flex flex-wrap gap-3">
             <a :href="KK.waLink(msg)" target="_blank" rel="noopener" class="inline-flex min-h-[50px] items-center rounded-full bg-[#1f8f4e] px-6 font-semibold text-white">Open WhatsApp chat</a>
@@ -96,14 +105,24 @@
     <aside class="space-y-4">
       <div class="photo aspect-[3/2]" data-source="stand-in" data-subject="corrugated shipping boxes in several sizes"><img src="assets/img/photo-f69576548-960.jpg" srcset="assets/img/photo-f69576548-500.jpg 500w, assets/img/photo-f69576548-960.jpg 960w, assets/img/photo-f69576548.jpg 1280w" sizes="(min-width: 768px) 40vw, 92vw" alt="Corrugated shipping boxes in several sizes standing open on a floor" width="1280" height="853"></div>
       <div class="mat-field overflow-hidden rounded-3xl p-6 text-paper">
-        <h2 class="font-display text-2xl font-extrabold">Asset-Light MY Partner Network</h2>
-        <ul class="mt-4 space-y-2.5 text-[14px]">
-          <template x-for="pt in STORE_CONFIG.demoPartners" :key="pt.id">
-            <li class="rounded-xl bg-white/10 p-3">
-              <b class="block text-gold" x-text="pt.name"></b>
-              <span class="text-paper/75" x-text="pt.contact"></span>
-            </li>
-          </template>
+        <h2 class="font-display text-2xl font-extrabold">Why Order Custom With Us</h2>
+        <ul class="mt-4 space-y-3 text-[14px]">
+          <li class="rounded-xl bg-white/10 p-3">
+            <b class="block text-gold">Custom Dielines &amp; Structural Support</b>
+            <span class="text-paper/75">Send your product dimensions and we prepare production-ready PDF dielines before printing.</span>
+          </li>
+          <li class="rounded-xl bg-white/10 p-3">
+            <b class="block text-gold">Corporate &amp; Bulk Accounts</b>
+            <span class="text-paper/75">Staged warehouse deliveries, recurring restock pricing, and dedicated WhatsApp account support.</span>
+          </li>
+          <li class="rounded-xl bg-white/10 p-3">
+            <b class="block text-gold">Audited Local Production</b>
+            <span class="text-paper/75">Produced across certified corrugated, paper bag, and FSC offset facilities in Melaka &amp; Selangor.</span>
+          </li>
+          <li class="rounded-xl bg-white/10 p-3">
+            <b class="block text-gold">Response Time</b>
+            <span class="text-paper/75">Quotes issued within 1 working day · Mon–Fri, 9:00 AM – 6:00 PM MYT.</span>
+          </li>
         </ul>
       </div>
       <div class="sheet p-6">

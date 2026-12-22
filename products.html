@@ -41,14 +41,14 @@
             <div class="absolute inset-0" x-html="faceSVG"></div>
             <div class="safe" :style="safeStyle" x-show="printed"><span class="safe-label">Safe print area</span></div>
             <template x-if="printed && mode==='upload' && logo">
-              <img :src="logo.src" alt="Your logo on the packaging" class="art" :class="ink==='white' ? 'ink-white' : 'ink-dark'" :style="artStyle">
+              <img :src="logo.src" alt="Your logo on the packaging" class="art" :class="KK.inkFilterClass(ink)" :style="artStyle">
             </template>
             <template x-if="printed && mode==='upload' && !logo">
               <div class="art grid place-items-center text-center text-[clamp(12px,2.6cqw,16px)] font-semibold text-stamp" :style="artStyle + ';aspect-ratio:2/1'">
                 <span x-text="fileName ? 'Vector file attached — placed on your WhatsApp proof' : 'Your logo goes here'"></span></div>
             </template>
             <template x-if="printed && mode==='template'">
-              <div class="art text-center leading-none" :class="ink==='white' ? 'ink-white-text' : 'ink-dark-text'" :style="artStyle + ';font-size:' + (safe.w*scale/100*0.15).toFixed(2) + 'cqw'">
+              <div class="art text-center leading-none" :class="KK.inkTextClass(ink)" :style="artStyle + ';font-size:' + (safe.w*scale/100*0.15).toFixed(2) + 'cqw'">
                 <div x-show="tpl==='center'">
                   <div class="font-display font-black uppercase tracking-[.08em]" style="font-size:1em" x-text="brand || 'Your Brand'"></div>
                   <div class="mt-[.35em] italic" style="font-size:.38em" x-text="tagline" x-show="tagline"></div>
@@ -103,7 +103,7 @@
               </div>
               <label class="block rounded-xl border-2 border-dashed border-ink/25 bg-white p-4 text-center hover:border-stamp">
                 <span class="block text-[15px] font-semibold">Upload your artwork</span>
-                <span class="block text-[13px] text-ink/60">PNG, SVG, PDF or AI · up to 20 MB · saved on our SQL server</span>
+                <span class="block text-[13px] text-ink/60">PNG, SVG, PDF or AI · up to 20 MB · attached securely to your order</span>
                 <input type="file" class="mt-3 block w-full text-[15px] file:mr-3 file:min-h-[40px] file:rounded-full file:border-0 file:bg-ink file:px-4 file:font-semibold file:text-paper" accept=".png,.svg,.jpg,.jpeg,.pdf,.ai" @change="onFile($event)">
               </label>
               <p class="text-[14px]" x-show="fileMsg" :class="fileErr ? 'text-red-700' : 'text-ink/70'" x-text="fileMsg"></p>
@@ -114,6 +114,16 @@
                 </ul>
                 <p class="mt-1.5 text-[12px] text-ink/75" x-show="pf && pf.status!=='pass'">Low-res Canva PNG or screenshot? Tick <b>Artwork Touch-Up (+RM 15)</b> at checkout and we'll vectorize it before your WhatsApp proof.</p>
               </div>
+              <details class="rounded-xl border border-ink/10 bg-white p-3.5 text-[13.5px]">
+                <summary class="cursor-pointer font-semibold text-[#15465b]">Artwork Guidelines &amp; File Prep FAQ</summary>
+                <ul class="mt-2.5 list-disc space-y-1 pl-5 text-ink/75">
+                  <li><b>Best formats:</b> Vector PDF, AI, or SVG with outlined fonts.</li>
+                  <li><b>Raster images:</b> Transparent PNG at <b>300 DPI</b> or higher at actual print width.</li>
+                  <li><b>Bleed &amp; safe zone:</b> Keep critical text inside the dashed safe area; add 3 mm bleed for full-edge FSC carton designs.</li>
+                  <li><b>Line weight:</b> Avoid lines thinner than 0.5 pt so ink stays crisp on textured kraft.</li>
+                  <li><b>Colour note:</b> Water-based ink prints slightly warmer/softer on natural brown kraft than backlit RGB screens.</li>
+                </ul>
+              </details>
             </div>
 
             <!-- template -->
@@ -134,17 +144,23 @@
             <div x-show="printed" class="grid gap-4 rounded-xl bg-ink/[.04] p-4 sm:grid-cols-2">
               <label class="text-[14px] font-semibold">Scale <span class="font-normal text-ink/60" x-text="scale + '%'"></span>
                 <input type="range" min="20" max="100" x-model.number="scale" class="mt-1 w-full accent-[#5f6e58]"></label>
-              <div class="text-[14px] font-semibold">Ink
-                <div class="mt-1 grid grid-cols-2 gap-1 rounded-full bg-white p-1">
-                  <button type="button" class="min-h-[38px] rounded-full" :class="ink==='dark' ? 'bg-ink text-paper' : ''" @click="ink='dark'">Dark ink</button>
-                  <button type="button" class="min-h-[38px] rounded-full" :class="ink==='white' ? 'bg-ink text-paper' : ''" @click="ink='white'">White ink</button>
+              <div class="text-[14px] font-semibold">Water-based ink colour
+                <div class="mt-1.5 flex flex-wrap gap-1.5">
+                  <template x-for="ic in (window.INK_COLORS || [{id:'dark',label:'Charcoal Black',hex:'#1b1f1a'},{id:'white',label:'Opaque White',hex:'#f7f5f0'}])" :key="ic.id">
+                    <button type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-semibold transition"
+                      :class="ink===ic.id ? 'border-navy bg-navy text-cream' : 'border-ink/20 bg-white hover:border-ink/50'"
+                      @click="ink=ic.id">
+                      <span class="h-3.5 w-3.5 rounded-full border border-black/15" :style="'background:' + ic.hex"></span>
+                      <span x-text="ic.label"></span>
+                    </button>
+                  </template>
                 </div></div>
               <label class="text-[14px] font-semibold">Left ↔ right<input type="range" min="-40" max="40" x-model.number="posX" class="mt-1 w-full accent-[#5f6e58]"></label>
               <label class="text-[14px] font-semibold">Up ↕ down<input type="range" min="-40" max="40" x-model.number="posY" class="mt-1 w-full accent-[#5f6e58]"></label>
               <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
                 <button type="button" class="min-h-[40px] rounded-full border border-ink/25 bg-white px-4 text-[14px] font-semibold" @click="posX=0;posY=0">Center artwork</button>
                 <p class="text-[13px] text-ink/60" x-show="ink==='white' && !kraftFace">White ink is meant for kraft board — on light stock it won't show.</p>
-                <p class="text-[13px] text-ink/60" x-show="ink==='dark'">Water-based dark ink (or inkless blind deboss on cotton/luxury SKUs).</p>
+                <p class="text-[13px] text-ink/60" x-show="ink!=='white'">Printed with low-VOC water-based aqueous inks for clean recyclability.</p>
               </div>
             </div>
           </div>
@@ -154,6 +170,7 @@
         <div class="sheet p-5 md:p-6" x-show="p">
           <div class="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
             <span class="rounded-full bg-mat px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-paper" x-text="KK.typeLabel(p)"></span>
+            <span class="rounded-full bg-leaf/15 px-2.5 py-0.5 text-[11px] font-bold text-leaf" x-text="p.stock_status || 'In Stock'"></span>
             <span class="rounded-full bg-kraftlt px-2.5 py-0.5 text-[11px] text-ink" x-text="'MOQ ' + p.moq"></span>
             <span class="text-ink/60" x-text="p.sku"></span>
           </div>
@@ -280,6 +297,7 @@
             <button id="main-atc" type="button" class="pill pill-navy flex-1 justify-between" @click="addToCart()"><span>Add to cart · <span class="price" x-text="KK.rm(total)"></span></span><span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
             <button type="button" class="round-btn h-[52px] w-[52px] border border-ink/20" @click="$store.wish.toggle(p.sku)" :aria-pressed="p && $store.wish.has(p.sku)" :aria-label="p && ($store.wish.has(p.sku) ? 'Remove from saved' : 'Save for later')"><svg viewBox="0 0 24 24" class="h-5 w-5" :class="p && $store.wish.has(p.sku) ? 'fill-kraftdk text-kraftdk' : 'fill-none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></svg></button>
             <a :href="p ? p.dieline_url : '#'" download class="inline-flex min-h-[52px] items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-paper">PDF dieline</a>
+            <button type="button" class="inline-flex min-h-[52px] items-center rounded-full border border-ink/20 bg-white px-4 text-[14px] font-semibold hover:border-ink/50" @click="navigator.clipboard && navigator.clipboard.writeText(location.href); $store.cart.flash('Product link copied')">Share</button>
           </div>
           <p class="mt-2 text-[13px] text-ink/60" x-show="printed">Printed orders: we WhatsApp you a final proof for written approval before anything is printed.</p>
 
@@ -337,15 +355,19 @@
                 <dt class="text-ink/60">Flute</dt><dd x-text="p && p.flute"></dd>
                 <dt class="text-ink/60">Paper</dt><dd x-text="p && (p.gsm + ' gsm')"></dd>
                 <dt class="text-ink/60">Weight</dt><dd x-text="p && (p.weight_grams + ' g each')"></dd>
+                <dt class="text-ink/60">Packing</dt><dd x-text="p && (p.pack_note || 'Shipped flat-packed')"></dd>
               </dl>
             </div>
             <div x-show="tab==='eco'" class="mt-3 space-y-3">
               <template x-if="p && p.supplier_doc_verified && p.eco_badges.length">
                 <ul class="space-y-2">
                   <template x-for="b in p.eco_badges" :key="b.type">
-                    <li class="flex items-start gap-3 rounded-xl bg-white p-3">
-                      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-[13px] font-semibold text-white"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span x-text="b.type"></span></span>
-                      <span class="text-[14px]"><span x-text="'Verified against: ' + b.doc"></span><br><span class="text-ink/55" x-text="'Document ref: ' + b.ref"></span></span>
+                    <li class="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-white p-3">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-[13px] font-semibold text-white"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span x-text="b.type"></span></span>
+                        <span class="text-[14px]"><span x-text="b.doc"></span><br><span class="text-ink/55" x-text="'Ref: ' + b.ref"></span></span>
+                      </div>
+                      <a x-show="b.url" :href="b.url" download class="shrink-0 rounded-full border border-ink/15 px-3 py-1 text-[12px] font-semibold text-[#247396] hover:bg-navy hover:text-cream">Spec PDF</a>
                     </li>
                   </template>
                 </ul>
@@ -396,7 +418,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-tight">Products by Type</h2>
-        <p class="text-[14px] text-ink/60">3 Core Packaging Lines + 4 Ready-Sourced Packing Add-Ons — 15 plastic-free items classified strictly by product type</p>
+        <p class="text-[14px] text-ink/60">Corrugated mailer boxes, rain-safe paper mailer bags, FSC folding cartons, packing essentials, sample packs &amp; seller bundles</p>
       </div>
       <p class="text-[15px] text-ink/60"><span x-text="list.length"></span> products</p>
     </div>

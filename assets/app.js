@@ -169,7 +169,7 @@
       const addons_sen = artwork_touchup ? (C.artworkTouchupSen || 1500) : 0;
       const shipping = KK.shippingSen(payload.region, grams, subtotal);
       const order = {
-        order_number: KK.refNo("EP"),
+        order_number: KK.refNo("KK"),
         customer_name: payload.customer_name, company_name: payload.company_name || "",
         customer_phone: payload.customer_phone, customer_email: payload.customer_email || "",
         region: payload.region, shipping_address: payload.shipping_address,
@@ -631,14 +631,39 @@
     tape: "Kraft Paper Tape",
     filler_paper: "Kraft Filler Paper",
     eco_sticker: "Eco Paper Sticker",
-    thankyou_card: "Thank-You Card"
+    thankyou_card: "Thank-You Card",
+    sample_pack: "Sample Kit",
+    bundle: "Seller Bundle"
   }[p && p.family] || "Eco Packaging");
+
+  KK.inkLabel = (id) => ((window.INK_COLORS || []).find((c) => c.id === id) || {}).label || (id === "white" ? "Opaque White" : "Charcoal Black");
+  KK.inkFilterClass = (id) => ({ white: "ink-white", navy: "ink-navy", forest: "ink-forest", rust: "ink-rust" }[id] || "ink-dark");
+  KK.inkTextClass = (id) => ({ white: "ink-white-text", navy: "ink-navy-text", forest: "ink-forest-text", rust: "ink-rust-text" }[id] || "ink-dark-text");
+
+  const I18N = {
+    en: { about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us", cta_sub: "Free West MY shipping from RM 300 · Plastic-free packaging · Mon–Fri 9am–6pm MYT" },
+    bm: { about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami", cta_sub: "Penghantaran percuma Semenanjung dari RM 300 · Bebas plastik · Isn–Jum 9pg–6ptg MYT" },
+    zh: { about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们", cta_sub: "西马满 RM 300 免运费 · 无塑环保包装 · 周一至五 9am–6pm MYT" }
+  };
+  KK.t = (k) => {
+    const lang = (window.Alpine && Alpine.store("lang") && Alpine.store("lang").code) || KK.load("kk_lang", "en");
+    return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+  };
 
   /* =====================================================================
      ALPINE: stores + shared components
      ===================================================================== */
   document.addEventListener("alpine:init", () => {
     Alpine.store("sys", { demo: KK.demo });
+    Alpine.store("lang", {
+      code: KK.load("kk_lang", "en"),
+      set(c) { this.code = ["en", "bm", "zh"].includes(c) ? c : "en"; KK.save("kk_lang", this.code); },
+      t(k) { return (I18N[this.code] && I18N[this.code][k]) || I18N.en[k] || k; }
+    });
+    Alpine.store("pdpa", {
+      ok: !!KK.load("kk_pdpa_ok", false),
+      accept() { this.ok = true; KK.save("kk_pdpa_ok", true); }
+    });
     KK.checkSqlServer().then((live) => { Alpine.store("sys").demo = !live; });
 
     const cleanCart = KK.load("kk_cart", []).filter((i) => i && KK.product(i.sku));
@@ -694,7 +719,10 @@
       reviews: [], testimonials: [], loaded: false,
       async load() {
         const [r, t] = await Promise.all([KK.db.listReviews().catch(() => []), KK.db.listTestimonials().catch(() => [])]);
-        this.reviews = r || []; this.testimonials = t || []; this.loaded = true;
+        const seed = window.SEED_REVIEWS || [];
+        this.reviews = (r && r.length) ? r.concat(seed) : seed;
+        this.testimonials = t || [];
+        this.loaded = true;
       },
       stats(sku) {
         const rs = this.reviews.filter((r) => r.sku === sku);
@@ -731,7 +759,8 @@
           mailer_box: "corrugated mailer box kraft e-flute b-flute",
           mailer_bag: "water resistant kraft paper mailer bag apparel",
           folding_carton: "fsc paperboard folding carton cosmetic supplement food",
-          accessory: "paper tape honeycomb filler cushion sticker thank you card"
+          accessory: "paper tape honeycomb filler cushion sticker thank you card thermal label waybill",
+          bundle: "sample pack swatch kit bundle starter beauty apparel"
         };
         return window.CATALOG.filter((p) => {
           const hay = [p.title, p.sku, p.fits_guide, p.material_spec, KK.typeLabel(p), cat[p.category], p.industries.join(" ")].join(" ").toLowerCase();
@@ -780,17 +809,27 @@
     @mouseleave="mega=false" @click.outside="mega=false; menu=false"
     @keydown.escape.window="menu=false; mega=false"
     @keydown.window="if ($event.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { $event.preventDefault(); $store.ui.openSearch(); }">
+    <div class="bg-[#0f1d33] px-4 py-1.5 text-[#f5ecdf]">
+      <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 text-[12px]">
+        <span x-text="$store.lang.t('cta_sub')">Free West MY shipping from RM 300 · Plastic-free packaging · Mon–Fri 9am–6pm MYT</span>
+        <div class="flex items-center gap-1" role="group" aria-label="Language">
+          <template x-for="lg in [{c:'en',l:'EN'},{c:'bm',l:'BM'},{c:'zh',l:'中文'}]" :key="lg.c">
+            <button type="button" class="rounded px-2 py-0.5 text-[11px] font-bold transition" :class="$store.lang.code===lg.c ? 'bg-[#f5ecdf] text-[#0f1d33]' : 'text-[#f5ecdf]/70 hover:text-white'" @click="$store.lang.set(lg.c)" x-text="lg.l"></button>
+          </template>
+        </div>
+      </div>
+    </div>
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-6 px-5 py-3">
       <a href="index.html" class="shrink-0 text-[#15465b]" aria-label="${C.brand} home">${brandLockup}</a>
-      <nav class="hidden items-center gap-8 text-[15px] font-medium text-[#15465b] lg:flex" aria-label="Main">
-        <a href="index.html#about" class="py-2 transition-colors hover:text-[#247396]">About</a>
+      <nav class="hidden items-center gap-7 text-[15px] font-medium text-[#15465b] lg:flex" aria-label="Main">
+        <a href="about.html" class="py-2 transition-colors hover:text-[#247396] ${page === "about.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('about')">About</a>
         <button type="button" class="flex items-center gap-1 py-2 transition-colors hover:text-[#247396]" :class="mega || '${page}'==='products.html' ? 'text-[#247396] font-semibold' : ''" :aria-expanded="mega" aria-controls="mega-products" @mouseenter="mega=true" @click="mega=!mega">
-          <span>Products</span>
+          <span x-text="$store.lang.t('products')">Products</span>
           <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 transition-transform" :class="mega && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <a href="products.html#price-list" class="py-2 transition-colors hover:text-[#247396]">Boxes Price List</a>
-        <a href="index.html#showcase" class="py-2 transition-colors hover:text-[#247396]">Showcase</a>
-        <a href="custom.html" class="py-2 transition-colors hover:text-[#247396] ${page === "custom.html" ? "font-semibold text-[#247396]" : ""}">Contact Us</a>
+        <a href="products.html#price-list" class="py-2 transition-colors hover:text-[#247396]" x-text="$store.lang.t('prices')">Price List</a>
+        <a href="track.html" class="py-2 transition-colors hover:text-[#247396] ${page === "track.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('track')">Track Order</a>
+        <a href="custom.html" class="py-2 transition-colors hover:text-[#247396] ${page === "custom.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('contact')">Contact Us</a>
       </nav>
       <div class="flex items-center gap-1 text-[#15465b]">
         <button type="button" class="round-btn hover:bg-[#15465b]/10" @click="$store.ui.openSearch()" aria-label="Search products (press /)">${icon.search}</button>
@@ -830,9 +869,9 @@
     </div>
 
     <nav id="mobile-menu" x-show="menu" x-transition.opacity class="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-[#15465b]/10 bg-[#eaf3f4] px-5 pb-6 pt-3 text-[#15465b] lg:hidden" style="display:none" aria-label="Mobile">
-      <a href="index.html#about" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium">About</a>
+      <a href="about.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('about')">About</a>
       <button type="button" class="flex min-h-[48px] w-full items-center justify-between border-b border-[#15465b]/10 text-[16px] font-semibold" @click="mobProducts=!mobProducts">
-        <span>Products</span><span x-text="mobProducts ? '−' : '+'"></span>
+        <span x-text="$store.lang.t('products')">Products</span><span x-text="mobProducts ? '−' : '+'"></span>
       </button>
       <div x-show="mobProducts" class="space-y-3 border-b border-[#15465b]/10 py-3 pl-2">
         <template x-for="g in groups.filter(x => x.id !== 'popular')" :key="g.id">
@@ -846,38 +885,62 @@
           </div>
         </template>
       </div>
-      <a href="products.html#price-list" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium">Boxes Price List</a>
-      <a href="index.html#showcase" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium">Showcase</a>
-      <a href="custom.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between text-[16px] font-medium">Contact Us</a>
+      <a href="products.html#price-list" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('prices')">Price List</a>
+      <a href="track.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('track')">Track Order</a>
+      <a href="custom.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between text-[16px] font-medium" x-text="$store.lang.t('contact')">Contact Us</a>
     </nav>
-    <div x-show="$store.sys.demo" style="display:none" class="bg-[#15465b] px-4 py-1 text-center text-[12px] text-[#eaf3f4]">Static preview mode — run <code>node server.mjs</code> to persist orders, quotes &amp; reviews in SQLite (<code>sql/kotakkita.db</code>).</div>
   </header>`;
 
   const footer = document.getElementById("site-footer");
   if (footer) footer.outerHTML = `
-  <footer class="no-print mt-20 rounded-t-[36px] bg-navy text-cream/75">
-    <div class="mx-auto grid max-w-[1320px] gap-10 px-5 pb-10 pt-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+  <footer class="no-print mt-20 rounded-t-[36px] bg-navy text-cream/75" x-data="{ subVal: '', subDone: false, subMsg: '', subscribe() { if (!this.subVal.trim()) return; const list = KK.load('kk_newsletter', []); list.unshift({ contact: this.subVal.trim(), at: new Date().toISOString() }); KK.save('kk_newsletter', list.slice(0,20)); this.subDone = true; this.subMsg = 'Subscribed! We will share seasonal stock & packaging updates.'; this.subVal = ''; } }">
+    <div class="mx-auto grid max-w-[1320px] gap-10 px-5 pb-10 pt-16 md:grid-cols-[1.4fr_1fr_1fr_1.15fr]">
       <div><a href="index.html" class="text-cream">${brandLockup}</a>
-        <p class="mt-5 max-w-xs text-[15px] leading-relaxed">${C.tagline}. 100% plastic-free mono-material lineup produced by vetted Malaysian print partners.</p>
-        <a href="${KK.waLink("Hi! I have a question about KotakKita eco packaging.")}" class="pill pill-light mt-6">WhatsApp us <span class="chip">${icon.arrow}</span></a></div>
-      <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Product Types</p>
-        ${GROUPS.filter((g) => g.id !== "popular").map((g) => `<a class="block py-1 hover:text-cream" href="products.html#${g.id}">${g.label}</a>`).join("")}</div>
-      <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Help &amp; Quotes</p>
-        <a class="block py-1.5 hover:text-cream" href="products.html#price-list">Boxes Price List</a>
-        <a class="block py-1.5 hover:text-cream" href="custom.html">Contact &amp; Custom Quote</a>
-        <a class="block py-1.5 hover:text-cream" href="products.html#mb-m">Flagship Mailer Box M</a>
-        <a class="block py-1.5 hover:text-cream" href="products.html#accessories">Packing Add-Ons</a>
-        <a class="block py-1.5 hover:text-cream" href="checkout.html#reorder">Track &amp; reorder</a>
-        <a class="block py-1.5 hover:text-cream" href="checkout.html#review">Review a past order</a>
-        <a class="block py-1.5 hover:text-cream" href="index.html#faq">FAQ</a></div>
-      <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Eco Commitments</p>
-        <p class="py-1.5">100% plastic-free (zero PP film)</p>
-        <p class="py-1.5">Verified supplier eco documents</p>
-        <p class="py-1.5">Express 2–3 days (+20%) option</p>
-        <p class="py-1.5">+RM 15 Artwork Touch-Up option</p></div>
+        <p class="mt-5 max-w-xs text-[15px] leading-relaxed">${C.tagline}. 100% plastic-free mono-material packaging produced in Malaysia.</p>
+        <p class="mt-3 text-[13px] text-cream/55">Support hours: Mon–Fri, 9:00 AM – 6:00 PM MYT</p>
+        <a href="${KK.waLink("Hi! I have a question about KotakKita eco packaging.")}" class="pill pill-light mt-5">WhatsApp us <span class="chip">${icon.arrow}</span></a></div>
+      <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Shop</p>
+        ${GROUPS.filter((g) => g.id !== "popular").map((g) => `<a class="block py-1 hover:text-cream" href="products.html#${g.id}">${g.label}</a>`).join("")}
+        <a class="block py-1 hover:text-cream" href="products.html#price-list">Boxes Price List</a></div>
+      <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Company &amp; Help</p>
+        <a class="block py-1 hover:text-cream" href="about.html">About Us</a>
+        <a class="block py-1 hover:text-cream" href="track.html">Track Order</a>
+        <a class="block py-1 hover:text-cream" href="custom.html">Custom &amp; Bulk Quote</a>
+        <a class="block py-1 hover:text-cream" href="checkout.html#reorder">Quick Reorder</a>
+        <a class="block py-1 hover:text-cream" href="checkout.html#review">Review an Order</a>
+        <a class="block py-1 hover:text-cream" href="index.html#faq">FAQ</a>
+        <a class="block py-1 hover:text-cream" href="policies.html#shipping">Shipping Policy</a>
+        <a class="block py-1 hover:text-cream" href="policies.html#refund">Refund &amp; Reprint</a>
+        <a class="block py-1 hover:text-cream" href="policies.html#privacy">Privacy (PDPA)</a>
+        <a class="block py-1 hover:text-cream" href="policies.html#terms">Terms of Service</a></div>
+      <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Seller Updates</p>
+        <p class="text-[13.5px] leading-relaxed text-cream/65">Get restock alerts, seasonal packaging guides &amp; new size launches.</p>
+        <form class="mt-3 flex flex-col gap-2" @submit.prevent="subscribe()" x-show="!subDone">
+          <input type="text" x-model="subVal" placeholder="Email or WhatsApp no." class="h-11 rounded-xl border border-white/20 bg-white/10 px-3 text-[14px] text-cream placeholder:text-cream/45 outline-none focus:border-gold">
+          <button type="submit" class="h-10 rounded-full bg-cream text-[13px] font-bold text-navy hover:bg-gold">Join updates</button>
+        </form>
+        <p class="mt-3 rounded-xl bg-white/10 p-3 text-[13px] text-gold" x-show="subDone" x-text="subMsg"></p>
+        <div class="mt-5 flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <span class="rounded bg-white/10 px-2 py-1 text-cream/85">FPX</span>
+          <span class="rounded bg-white/10 px-2 py-1 text-cream/85">Visa / MC</span>
+          <span class="rounded bg-white/10 px-2 py-1 text-cream/85">DuitNow</span>
+          <span class="rounded bg-white/10 px-2 py-1 text-cream/85">GrabPay</span>
+          <span class="rounded bg-white/10 px-2 py-1 text-cream/85">TnG eWallet</span>
+          <span class="rounded bg-white/10 px-2 py-1 text-gold">SSL Secure</span>
+        </div></div>
     </div>
-    <div class="border-t border-white/10 px-5 py-5 text-center text-[12.5px] text-cream/55">© ${new Date().getFullYear()} KotakKita Packaging Sdn. Bhd. · SQLite SQL Backend · Eco badges shown only where supplier documents are verified · <a class="underline hover:text-cream" href="credits.html">Photographs via Wikimedia Commons</a></div>
-  </footer>`;
+    <div class="border-t border-white/10 px-5 py-5 text-center text-[12.5px] text-cream/55">© ${new Date().getFullYear()} KotakKita Packaging Sdn. Bhd. · All rights reserved · <a class="hover:text-cream" href="policies.html#privacy">PDPA Privacy</a> · <a class="hover:text-cream" href="policies.html#terms">Terms</a> · <a class="hover:text-cream" href="credits.html">Credits</a></div>
+  </footer>
+  <a href="${KK.waLink("Hi! I have a question about KotakKita packaging.")}" target="_blank" rel="noopener" class="wa-fab no-print" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.97 1.37-.5.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.08 1.32 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+    <span class="wa-fab-txt">Chat · 9am–6pm MYT</span>
+  </a>
+  <div x-data x-show="!$store.pdpa.ok" style="display:none" class="pdpa-bar no-print">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/15 bg-white p-4 text-[13.5px] shadow-xl">
+      <p class="flex-1 text-ink/75">We use essential storage to keep your cart, language &amp; order drafts. See our <a href="policies.html#privacy" class="font-semibold text-[#247396] underline">PDPA Privacy Policy</a>.</p>
+      <button type="button" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream" @click="$store.pdpa.accept()">Accept</button>
+    </div>
+  </div>`;
 
   const drawer = document.getElementById("cart-drawer");
   if (drawer) drawer.outerHTML = `
@@ -901,7 +964,7 @@
             <div class="img-well h-16 w-20 shrink-0 overflow-hidden rounded-lg" x-html="KK.productPic(KK.product(l.sku), l.demo_logo)"></div>
             <div class="min-w-0 flex-1">
               <div class="flex justify-between gap-2"><p class="font-semibold leading-tight" x-text="l.title"></p><p class="whitespace-nowrap font-semibold" x-text="KK.rm(l.line_sen)"></p></div>
-              <p class="text-[13px] text-ink/60" x-text="(KK.isPrinted(l.mode) ? 'Printed · ' + (l.ink==='white'?'White ink':'Dark ink') + (KK.optionLabels(KK.product(l.sku), l.options).length ? ' · ' + KK.optionLabels(KK.product(l.sku), l.options).join(' · ') : '') : 'Plain stock') + (l.turnaround==='express' ? ' · Express' : '') + ' · ' + KK.rm(l.unit_price_sen) + '/pc'"></p>
+              <p class="text-[13px] text-ink/60" x-text="(KK.isPrinted(l.mode) ? 'Printed · ' + KK.inkLabel(l.ink) + (KK.optionLabels(KK.product(l.sku), l.options).length ? ' · ' + KK.optionLabels(KK.product(l.sku), l.options).join(' · ') : '') : 'Plain stock') + (l.turnaround==='express' ? ' · Express' : '') + ' · ' + KK.rm(l.unit_price_sen) + '/pc'"></p>
               <div class="mt-2 flex items-center gap-2">
                 <input type="number" inputmode="numeric" class="h-10 w-24 rounded-lg border border-ink/20 px-2 text-base" :min="KK.product(l.sku).moq" :step="KK.product(l.sku).moq < 10 ? 1 : 10" :value="l.qty" @change="$store.cart.setQty(l.key, $event.target.value)" :aria-label="'Quantity for '+l.title">
                 <span class="text-[13px] text-ink/50" x-text="'MOQ '+KK.product(l.sku).moq"></span>
@@ -936,12 +999,12 @@
     <div x-show="$store.ui.search" class="kk-fade fixed inset-0 z-[70] bg-navy/70 backdrop-blur-sm" style="display:none" @click.self="$store.ui.search=false" @keydown.escape.window="$store.ui.search=false" role="dialog" aria-modal="true" aria-label="Search products">
       <div class="mx-auto mt-[8vh] w-[min(720px,92vw)] overflow-hidden rounded-3xl bg-cream shadow-2xl">
         <label class="flex items-center gap-3 border-b border-ink/10 px-5">${icon.search}<span class="sr-only">Search</span>
-          <input id="kk-search" x-model="$store.ui.q" type="search" autocomplete="off" class="h-16 flex-1 bg-transparent text-[18px] outline-none placeholder:text-ink/40" placeholder="Search sample kit, belly band, seed paper, compostable pouch…">
+          <input id="kk-search" x-model="$store.ui.q" type="search" autocomplete="off" class="h-16 flex-1 bg-transparent text-[18px] outline-none placeholder:text-ink/40" placeholder="Search mailer box, white kraft, water-resistant bag, paper tape, sample pack…">
           <kbd class="rounded-md border border-ink/15 px-1.5 text-[12px] text-ink/50">Esc</kbd></label>
         <div class="max-h-[60vh] overflow-y-auto p-3">
           <template x-if="!$store.ui.q.trim()">
             <div class="p-3"><p class="text-[11px] font-bold uppercase tracking-[.22em] text-ink/50">Popular</p>
-              <div class="mt-3 flex flex-wrap gap-2">${["mailer box", "water resistant", "mailer bag", "folding carton", "cosmetic", "paper tape", "filler paper", "thank you card"].map((t) => `<button type="button" class="min-h-[40px] rounded-full border border-ink/15 bg-white px-4 text-[14px] hover:border-ink/40" @click="$store.ui.q='${t}'">${t}</button>`).join("")}</div></div>
+              <div class="mt-3 flex flex-wrap gap-2">${["mailer box", "white kraft", "water resistant", "folding carton", "sample pack", "bundle", "paper tape", "thermal label"].map((t) => `<button type="button" class="min-h-[40px] rounded-full border border-ink/15 bg-white px-4 text-[14px] hover:border-ink/40" @click="$store.ui.q='${t}'">${t}</button>`).join("")}</div></div>
           </template>
           <template x-for="p in $store.ui.results" :key="p.sku">
             <a :href="'products.html#' + p.sku.toLowerCase()" class="flex items-center gap-4 rounded-2xl p-2 hover:bg-white" @click="$store.ui.search=false">
@@ -1006,7 +1069,7 @@
   <div x-data="feedbackBox" class="rounded-2xl border border-ink/10 bg-white p-5">
     <template x-if="!sent"><div>
       <h3 class="font-display text-xl font-extrabold">10-second feedback</h3>
-      <p class="text-[15px] text-ink/70">Help us improve — we're piloting with Malaysian micro-sellers.</p>
+      <p class="text-[15px] text-ink/70">Help us improve our packaging &amp; ordering experience.</p>
       <p class="mt-4 text-[14px] font-semibold">Where do you mainly sell?</p>
       <div class="mt-2 flex flex-wrap gap-2">
         <template x-for="c in channels" :key="c"><button type="button" class="min-h-[40px] rounded-full border px-4 text-[15px]" :class="channel===c ? 'border-ink bg-ink text-paper' : 'border-ink/20 hover:border-ink/50'" @click="channel=c" x-text="c"></button></template>
