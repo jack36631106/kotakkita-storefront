@@ -1,0 +1,10 @@
+.env
+*.env
+!*.env.example
+node_modules/
+sql/*.db-shm
+sql/*.db-wal
+storage/artworks/*
+storage/payment-receipts/*
+!storage/**/.gitkeep
+.DS_Store

@@ -1,0 +1,3 @@
+# Don't serve server-side source from the static site
+/supabase/*  /  302
+/scripts/*   /  302

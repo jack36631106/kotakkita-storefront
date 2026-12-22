@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop &amp; 3D Studio — KotakKita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg">
+<style>.stage{container-type:inline-size}</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+<div id="site-header"></div>
+
+<main x-data="studio" x-cloak>
+  <!-- ============ STUDIO ============ -->
+  <section id="studio" class="mat-field" x-show="p">
+    <div class="mx-auto max-w-6xl px-4 py-6 md:py-10">
+      <nav class="mb-3 text-[14px] text-paper/80" aria-label="Breadcrumb"><a href="index.html" class="underline">Home</a> / <a href="#catalog" class="underline" @click.prevent="group='all';ind='all';scrollTo('catalog')">Products</a> / <span x-text="p && p.title"></span></nav>
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+
+        <!-- LEFT: 3D / 2D preview -->
+        <div class="sheet p-4 md:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="grid grid-cols-2 gap-1 rounded-full bg-ink/[.06] p-1" role="tablist" aria-label="Preview type" x-show="has3D">
+              <button type="button" role="tab" :aria-selected="view==='3d'" class="min-h-[40px] rounded-full px-4 text-[14px] font-semibold" :class="view==='3d' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="view='3d'">3D view</button>
+              <button type="button" role="tab" :aria-selected="view==='2d'" class="min-h-[40px] rounded-full px-4 text-[14px] font-semibold" :class="view==='2d' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="view='2d'">2D print face</button>
+            </div>
+            <div class="flex gap-2" x-show="view==='3d'">
+              <button type="button" class="min-h-[40px] rounded-full border border-ink/20 bg-white px-3 text-[14px] font-semibold" @click="toggleSpin()" x-text="spin ? 'Pause spin' : 'Spin'"></button>
+              <button type="button" class="min-h-[40px] rounded-full border border-ink/20 bg-white px-3 text-[14px] font-semibold" @click="reset3d()">Reset view</button>
+            </div>
+          </div>
+          <div x-show="view==='3d'" class="relative aspect-[4/3] w-full touch-none overflow-hidden rounded-2xl bg-gradient-to-b from-[#f3eee5] to-[#e4dccd]">
+            <div id="viewer3d" class="absolute inset-0 cursor-grab active:cursor-grabbing"></div>
+            <p class="pointer-events-none absolute bottom-2 left-3 rounded-full bg-paper/85 px-3 py-1 text-[12px] text-ink/70">Drag to rotate · scroll or pinch to zoom · true-to-size proportions</p>
+          </div>
+          <div class="stage" x-show="view==='2d'" :class="ink==='white' && !kraftFace ? 'bg-ink/80' : ''">
+            <div class="absolute inset-0" x-html="faceSVG"></div>
+            <div class="safe" :style="safeStyle" x-show="printed"><span class="safe-label">Safe print area</span></div>
+            <template x-if="printed && mode==='upload' && logo">
+              <img :src="logo.src" alt="Your logo on the packaging" class="art" :class="ink==='white' ? 'ink-white' : 'ink-dark'" :style="artStyle">
+            </template>
+            <template x-if="printed && mode==='upload' && !logo">
+              <div class="art grid place-items-center text-center text-[clamp(12px,2.6cqw,16px)] font-semibold text-stamp" :style="artStyle + ';aspect-ratio:2/1'">
+                <span x-text="fileName ? 'Vector file attached — placed on your WhatsApp proof' : 'Your logo goes here'"></span></div>
+            </template>
+            <template x-if="printed && mode==='template'">
+              <div class="art text-center leading-none" :class="ink==='white' ? 'ink-white-text' : 'ink-dark-text'" :style="artStyle + ';font-size:' + (safe.w*scale/100*0.15).toFixed(2) + 'cqw'">
+                <div x-show="tpl==='center'">
+                  <div class="font-display font-black uppercase tracking-[.08em]" style="font-size:1em" x-text="brand || 'Your Brand'"></div>
+                  <div class="mt-[.35em] italic" style="font-size:.38em" x-text="tagline" x-show="tagline"></div>
+                  <div class="mt-[.4em] font-semibold" style="font-size:.32em" x-text="handle ? '@' + handle.replace(/^@/,'') : ''"></div>
+                </div>
+                <div x-show="tpl==='stamp'" class="mx-auto grid aspect-square w-full max-w-[5.5em] place-items-center rounded-full border-[.09em] border-current p-[.4em]">
+                  <div><div class="font-display font-black uppercase leading-[1.05]" style="font-size:.85em" x-text="brand || 'Your Brand'"></div>
+                  <div class="mt-[.35em]" style="font-size:.3em;letter-spacing:.18em" x-text="(tagline || 'Handmade in Malaysia').toUpperCase()"></div></div>
+                </div>
+                <div x-show="tpl==='corner'" class="inline-block border-[.06em] border-current px-[.4em] py-[.3em] text-left">
+                  <div class="font-display font-black" style="font-size:.7em" x-text="brand || 'Your Brand'"></div>
+                  <div class="mt-[.25em] font-semibold" style="font-size:.3em" x-text="handle ? '@' + handle.replace(/^@/,'') : '@yourshop'"></div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <!-- mode tabs (plain + logo upgrade / made-to-order CMYK / ready-stock) -->
+          <template x-if="p.supports_custom && !p.printed_only">
+            <div class="mt-4 grid grid-cols-3 gap-1 rounded-full bg-ink/[.06] p-1" role="tablist" aria-label="Branding option">
+              <button type="button" role="tab" :aria-selected="mode==='plain'" class="min-h-[44px] rounded-full px-2 text-[14px] font-semibold" :class="mode==='plain' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="setMode('plain')">Plain kraft stock</button>
+              <button type="button" role="tab" :aria-selected="mode==='template'" class="min-h-[44px] rounded-full px-2 text-[14px] font-semibold" :class="mode==='template' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="setMode('template')">Logo template</button>
+              <button type="button" role="tab" :aria-selected="mode==='upload'" class="min-h-[44px] rounded-full px-2 text-[14px] font-semibold" :class="mode==='upload' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="setMode('upload')">Add logo print</button>
+            </div>
+          </template>
+          <template x-if="p.printed_only">
+            <div class="mt-4 space-y-2">
+              <div class="grid grid-cols-2 gap-1 rounded-full bg-ink/[.06] p-1" role="tablist" aria-label="Custom carton print option">
+                <button type="button" role="tab" :aria-selected="mode==='template'" class="min-h-[44px] rounded-full px-3 text-[14px] font-semibold" :class="mode==='template' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="setMode('template')">Preset brand template</button>
+                <button type="button" role="tab" :aria-selected="mode==='upload'" class="min-h-[44px] rounded-full px-3 text-[14px] font-semibold" :class="mode==='upload' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="setMode('upload')">Upload CMYK artwork</button>
+              </div>
+              <p class="rounded-xl bg-mat/10 px-4 py-2.5 text-[13.5px] font-medium text-ink">Made-to-order FSC Paperboard Folding Carton — full-color CMYK printing &amp; water-based protective varnish included (MOQ <span x-text="p.moq"></span> pcs).</p>
+            </div>
+          </template>
+          <template x-if="!p.supports_custom">
+            <div class="mt-4 rounded-xl bg-leaf/10 px-4 py-3 text-[14px] font-semibold text-leaf">Ready-sourced wholesale packing essential — 100% plastic-free, dispatches in 1–2 working days.</div>
+          </template>
+
+          <div class="mt-4 space-y-4">
+            <p x-show="mode==='plain' && p.supports_custom && !p.printed_only" class="rounded-xl bg-ink/[.04] p-4 text-[15px]">Plain natural kraft stock (default) — fastest dispatch &amp; lowest parcel cost. Need branding? Switch to <b>Logo template</b> or <b>Add logo print</b> (+<span x-text="KK.rm(p.print_surcharge_sen)"></span>/pc).</p>
+
+            <!-- upload -->
+            <div x-show="printed && mode==='upload'" class="space-y-3">
+              <div>
+                <p class="text-[14px] font-semibold">No logo file handy? Try a sample:</p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  <template x-for="(d,k) in DEMO_LOGOS" :key="k">
+                    <button type="button" class="flex min-h-[44px] items-center gap-2 rounded-full border py-1 pl-1.5 pr-4 text-[15px] font-medium" :class="logo && logo.demo===k ? 'border-stamp bg-stamp text-white' : 'border-ink/25 bg-white hover:border-ink/60'" @click="useDemo(k)" :title="d.name">
+                      <span class="grid h-8 w-12 place-items-center rounded-full bg-white"><img :src="d.src" alt="" class="h-7 w-11 object-contain"></span><span x-text="d.label"></span></button>
+                  </template>
+                </div>
+              </div>
+              <label class="block rounded-xl border-2 border-dashed border-ink/25 bg-white p-4 text-center hover:border-stamp">
+                <span class="block text-[15px] font-semibold">Upload your artwork</span>
+                <span class="block text-[13px] text-ink/60">PNG, SVG, PDF or AI · up to 20 MB · saved on our SQL server</span>
+                <input type="file" class="mt-3 block w-full text-[15px] file:mr-3 file:min-h-[40px] file:rounded-full file:border-0 file:bg-ink file:px-4 file:font-semibold file:text-paper" accept=".png,.svg,.jpg,.jpeg,.pdf,.ai" @change="onFile($event)">
+              </label>
+              <p class="text-[14px]" x-show="fileMsg" :class="fileErr ? 'text-red-700' : 'text-ink/70'" x-text="fileMsg"></p>
+              <div class="rounded-xl border p-3" x-show="pf" :class="pf && pf.status==='fail' ? 'border-red-300 bg-red-50' : pf && pf.status==='warn' ? 'border-amber-300 bg-amber-50' : 'border-leaf/30 bg-leaf/5'">
+                <p class="text-[14px] font-semibold" x-text="pf && (pf.status==='pass' ? 'Pre-press check: ready to print' : pf.status==='warn' ? 'Pre-press check: printable, with notes' : 'Pre-press check: needs a better file')"></p>
+                <ul class="mt-1 space-y-0.5 text-[13px]">
+                  <template x-for="c in (pf ? pf.checks : [])" :key="c.text"><li class="flex gap-2"><span aria-hidden="true" x-text="c.level==='ok' ? '✓' : c.level==='warn' ? '!' : '✕'" :class="c.level==='ok' ? 'text-leaf' : c.level==='warn' ? 'text-amber-700' : 'text-red-700'"></span><span x-text="c.text"></span></li></template>
+                </ul>
+                <p class="mt-1.5 text-[12px] text-ink/75" x-show="pf && pf.status!=='pass'">Low-res Canva PNG or screenshot? Tick <b>Artwork Touch-Up (+RM 15)</b> at checkout and we'll vectorize it before your WhatsApp proof.</p>
+              </div>
+            </div>
+
+            <!-- template -->
+            <div x-show="printed && mode==='template'" class="space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <template x-for="t in TEMPLATES" :key="t.id">
+                  <button type="button" class="min-h-[44px] rounded-full border px-4 text-[15px] font-medium" :class="tpl===t.id ? 'border-stamp bg-stamp text-white' : 'border-ink/25 bg-white hover:border-ink/60'" @click="tpl=t.id" x-text="t.title"></button>
+                </template>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <label class="text-[14px] font-semibold">Brand name<input x-model="brand" maxlength="24" class="mt-1 h-11 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="Luma Skin"></label>
+                <label class="text-[14px] font-semibold">IG / TikTok handle<input x-model="handle" maxlength="30" class="mt-1 h-11 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="@lumaskin.my"></label>
+                <label class="text-[14px] font-semibold">Short tagline<input x-model="tagline" maxlength="32" class="mt-1 h-11 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="Made in KL"></label>
+              </div>
+            </div>
+
+            <!-- placement + ink -->
+            <div x-show="printed" class="grid gap-4 rounded-xl bg-ink/[.04] p-4 sm:grid-cols-2">
+              <label class="text-[14px] font-semibold">Scale <span class="font-normal text-ink/60" x-text="scale + '%'"></span>
+                <input type="range" min="20" max="100" x-model.number="scale" class="mt-1 w-full accent-[#5f6e58]"></label>
+              <div class="text-[14px] font-semibold">Ink
+                <div class="mt-1 grid grid-cols-2 gap-1 rounded-full bg-white p-1">
+                  <button type="button" class="min-h-[38px] rounded-full" :class="ink==='dark' ? 'bg-ink text-paper' : ''" @click="ink='dark'">Dark ink</button>
+                  <button type="button" class="min-h-[38px] rounded-full" :class="ink==='white' ? 'bg-ink text-paper' : ''" @click="ink='white'">White ink</button>
+                </div></div>
+              <label class="text-[14px] font-semibold">Left ↔ right<input type="range" min="-40" max="40" x-model.number="posX" class="mt-1 w-full accent-[#5f6e58]"></label>
+              <label class="text-[14px] font-semibold">Up ↕ down<input type="range" min="-40" max="40" x-model.number="posY" class="mt-1 w-full accent-[#5f6e58]"></label>
+              <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
+                <button type="button" class="min-h-[40px] rounded-full border border-ink/25 bg-white px-4 text-[14px] font-semibold" @click="posX=0;posY=0">Center artwork</button>
+                <p class="text-[13px] text-ink/60" x-show="ink==='white' && !kraftFace">White ink is meant for kraft board — on light stock it won't show.</p>
+                <p class="text-[13px] text-ink/60" x-show="ink==='dark'">Water-based dark ink (or inkless blind deboss on cotton/luxury SKUs).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: product, related types, price, specs -->
+        <div class="sheet p-5 md:p-6" x-show="p">
+          <div class="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
+            <span class="rounded-full bg-mat px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-paper" x-text="KK.typeLabel(p)"></span>
+            <span class="rounded-full bg-kraftlt px-2.5 py-0.5 text-[11px] text-ink" x-text="'MOQ ' + p.moq"></span>
+            <span class="text-ink/60" x-text="p.sku"></span>
+          </div>
+          <h1 class="mt-2 font-display text-[clamp(28px,3.8vw,40px)] font-black leading-[1.06]" x-text="p && p.title"></h1>
+          <p class="mt-1 text-[14px] text-ink/65">
+            <template x-if="p && $store.social.stats(p.sku).count"><button type="button" class="underline-offset-2 hover:underline" @click="tab='reviews'; $nextTick(() => document.getElementById('spec-tabs').scrollIntoView({behavior:'smooth', block:'center'}))"><span x-html="KK.stars($store.social.stats(p.sku).avg, 16)"></span> <b x-text="$store.social.stats(p.sku).avg.toFixed(1)"></b> · <span x-text="$store.social.stats(p.sku).count + ' verified review' + ($store.social.stats(p.sku).count > 1 ? 's' : '')"></span></button></template>
+            <template x-if="p && !$store.social.stats(p.sku).count"><span>Verified-order reviews only · 100% plastic-free eco packaging</span></template>
+          </p>
+          <p class="mt-2 text-[16px] text-ink/75" x-text="p && p.fits_guide"></p>
+
+          <!-- More items in this product type -->
+          <div class="mt-4 rounded-2xl bg-ink/[.04] p-3" x-show="sameTypeItems.length > 1">
+            <p class="text-[12px] font-bold uppercase tracking-[.14em] text-ink/60" x-text="'More in ' + (currentGroup ? currentGroup.label : KK.typeLabel(p))"></p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <template x-for="item in sameTypeItems" :key="item.sku">
+                <button type="button" class="rounded-xl border px-2.5 py-1.5 text-left text-[12.5px] transition"
+                  :class="item.sku === p.sku ? 'border-ink bg-ink text-paper' : 'border-ink/15 bg-white hover:border-ink/40'"
+                  @click="select(item.sku)">
+                  <span class="block text-[10px] font-bold uppercase opacity-75" x-text="KK.typeLabel(item)"></span>
+                  <span class="font-semibold" x-text="item.title + ' · from ' + KK.rm(KK.fromSen(item))"></span>
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <!-- qty -->
+          <div class="mt-5">
+            <label for="qty" class="text-[14px] font-semibold">Quantity <span class="font-normal text-ink/60" x-text="'(min ' + (p && p.moq) + ')'"></span></label>
+            <div class="mt-1 flex flex-wrap items-center gap-2">
+              <div class="flex items-center rounded-full border border-ink/20 bg-white">
+                <button type="button" class="h-11 w-11 text-xl" @click="bump(-1)" aria-label="Decrease quantity">−</button>
+                <input id="qty" type="number" inputmode="numeric" class="h-11 w-20 border-0 bg-transparent text-center text-lg font-semibold" :min="p && p.moq" x-model.number="qty" @blur="fixQty()">
+                <button type="button" class="h-11 w-11 text-xl" @click="bump(1)" aria-label="Increase quantity">+</button>
+              </div>
+              <template x-for="t in (p ? p.pricing_tiers : [])" :key="t.min">
+                <button type="button" class="min-h-[40px] rounded-full border px-3 text-[14px]" :class="qty===t.min ? 'border-ink bg-ink text-paper' : 'border-ink/20 bg-white hover:border-ink/50'" @click="qty=t.min" x-text="t.min + ' pcs'"></button>
+              </template>
+            </div>
+          </div>
+
+          <!-- print options (printed items only; plastic-free) -->
+          <template x-if="printed && p && Object.keys(p.options || {}).length">
+            <div class="mt-5 space-y-4">
+              <template x-for="(list, key) in p.options" :key="key">
+                <div>
+                  <p class="text-[14px] font-semibold" x-text="key === 'sides' ? 'Print sides' : key === 'format' ? 'Card / tag format' : 'Eco finish (plastic-free)'"></p>
+                  <div class="mt-1.5 flex flex-wrap gap-2" role="radiogroup" :aria-label="key">
+                    <template x-for="o in list" :key="o.id">
+                      <button type="button" role="radio" :aria-checked="opts[key]===o.id" class="min-h-[44px] rounded-xl border px-3 text-left text-[14px]" :class="opts[key]===o.id ? 'border-ink bg-ink text-paper' : 'border-ink/20 bg-white hover:border-ink/50'" @click="opts[key]=o.id">
+                        <span x-text="o.label"></span><span class="ml-1 opacity-70" x-show="o.sen" x-text="'+' + KK.rm(o.sen) + '/pc'"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <!-- turnaround -->
+          <div class="mt-5">
+            <p class="text-[14px] font-semibold">Turnaround</p>
+            <div class="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Turnaround">
+              <template x-for="(t, id) in STORE_CONFIG.turnaround" :key="id">
+                <button type="button" role="radio" :aria-checked="turnaround===id" class="rounded-xl border p-3 text-left" :class="turnaround===id ? 'border-stamp bg-stamp/5 ring-2 ring-stamp/30' : 'border-ink/20 bg-white hover:border-ink/50'" @click="turnaround=id">
+                  <span class="block text-[15px] font-semibold"><span x-text="t.label"></span><span class="ml-1 text-[13px] font-normal text-ink/60" x-show="t.pct" x-text="'+' + t.pct + '%'"></span></span>
+                  <span class="block text-[13px] text-ink/65" x-text="(printed ? t.printedDays : t.plainDays) + ' working days · ships ' + KK.fmtDay(KK.addWorkdays(new Date(), printed ? t.printedDays : t.plainDays))"></span>
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <!-- price matrix -->
+          <div class="mt-5 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+            <table class="w-full text-[14px]">
+              <caption class="sr-only">Price per order by quantity and turnaround</caption>
+              <thead><tr class="bg-ink/[.03] text-left text-[13px] text-ink/60">
+                <th class="px-3 py-2 font-medium">Quantity</th>
+                <template x-for="(t, id) in STORE_CONFIG.turnaround" :key="id"><th class="px-3 py-2 text-right font-medium" x-text="t.label"></th></template>
+              </tr></thead>
+              <tbody>
+                <template x-for="mq in matrixQtys" :key="mq">
+                  <tr class="border-t border-ink/10">
+                    <td class="px-3 py-1.5"><span class="font-semibold" x-text="mq.toLocaleString('en-MY') + ' pcs'"></span></td>
+                    <template x-for="(t, id) in STORE_CONFIG.turnaround" :key="id">
+                      <td class="px-1.5 py-1 text-right">
+                        <button type="button" class="price w-full rounded-lg px-2 py-1.5 text-right" :class="mq===q && turnaround===id ? 'bg-ink text-paper' : 'hover:bg-ink/5'" @click="qty=mq; turnaround=id" :aria-label="mq + ' pieces, ' + t.label + ', ' + KK.rm(cell(mq, id))">
+                          <span class="block font-semibold" x-text="KK.rm(cell(mq, id))"></span>
+                          <span class="block text-[11px] opacity-70" x-text="KK.rm(KK.unitSen(p, mq, mode, opts, id)) + '/pc'"></span>
+                        </button>
+                      </td>
+                    </template>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-1 text-[13px] text-ink/60" x-show="p && printed" x-text="'Printing adds ' + KK.rm(p ? p.print_surcharge_sen : 0) + '/pc over base stock' + (optionsExtra ? ', options add ' + KK.rm(optionsExtra) + '/pc' : '') + '.'"></p>
+
+          <!-- total -->
+          <div class="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-ink/15 pt-4">
+            <div><p class="text-[14px] text-ink/60">Total for <span x-text="qty"></span> pcs</p>
+              <p class="price font-display text-[clamp(34px,5vw,46px)] font-black leading-none" x-text="KK.rm(total)"></p></div>
+            <p class="price text-[16px]"><b x-text="KK.rm(unit)"></b> / pc</p>
+          </div>
+          <p class="mt-2 text-[14px] text-stamp" x-show="nextTier" x-text="nextTier"></p>
+          <p class="mt-2 flex items-center gap-2 text-[14px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-leaf" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            <span>Arrives by <b x-text="KK.fmtDay(dates.arrive)"></b> in West Malaysia <span class="text-ink/60" x-text="'(dispatch ' + KK.fmtDay(dates.dispatch) + (printed ? ', after proof approval' : '') + ')'"></span></span></p>
+
+          <!-- working capital pill -->
+          <div class="mt-4 rounded-2xl bg-mat p-4 text-paper">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-[15px] leading-snug">
+                <b>Upfront outlay: <span class="price" x-text="KK.rm0(total)"></span></b> (<span x-text="qty"></span> pcs) vs
+                <span class="price" x-text="'~' + KK.rm0(bench)"></span> (<span x-text="p && p.benchmark_moq_qty"></span>-pc MOQ benchmark)
+                <template x-if="freed > 0"><span> — keeps <b class="price text-kraft" x-text="'~' + KK.rm0(freed)"></b> working capital free.</span></template>
+                <template x-if="freed <= 0"><span> — at this volume you're buying at factory scale.</span></template>
+              </p>
+              <span class="tip shrink-0"><button type="button" class="grid h-8 w-8 place-items-center rounded-full border border-paper/40 text-[14px] font-bold" aria-label="Benchmark assumption">i</button>
+                <span class="tip-body" role="tooltip" x-text="benchNote"></span></span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button id="main-atc" type="button" class="pill pill-navy flex-1 justify-between" @click="addToCart()"><span>Add to cart · <span class="price" x-text="KK.rm(total)"></span></span><span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            <button type="button" class="round-btn h-[52px] w-[52px] border border-ink/20" @click="$store.wish.toggle(p.sku)" :aria-pressed="p && $store.wish.has(p.sku)" :aria-label="p && ($store.wish.has(p.sku) ? 'Remove from saved' : 'Save for later')"><svg viewBox="0 0 24 24" class="h-5 w-5" :class="p && $store.wish.has(p.sku) ? 'fill-kraftdk text-kraftdk' : 'fill-none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></svg></button>
+            <a :href="p ? p.dieline_url : '#'" download class="inline-flex min-h-[52px] items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-paper">PDF dieline</a>
+          </div>
+          <p class="mt-2 text-[13px] text-ink/60" x-show="printed">Printed orders: we WhatsApp you a final proof for written approval before anything is printed.</p>
+
+          <!-- 1-CLICK PACKING ADD-ONS (BOOST AOV WHEN BUYING BOXES / BAGS / CARTONS) -->
+          <div class="mt-5 rounded-2xl border border-[#d4e3e6] bg-[#f4f8f9] p-4" x-show="p && p.category !== 'accessory'">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[.16em] text-[#247396]">1-Click Packing Essentials</p>
+                <p class="text-[13.5px] font-semibold text-ink">Add ready-stock tape, filler paper, stickers &amp; thank-you cards to your shipment</p>
+              </div>
+            </div>
+            <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <template x-for="acc in addonEssentials" :key="'up-' + acc.sku">
+                <div class="flex items-center gap-2.5 rounded-xl border border-ink/10 bg-white p-2">
+                  <button type="button" class="img-well h-12 w-14 shrink-0 overflow-hidden rounded-lg" @click="select(acc.sku)" :aria-label="'View ' + acc.title" x-html="KK.productPic(acc, null)"></button>
+                  <div class="min-w-0 flex-1">
+                    <button type="button" class="block w-full truncate text-left text-[12.5px] font-bold hover:text-[#247396]" @click="select(acc.sku)" x-text="acc.title"></button>
+                    <p class="price text-[11.5px] text-ink/60" x-text="acc.moq + ' × ' + KK.rm(acc.pricing_tiers[0].unit_price_sen) + ' (' + KK.rm(acc.moq * acc.pricing_tiers[0].unit_price_sen) + ')'"></p>
+                  </div>
+                  <button type="button" class="shrink-0 rounded-full px-3 py-1.5 text-[12px] font-bold transition"
+                    :class="$store.cart.hasSku(acc.sku) ? 'bg-leaf text-white hover:bg-leaf/90' : 'bg-ink text-paper hover:bg-stamp'"
+                    @click="$store.cart.quickAdd(acc.sku)"
+                    x-text="$store.cart.hasSku(acc.sku) ? '✓ +More' : '+ Add'"></button>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- spec tabs -->
+          <div class="mt-6 border-t border-ink/15 pt-4" id="spec-tabs">
+            <div class="flex flex-wrap gap-1" role="tablist">
+              <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='size' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='size'">Size &amp; material</button>
+              <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='eco' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='eco'">Verified eco &amp; recycling</button>
+              <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='reviews' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='reviews'" x-text="'Reviews (' + (p ? $store.social.stats(p.sku).count : 0) + ')'"></button>
+            </div>
+            <div x-show="tab==='reviews'" class="mt-3 space-y-3">
+              <template x-for="(r,i) in (p ? $store.social.for(p.sku) : [])" :key="i">
+                <figure class="rounded-xl bg-white p-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[14px]"><span x-html="KK.stars(r.rating, 15)"></span><span class="text-ink/55" x-text="new Date(r.created_at).toLocaleDateString('en-MY',{month:'short',year:'numeric'})"></span></div>
+                  <blockquote class="mt-1 text-[15px]" x-show="r.comment" x-text="r.comment"></blockquote>
+                  <figcaption class="mt-1 text-[13px] text-ink/60"><b x-text="r.display_name || 'Verified buyer'"></b> · verified order</figcaption>
+                </figure>
+              </template>
+              <p class="rounded-xl bg-white p-3 text-[15px]" x-show="p && !$store.social.stats(p.sku).count">No reviews for this item yet.</p>
+              <p class="text-[14px] text-ink/65">Bought this before? <a href="checkout.html#review" class="font-semibold text-stamp underline">Review it with your order number</a>.</p>
+            </div>
+            <div x-show="tab==='size'" class="mt-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-white p-3"><p class="text-[13px] text-ink/60">Internal (usable space)</p><p class="font-display text-[15px] font-extrabold sm:text-lg" x-text="fmtDims(p && p.inner_dimensions_mm)"></p></div>
+                <div class="rounded-xl bg-white p-3"><p class="text-[13px] text-ink/60">External (courier size)</p><p class="font-display text-[15px] font-extrabold sm:text-lg" x-text="fmtDims(p && p.outer_dimensions_mm)"></p></div>
+              </div>
+              <dl class="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[15px]">
+                <dt class="text-ink/60">What fits</dt><dd x-text="p && p.fits_guide"></dd>
+                <dt class="text-ink/60">Material</dt><dd x-text="p && p.material_spec"></dd>
+                <dt class="text-ink/60">Flute</dt><dd x-text="p && p.flute"></dd>
+                <dt class="text-ink/60">Paper</dt><dd x-text="p && (p.gsm + ' gsm')"></dd>
+                <dt class="text-ink/60">Weight</dt><dd x-text="p && (p.weight_grams + ' g each')"></dd>
+              </dl>
+            </div>
+            <div x-show="tab==='eco'" class="mt-3 space-y-3">
+              <template x-if="p && p.supplier_doc_verified && p.eco_badges.length">
+                <ul class="space-y-2">
+                  <template x-for="b in p.eco_badges" :key="b.type">
+                    <li class="flex items-start gap-3 rounded-xl bg-white p-3">
+                      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-[13px] font-semibold text-white"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span x-text="b.type"></span></span>
+                      <span class="text-[14px]"><span x-text="'Verified against: ' + b.doc"></span><br><span class="text-ink/55" x-text="'Document ref: ' + b.ref"></span></span>
+                    </li>
+                  </template>
+                </ul>
+              </template>
+              <template x-if="p && !p.supplier_doc_verified">
+                <p class="rounded-xl bg-white p-3 text-[15px]">Supplier documents for this item are still being verified, so we don't show any eco badges yet. We only display claims backed by a supplier document (zero greenwashing).</p>
+              </template>
+              <div class="rounded-xl bg-white p-3 text-[15px]">
+                <p class="font-semibold">Recycling in Malaysia — mono-material steps</p>
+                <ol class="mt-1 list-decimal space-y-0.5 pl-5">
+                  <li>No plastic lamination or OPP tape to peel when using our kraft tape &amp; paper stickers.</li>
+                  <li>Flatten the box along its folds.</li>
+                  <li>Keep it dry and clean — food-soiled board goes in compost/general waste.</li>
+                  <li>Drop paper/cardboard in the <b>blue</b> recycling bin or at a buy-back centre.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- pairs well with -->
+      <div class="mt-8" x-show="related.length">
+        <h2 class="font-display text-2xl font-extrabold text-paper">Pairs well with</h2>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <template x-for="r in related" :key="r.sku">
+            <button type="button" class="card lift flex items-center gap-3 bg-paper p-3 text-left" @click="select(r.sku)">
+              <span class="img-well h-16 w-20 shrink-0 overflow-hidden rounded-lg" x-html="KK.productPic(r, null)"></span>
+              <span><span class="block text-[11px] font-bold uppercase text-ink/50" x-text="KK.typeLabel(r)"></span><span class="block font-semibold leading-tight" x-text="r.title"></span><span class="price text-[14px] text-ink/65" x-text="'from ' + KK.rm(KK.fromSen(r)) + '/pc'"></span></span>
+            </button>
+          </template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY ADD-TO-CART -->
+  <div x-show="stickyAtc && p" x-transition.opacity class="fixed inset-x-3 bottom-3 z-30 mx-auto max-w-[920px]" style="display:none">
+    <div class="glass glass-navy flex items-center gap-3 rounded-[22px] p-2 pr-2 text-cream">
+      <span class="img-well hidden h-12 w-16 shrink-0 overflow-hidden rounded-xl sm:block" x-html="p && KK.productPic(p, null)"></span>
+      <span class="min-w-0 flex-1"><b class="block truncate text-[14px]" x-text="p && p.title"></b><span class="block truncate text-[12px] text-cream/70" x-text="q + ' pcs · ' + (STORE_CONFIG.turnaround[turnaround].label) + ' · arrives ' + KK.fmtDay(dates.arrive)"></span></span>
+      <button type="button" class="pill pill-light shrink-0" @click="addToCart()"><span class="price" x-text="KK.rm(total)"></span><span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span></button>
+    </div>
+  </div>
+
+  <!-- ============ CATALOG ============ -->
+  <section id="catalog" class="mx-auto max-w-6xl px-4 py-10">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 class="font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-tight">Products by Type</h2>
+        <p class="text-[14px] text-ink/60">3 Core Packaging Lines + 4 Ready-Sourced Packing Add-Ons — 15 plastic-free items classified strictly by product type</p>
+      </div>
+      <p class="text-[15px] text-ink/60"><span x-text="list.length"></span> products</p>
+    </div>
+
+    <!-- Image 1-style Product Type Bar + 4-Column Directory -->
+    <div class="mt-5 overflow-hidden rounded-2xl border border-[#e2e6ec] bg-white shadow-sm">
+      <div class="flex items-center gap-1 overflow-x-auto border-b border-[#e2e6ec] bg-[#f2f4f7] px-3" role="tablist" aria-label="Product Types">
+        <button type="button" role="tab" :aria-selected="group==='all'"
+          class="whitespace-nowrap border-b-2 px-4 py-3 text-[14px] font-semibold transition-colors"
+          :class="group==='all' ? 'border-[#1b1f1a] text-[#247396]' : 'border-transparent text-[#1b1f1a] hover:text-[#247396]'"
+          @click="group='all'">All Types</button>
+        <template x-for="g in typeGroups" :key="g.id">
+          <button type="button" role="tab" :aria-selected="group===g.id"
+            class="whitespace-nowrap border-b-2 px-4 py-3 text-[14px] font-semibold transition-colors"
+            :class="group===g.id ? 'border-[#1b1f1a] text-[#247396]' : 'border-transparent text-[#1b1f1a] hover:text-[#247396]'"
+            @click="group=g.id" x-text="g.label"></button>
+        </template>
+      </div>
+      <div class="px-6 py-5">
+        <div class="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 md:grid-cols-4">
+          <template x-for="it in directoryItems" :key="it.code + '-' + it.label">
+            <a :href="it.href"
+              @click="if (!it.href.startsWith('custom.html')) { $event.preventDefault(); select(it.code); }"
+              class="block text-[14px] leading-snug text-[#6b7580] transition-colors hover:text-[#15465b]" x-text="it.label"></a>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
+      <label class="relative block"><span class="sr-only">Search products</span>
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" x-model="search" class="h-12 w-full rounded-full border border-ink/20 bg-white pl-10 pr-4 text-base" placeholder="Search: mailer box, water-resistant bag, FSC folding carton, tape, filler…"></label>
+      <label class="block"><span class="sr-only">Sort by</span>
+        <select x-model="sort" class="h-12 w-full rounded-full border border-ink/20 bg-white px-4 text-base">
+          <option value="featured">Sort: Featured</option><option value="new">Newest first</option><option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option><option value="moq">Lowest MOQ</option><option value="rating">Top rated</option>
+        </select></label>
+    </div>
+
+    <!-- Industry -->
+    <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Industry">
+      <template x-for="i in [{id:'all',label:'Any industry'}].concat(INDUSTRIES)" :key="i.id">
+        <button type="button" class="min-h-[38px] rounded-full border px-3 text-[13.5px]" :class="ind===i.id ? 'border-stamp bg-stamp text-white' : 'border-ink/15 bg-white hover:border-ink/40'" @click="ind=i.id" x-text="i.label"></button>
+      </template>
+    </div>
+
+    <!-- Online Self-Serve SKUs (classified by product type) -->
+    <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" x-show="list.length">
+      <template x-for="it in list" :key="it.sku">
+        <article class="card lift group relative flex flex-col p-4" :class="p && p.sku===it.sku ? 'border-stamp ring-2 ring-stamp/30' : 'border-ink/10 hover:border-ink/40'">
+          <button type="button" class="round-btn absolute right-6 top-6 z-10 bg-white/90 shadow-sm" @click="$store.wish.toggle(it.sku)" :aria-pressed="$store.wish.has(it.sku)" :aria-label="($store.wish.has(it.sku) ? 'Remove ' : 'Save ') + it.title"><svg viewBox="0 0 24 24" class="h-5 w-5" :class="$store.wish.has(it.sku) ? 'fill-kraftdk text-kraftdk' : 'fill-none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></svg></button>
+          <button type="button" class="img-well relative aspect-[4/3] overflow-hidden rounded-xl" @click="select(it.sku)" :aria-label="'Customise ' + it.title">
+            <span class="block h-full" x-html="KK.productPic(it, null)"></span>
+            <span class="absolute left-2 top-2 rounded-full bg-navy/90 px-2.5 py-0.5 text-[11px] font-bold text-cream" x-text="KK.typeLabel(it)"></span>
+            <span x-show="it.supplier_doc_verified" class="absolute bottom-2 left-2 rounded-full bg-leaf px-2.5 py-0.5 text-[11px] font-semibold text-white">Verified Eco</span>
+          </button>
+          <div class="card-act -mt-14 mb-4 flex justify-center"><button type="button" class="glass-light relative z-10 min-h-[40px] rounded-full px-5 text-[12px] font-bold uppercase tracking-[.14em]" @click="$store.ui.quick=it.sku">Quick view</button></div>
+          <p class="mt-3 flex items-center justify-between text-[12.5px] font-semibold text-ink/55">
+            <span x-text="KK.typeLabel(it) + ' · ' + it.sku"></span>
+            <span class="rounded bg-kraftlt px-2 py-0.5 text-[11px] text-ink" x-text="it.printed_only ? ('Custom CMYK · MOQ ' + it.moq) : it.supports_custom ? 'Plain + Logo Upgrade' : 'Ready Stock'"></span>
+          </p>
+          <h3 class="mt-0.5 font-display text-xl font-extrabold leading-tight" x-text="it.title"></h3>
+          <p class="mt-0.5 text-[13px] text-ink/60">
+            <template x-if="$store.social.stats(it.sku).count"><span><span x-html="KK.stars($store.social.stats(it.sku).avg, 14)"></span> <span x-text="$store.social.stats(it.sku).avg.toFixed(1) + ' (' + $store.social.stats(it.sku).count + ')'"></span></span></template>
+            <template x-if="!$store.social.stats(it.sku).count"><span x-text="it.printed_only ? 'Full-color CMYK on FSC board' : it.supports_custom ? 'Plain stock default · optional logo' : 'Ready-sourced stock essential'"></span></template>
+          </p>
+          <p class="mt-1 text-[15px] text-ink/70" x-text="it.fits_guide"></p>
+          <p class="mt-1 text-[13px] text-ink/55" x-text="'Size ' + fmtDims(it.inner_dimensions_mm)"></p>
+          <div class="mt-auto flex items-center justify-between gap-2 pt-4">
+            <div><span class="text-[13px] text-ink/60">from </span><b class="price font-display text-lg" x-text="KK.rm(KK.fromSen(it))"></b><span class="text-[13px] text-ink/60">/pc · MOQ <span x-text="it.moq"></span></span></div>
+            <button type="button" class="min-h-[44px] rounded-full bg-ink px-4 text-[15px] font-semibold text-paper" @click="select(it.sku)" x-text="it.printed_only ? 'Customise CMYK' : it.supports_custom ? 'Select / Customise' : 'View / Add'"></button>
+          </div>
+        </article>
+      </template>
+    </div>
+
+    <p x-show="!list.length" class="mt-6 rounded-xl bg-white p-6 text-center text-ink/70">Nothing matches that search or filter. <button class="font-semibold text-stamp underline" @click="group='all';ind='all';search=''">Show all product types</button> or <a class="font-semibold text-stamp underline" href="custom.html">request a custom quote</a>.</p>
+  </section>
+
+  <!-- ============ BOXES & PACKAGING PRICE LIST ============ -->
+  <section id="price-list" class="mx-auto max-w-6xl px-4 pb-14 pt-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="font-display text-[clamp(26px,3.8vw,38px)] font-extrabold leading-tight">Boxes &amp; Packaging Price List</h2>
+        <p class="text-[14px] text-ink/60">Transparent RM pricing per unit by product type — click any row to open it in the 3D Studio.</p>
+      </div>
+      <a href="custom.html" class="link-line text-[#15465b]">Need custom dimensions? →</a>
+    </div>
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-ink/10 bg-white shadow-sm">
+      <table class="w-full min-w-[780px] text-left text-[14px]">
+        <thead>
+          <tr class="border-b border-ink/10 bg-[#f2f4f7] text-[12px] font-bold uppercase tracking-wider text-ink/65">
+            <th class="px-4 py-3">Product</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Size / Spec</th>
+            <th class="px-4 py-3 text-right">MOQ</th>
+            <th class="px-4 py-3 text-right">Base (MOQ)</th>
+            <th class="px-4 py-3 text-right">Best Volume Price</th>
+            <th class="px-4 py-3 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ink/10">
+          <template x-for="it in CATALOG" :key="'pl-' + it.sku">
+            <tr class="hover:bg-paper/70">
+              <td class="px-4 py-3 font-semibold text-ink"><span x-text="it.title"></span> <span class="ml-1 text-[12px] font-normal text-ink/50" x-text="it.sku"></span></td>
+              <td class="px-4 py-3 text-ink/70" x-text="KK.typeLabel(it)"></td>
+              <td class="px-4 py-3 text-[13px] text-ink/65" x-text="fmtDims(it.inner_dimensions_mm) || '—'"></td>
+              <td class="px-4 py-3 text-right" x-text="it.moq"></td>
+              <td class="price px-4 py-3 text-right font-semibold" x-text="KK.rm(it.pricing_tiers[0].unit_price_sen)"></td>
+              <td class="price px-4 py-3 text-right font-semibold text-leaf" x-text="KK.rm(KK.fromSen(it))"></td>
+              <td class="px-4 py-3 text-right"><button type="button" class="rounded-full border border-ink/20 px-3 py-1 text-[12.5px] font-semibold hover:bg-ink hover:text-paper" @click="select(it.sku)">Open</button></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<div id="cart-drawer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/renders/manifest.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/products.js"></script>
+<script type="module" src="assets/three-viewer.js"></script>
+<script src="assets/vendor/alpine.min.js"></script>
+</body>
+</html>
