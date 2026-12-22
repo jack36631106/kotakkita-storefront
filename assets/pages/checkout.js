@@ -174,7 +174,7 @@
       },
       async copyQuote() {
         const lines = Alpine.store("cart").priced.lines.map((l) => `- ${l.qty} x ${l.title} (${this.describe(l)}): ${KK.rm(l.line_sen)}`);
-        const txt = `KotakKita Packaging Quote Summary\n${lines.join("\n")}\nSubtotal: ${KK.rm(this.sum.subtotal)}\nShipping (${this.f.region === "east_my" ? "East" : "West"} MY): ${this.sum.shipping ? KK.rm(this.sum.shipping) : "Free"}\nTotal: ${KK.rm(this.sum.total)}`;
+        const txt = `KotakKita Quote Summary\n${lines.join("\n")}\nSubtotal: ${KK.rm(this.sum.subtotal)}\nShipping (${this.f.region === "east_my" ? "East" : "West"} MY): ${this.sum.shipping ? KK.rm(this.sum.shipping) : "Free"}\nTotal: ${KK.rm(this.sum.total)}`;
         try { await navigator.clipboard.writeText(txt); this.quoteCopied = true; setTimeout(() => (this.quoteCopied = false), 2000); } catch (e) {}
       },
       printInvoice() { try { window.print(); } catch (e) {} },

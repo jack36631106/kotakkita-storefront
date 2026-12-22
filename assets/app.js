@@ -929,7 +929,7 @@
           <span class="rounded bg-white/10 px-2 py-1 text-gold">SSL Secure</span>
         </div></div>
     </div>
-    <div class="border-t border-white/10 px-5 py-5 text-center text-[12.5px] text-cream/55">© ${new Date().getFullYear()} KotakKita Packaging Sdn. Bhd. · All rights reserved · <a class="hover:text-cream" href="policies.html#privacy">PDPA Privacy</a> · <a class="hover:text-cream" href="policies.html#terms">Terms</a> · <a class="hover:text-cream" href="credits.html">Credits</a></div>
+    <div class="border-t border-white/10 px-5 py-5 text-center text-[12.5px] text-cream/55">© ${new Date().getFullYear()} KotakKita · All rights reserved · <a class="hover:text-cream" href="policies.html#privacy">PDPA Privacy</a> · <a class="hover:text-cream" href="policies.html#terms">Terms</a> · <a class="hover:text-cream" href="credits.html">Credits</a></div>
   </footer>
   <a href="${KK.waLink("Hi! I have a question about KotakKita packaging.")}" target="_blank" rel="noopener" class="wa-fab no-print" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.97 1.37-.5.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.08 1.32 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>

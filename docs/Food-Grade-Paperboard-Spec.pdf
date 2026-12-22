@@ -4,9 +4,9 @@
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
-6 0 obj << /Length 2159 >> stream
+6 0 obj << /Length 2139 >> stream
 0.059 0.114 0.200 rg 0 740 595 102 re f
-0.78 0.64 0.49 rg BT /F2 10 Tf 1 0 0 1 48 804 Tm (KOTAKKITA PACKAGING SDN. BHD.) Tj ET
+0.78 0.64 0.49 rg BT /F2 10 Tf 1 0 0 1 48 804 Tm (KOTAKKITA) Tj ET
 0.97 0.95 0.92 rg BT /F2 20 Tf 1 0 0 1 48 776 Tm (Food-Grade Folding Carton & Ink Specification) Tj ET
 0.86 0.88 0.91 rg BT /F1 10 Tf 1 0 0 1 48 756 Tm (Ref: KK-FSC-FOOD / KK-INK-FOOD  |  Issued: December 2026) Tj ET
 0.88 0.86 0.82 rg 48 714 499 0.8 re f
@@ -38,5 +38,5 @@ xref
 0000000396 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-2607
+2587
 %%EOF

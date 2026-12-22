@@ -3,7 +3,7 @@
    All money is stored in integer SEN (RM 3.80 = 380).
    ===================================================================== */
 window.STORE_CONFIG = {
-  brand: "KotakKita",                     // KotakKita Packaging Sdn. Bhd.
+  brand: "KotakKita",                     // KotakKita
   tagline: "Corrugated mailer boxes, water-resistant paper mailer bags, FSC folding cartons & packing add-ons from 50 pcs",
   currency: "MYR",
   region: "MY",                           // expandable: SG / ID / TH
@@ -17,7 +17,7 @@ window.STORE_CONFIG = {
   // DuitNow / bank details shown after checkout (replace with your business account)
   payment: {
     bank: "Maybank",
-    accountName: "KOTAKKITA PACKAGING SDN. BHD.",
+    accountName: "KOTAKKITA",
     accountNo: "5123 4567 8901",
     duitnowId: "202601234567 (SSM)",
     qrImage: ""                           // optional: path to your real DuitNow QR PNG, e.g. "assets/duitnow-qr.png"

@@ -20,7 +20,7 @@ function buildPdf(title, subtitle, sections) {
 
   // Header band
   lines.push("0.059 0.114 0.200 rg 0 740 595 102 re f");
-  push("KOTAKKITA PACKAGING SDN. BHD.", 48, 804, "F2", 10, "0.78 0.64 0.49");
+  push("KOTAKKITA", 48, 804, "F2", 10, "0.78 0.64 0.49");
   push(title, 48, 776, "F2", 20, "0.97 0.95 0.92");
   push(subtitle, 48, 756, "F1", 10, "0.86 0.88 0.91");
 
