@@ -1,5 +1,5 @@
 /* =====================================================================
-   KotakKita 3D Studio — Three.js product viewer (ES module, vendored).
+   TerraPack 3D Studio — Three.js product viewer (ES module, vendored).
    Supports all 3-Tier Eco Packaging Architecture shapes & surfaces:
      Surfaces: kraft, white, cotton (Keaykolour weave), seed (botanical flecks)
      Shapes: samplekit, mailer, rigidbox, mailerbag, round, rect, sleeve,
@@ -593,7 +593,7 @@ function honeycombRoll(surface) {
 function sampleKit() {
   const g = new THREE.Group();
   const d = { w: 206, d: 154, h: 53 };
-  const sampleState = { mode: "template", ink: "dark", tpl: "center", brand: "KOTAKKITA", tagline: "Eco Sample Kit", handle: "RM 19 Voucher Inside", scale: 68, posX: 0, posY: 0 };
+  const sampleState = { mode: "template", ink: "dark", tpl: "center", brand: "TERRAPACK", tagline: "Eco Sample Kit", handle: "RM 19 Voucher Inside", scale: 68, posX: 0, posY: 0 };
   const box = mailerBox(sampleState, null, d, KRAFT);
   box.position.x = -26;
   g.add(box);

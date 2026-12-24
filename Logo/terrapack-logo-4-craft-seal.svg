@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TerraPack — Organic Craft Seal Badge">
+  <defs>
+    <path id="topArc" d="M 88,256 A 168,168 0 1,1 424,256"/>
+    <path id="botArc" d="M 76,256 A 180,180 0 0,0 436,256"/>
+  </defs>
+  <rect width="512" height="512" rx="36" fill="#f5ecdf"/>
+  <!-- Outer stamp rings -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#0f1d33" stroke-width="6"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#c49a66" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="256" cy="256" r="142" fill="none" stroke="#0f1d33" stroke-width="2.5"/>
+  <!-- Curved Badge Typography -->
+  <text font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="8" fill="#0f1d33">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">TERRAPACK</textPath>
+  </text>
+  <text font-family="'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="3.5" fill="#2f6b4a">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">PLASTIC-FREE · EST. 2026</textPath>
+  </text>
+  <!-- Small divider stars -->
+  <circle cx="72" cy="256" r="5" fill="#c49a66"/>
+  <circle cx="440" cy="256" r="5" fill="#c49a66"/>
+  <!-- Centered Minimalist Mailer Box + Leaf Sprig -->
+  <g transform="translate(156, 172)">
+    <!-- Box left face -->
+    <path d="M22 68 L100 110 L100 168 L22 126 Z" fill="#c49a66"/>
+    <!-- Box right face -->
+    <path d="M100 110 L178 68 L178 126 L100 168 Z" fill="#0f1d33"/>
+    <!-- Box top face -->
+    <path d="M22 68 L100 26 L178 68 L100 110 Z" fill="#15465b"/>
+    <path d="M22 68 L100 110 L178 68 M100 110 L100 168" fill="none" stroke="#f5ecdf" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M61 47 L139 89" stroke="#f5ecdf" stroke-width="3.5" opacity="0.85"/>
+    <!-- Twin eco leaves -->
+    <path d="M100 22 C100 -4 124 -16 144 -12 C140 8 122 24 100 22 Z" fill="#2f6b4a"/>
+    <path d="M100 22 C98 -1 78 -13 58 -9 C62 10 78 24 100 22 Z" fill="#5f6e58"/>
+    <path d="M100 22 L100 32" stroke="#0f1d33" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="TerraPack — TP Monogram Logo">
+  <rect width="680" height="200" rx="20" fill="#ffffff"/>
+  <defs>
+    <clipPath id="tpBadge">
+      <rect width="136" height="136" rx="28"/>
+    </clipPath>
+  </defs>
+  <!-- Architectural TP Folded-Box Monogram Badge -->
+  <g transform="translate(46, 32)">
+    <g clip-path="url(#tpBadge)">
+      <rect width="136" height="136" fill="#0f1d33"/>
+      <!-- Kraft folded corner flap accent -->
+      <path d="M90 0 L136 0 L136 46 L112 46 C99 46 90 37 90 24 Z" fill="#c49a66"/>
+      <path d="M90 0 L136 46" stroke="#ffffff" stroke-width="2" opacity="0.32"/>
+      <!-- Geometric T -->
+      <path d="M22 34 H78 V52 H59 V106 H41 V52 H22 Z" fill="#f5ecdf"/>
+      <!-- Geometric P interlocked with box edge -->
+      <path d="M68 60 H96 C111 60 118 69 118 80 C118 91 111 99 96 99 H84 V114 H68 Z M84 73 V86 H94 C99 86 102 84 102 79.5 C102 75.5 99 73 94 73 Z" fill="#d8b483"/>
+    </g>
+  </g>
+  <!-- Contemporary Wordmark -->
+  <g transform="translate(212, 108)">
+    <text font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.8" fill="#0f1d33">Terra<tspan font-weight="400" fill="#15465b">Pack</tspan></text>
+    <rect x="3" y="18" width="44" height="3.5" rx="2" fill="#c49a66"/>
+    <text x="58" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="4.2" fill="#6b7580">SUSTAINABLE PACKAGING</text>
+  </g>
+</svg>

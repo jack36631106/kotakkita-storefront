@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Track Order — KotakKita</title>
-<meta name="description" content="Check live production, artwork proof, and courier tracking status for your KotakKita packaging order.">
+<title>Track Order — TerraPack</title>
+<meta name="description" content="Check live production, artwork proof, and courier tracking status for your TerraPack packaging order.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tailwind.css">
@@ -18,7 +18,7 @@
   <div class="mx-auto max-w-4xl px-5 py-12 md:py-16">
     <p class="eyebrow text-ink/70" data-n="01"><span class="rule"></span>Order Status</p>
     <h1 class="mt-4 font-display text-[clamp(34px,5vw,56px)] leading-[1.02]">Track your <span class="serif-it">order.</span></h1>
-    <p class="mt-3 max-w-xl text-[16px] text-ink/70">Enter your KotakKita order number (e.g. <code>KK-261222-A7K2</code>) to check payment verification, print proof approval, production progress, and courier tracking.</p>
+    <p class="mt-3 max-w-xl text-[16px] text-ink/70">Enter your TerraPack order number (e.g. <code>KK-261222-A7K2</code>) to check payment verification, print proof approval, production progress, and courier tracking.</p>
 
     <section class="sheet mt-8 p-6 md:p-8">
       <form class="flex flex-col gap-3 sm:flex-row" @submit.prevent="check()">
@@ -75,7 +75,7 @@
       <div class="card p-5">
         <h3 class="font-display text-xl">Need to amend artwork or address?</h3>
         <p class="mt-2 text-[14px] text-ink/70">Changes are accepted before written proof approval or dispatch. Reach our support team Mon–Fri, 9am–6pm MYT with your order number.</p>
-        <a :href="KK.waLink('Hi! I need to update details on my KotakKita order.')" class="mt-3 inline-block text-[14px] font-semibold text-[#247396] underline">Message on WhatsApp →</a>
+        <a :href="KK.waLink('Hi! I need to update details on my TerraPack order.')" class="mt-3 inline-block text-[14px] font-semibold text-[#247396] underline">Message on WhatsApp →</a>
       </div>
     </section>
   </div>
@@ -87,6 +87,7 @@
 <script src="assets/data.js"></script>
 <script src="assets/renders/manifest.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/i18n.js"></script>
 <script>
 document.addEventListener("alpine:init", () => {
   Alpine.data("orderTracker", () => ({

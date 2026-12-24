@@ -1,5 +1,5 @@
 /* =====================================================================
-   KOTAKKITA E-COMMERCE PACKAGING CATALOG
+   TERRAPACK E-COMMERCE PACKAGING CATALOG
    Corrugated Mailer Boxes, Water-Resistant Mailer Bags, FSC Folding
    Cartons, Packing Essentials, Sample Pack & Seller Bundles (21 SKUs)
    Prices in integer sen. "max": null on the highest tier.

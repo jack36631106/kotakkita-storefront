@@ -1,5 +1,5 @@
 /* =====================================================================
-   KotakKita storefront — shared logic for all pages
+   TerraPack storefront — shared logic for all pages
    Backed by SQLite + Node.js SQL server (server.mjs /api/*), with
    automatic static demo fallback when hosted without the SQL server.
    ===================================================================== */
@@ -803,7 +803,7 @@
   /* ---------- shared chrome injected before Alpine starts ---------- */
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\?.*$/, "") || "index.html";
   const isHome = page === "index.html";
-  const logoMark = `<svg viewBox="0 0 32 32" class="h-8 w-8 shrink-0" aria-hidden="true"><path d="M5 10.5 16 5l11 5.5L16 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 10.5v11L16 27l11-5.5v-11M16 16v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 7.8 21.5 13.3" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  const logoMark = `<svg viewBox="0 0 40 40" class="h-9 w-9 shrink-0" aria-hidden="true"><path d="M5 18 L20 26 L20 37 L5 29 Z" fill="#c49a66"/><path d="M20 26 L35 18 L35 29 L20 37 Z" fill="currentColor" opacity=".92"/><path d="M5 18 L20 10 L35 18 L20 26 Z" fill="currentColor" opacity=".68"/><path d="M12.5 14 L27.5 22" stroke="#faf8f4" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M20 16.5 C20 8.5 27 4 34 4.5 C33.2 11.5 28 17 20 16.5 Z" fill="#2f6b4a"/><path d="M20 16.5 C19.4 10.5 14.8 7 10 7.5 C10.6 12.8 14.5 16.5 20 16.5 Z" fill="#5f6e58"/></svg>`;
   const brandLockup = `<span class="flex items-center gap-2.5">${logoMark}<span class="leading-none"><span class="block font-display text-[21px] tracking-[.02em]">${C.brand}</span><span class="mt-1 block text-[9.5px] font-bold uppercase tracking-[.32em] opacity-70">Eco packaging</span></span></span>`;
   const icon = {
     search: `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
@@ -909,7 +909,7 @@
       <div><a href="index.html" class="text-cream">${brandLockup}</a>
         <p class="mt-5 max-w-xs text-[15px] leading-relaxed">${C.tagline}. 100% plastic-free mono-material packaging produced in Malaysia.</p>
         <p class="mt-3 text-[13px] text-cream/55">Support hours: Mon–Fri, 9:00 AM – 6:00 PM MYT</p>
-        <a href="${KK.waLink("Hi! I have a question about KotakKita eco packaging.")}" class="pill pill-light mt-5">WhatsApp us <span class="chip">${icon.arrow}</span></a></div>
+        <a href="${KK.waLink("Hi! I have a question about TerraPack eco packaging.")}" class="pill pill-light mt-5">WhatsApp us <span class="chip">${icon.arrow}</span></a></div>
       <div class="text-[14px]"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.22em] text-gold">Shop</p>
         ${GROUPS.filter((g) => g.id !== "popular").map((g) => `<a class="block py-1 hover:text-cream" href="products.html#${g.id}">${g.label}</a>`).join("")}
         <a class="block py-1 hover:text-cream" href="products.html#price-list">Boxes Price List</a></div>
@@ -940,9 +940,9 @@
           <span class="rounded bg-white/10 px-2 py-1 text-gold">SSL Secure</span>
         </div></div>
     </div>
-    <div class="border-t border-white/10 px-5 py-5 text-center text-[12.5px] text-cream/55">© ${new Date().getFullYear()} KotakKita · All rights reserved · <a class="hover:text-cream" href="policies.html#privacy">PDPA Privacy</a> · <a class="hover:text-cream" href="policies.html#terms">Terms</a> · <a class="hover:text-cream" href="credits.html">Credits</a></div>
+    <div class="border-t border-white/10 px-5 py-5 text-center text-[12.5px] text-cream/55">© ${new Date().getFullYear()} TerraPack · All rights reserved · <a class="hover:text-cream" href="policies.html#privacy">PDPA Privacy</a> · <a class="hover:text-cream" href="policies.html#terms">Terms</a> · <a class="hover:text-cream" href="credits.html">Credits</a></div>
   </footer>
-  <a href="${KK.waLink("Hi! I have a question about KotakKita packaging.")}" target="_blank" rel="noopener" class="wa-fab no-print" aria-label="Chat with us on WhatsApp">
+  <a href="${KK.waLink("Hi! I have a question about TerraPack packaging.")}" target="_blank" rel="noopener" class="wa-fab no-print" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.97 1.37-.5.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.08 1.32 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
     <span class="wa-fab-txt">Chat · 9am–6pm MYT</span>
   </a>

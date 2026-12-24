@@ -1,8 +1,8 @@
-# KotakKita — Plastic-Free E-Commerce Packaging Storefront
+# TerraPack — Plastic-Free E-Commerce Packaging Storefront
 
 Stack: HTML5 + Tailwind CSS + Alpine.js + Three.js · **Node.js (`v24+`) + SQLite (`node:sqlite`) SQL Backend (`server.mjs`)** · Static `localStorage` fallback when served without Node.
 
-> "KotakKita" is a configurable placeholder brand name in `assets/config.js`.
+> "TerraPack" is a configurable brand name in `assets/config.js`.
 
 ## Product Lineup (15 SKUs: 3 Core Lines + 4 Add-On Accessories)
 
