@@ -1,5 +1,5 @@
 -- =====================================================================
--- KotakKita — SQLite SQL Schema (Replaces Supabase completely)
+-- TerraPack — SQLite SQL Schema (Replaces Supabase completely)
 -- Engine: SQLite 3 (via Node.js node:sqlite DatabaseSync in server.mjs)
 -- =====================================================================
 PRAGMA foreign_keys = ON;

@@ -12,7 +12,7 @@ import { DatabaseSync } from "node:sqlite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8000);
-const DB_PATH = process.env.KOTAKKITA_DB || path.join(__dirname, "sql", "kotakkita.db");
+const DB_PATH = process.env.TERRAPACK_DB || path.join(__dirname, "sql", "terrapack.db");
 const ARTWORKS_DIR = path.join(__dirname, "storage", "artworks");
 const RECEIPTS_DIR = path.join(__dirname, "storage", "payment-receipts");
 

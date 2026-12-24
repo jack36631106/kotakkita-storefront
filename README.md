@@ -33,7 +33,7 @@ All 48 previous catalog SKUs and project codes (`SMP-KIT`, `BX-*`, `ML-*`, `ST-*
 Requires **Node.js 24+** (`node:sqlite` built-in — zero `npm install` needed):
 
 ```bash
-# 1. Regenerate SQL seeds & build sql/kotakkita.db (15 SKUs, 48 previous SKUs deleted & logged)
+# 1. Regenerate SQL seeds & build sql/terrapack.db (15 SKUs, 48 previous SKUs deleted & logged)
 node scripts/build-seed.mjs
 
 # 2. Start the Node + SQLite server on http://localhost:8000

@@ -1,4 +1,4 @@
-# KotakKita — Design System (Master) · v7 "Navy editorial"
+# TerraPack — Design System (Master) · v7 "Navy editorial"
 
 > **v7 supersedes the "packing table" direction below** (kept for history). Source of truth for every page.
 
@@ -18,7 +18,7 @@
 
 ---
 
-# KotakKita — Design System (Master)
+# TerraPack — Design System (Master)
 
 > Source of truth for every page. Page-specific overrides go in `pages/<page>.md`.
 > Built with the UI/UX Pro Max skill's priority rules (accessibility → touch → performance → style → layout → type/colour → motion → forms → navigation). The skill's searchable palette/font database was not available in this environment, so tokens below are hand-picked and contrast-checked, not database matches.
