@@ -756,28 +756,7 @@
     });
 
     Alpine.store("ui", {
-      search: false, q: "", quick: null,
-      openSearch() {
-        this.search = true; this.q = "";
-        let tries = 0;
-        const go = () => { const el = document.getElementById("kk-search"); if (el && el.offsetParent) el.focus(); if (document.activeElement !== el && ++tries < 12) setTimeout(go, 40); };
-        Alpine.nextTick(go);
-      },
-      get results() {
-        const terms = this.q.toLowerCase().split(/\s+/).filter(Boolean);
-        if (!terms.length) return [];
-        const cat = {
-          mailer_box: "corrugated mailer box kraft e-flute b-flute",
-          mailer_bag: "water resistant kraft paper mailer bag apparel",
-          folding_carton: "fsc paperboard folding carton cosmetic supplement food",
-          accessory: "paper tape honeycomb filler cushion sticker thank you card thermal label waybill",
-          bundle: "sample pack swatch kit bundle starter beauty apparel"
-        };
-        return window.CATALOG.filter((p) => {
-          const hay = [p.title, p.sku, p.fits_guide, p.material_spec, KK.typeLabel(p), cat[p.category], p.industries.join(" ")].join(" ").toLowerCase();
-          return terms.every((t) => hay.includes(t));
-        }).slice(0, 8);
-      },
+      quick: null,
       get qp() { return this.quick ? KK.product(this.quick) : null; }
     });
 
@@ -818,8 +797,7 @@
   <header class="sticky top-0 z-40 border-b border-[#d4e3e6] bg-[#eaf3f4] text-[#15465b] no-print"
     x-data="{ menu: false, mega: false, mobProducts: false, activeGroup: 'popular', groups: window.PRODUCT_GROUPS || [] }"
     @mouseleave="mega=false" @click.outside="mega=false; menu=false"
-    @keydown.escape.window="menu=false; mega=false"
-    @keydown.window="if ($event.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { $event.preventDefault(); $store.ui.openSearch(); }">
+    @keydown.escape.window="menu=false; mega=false">
     <div class="bg-[#0f1d33] px-4 py-1.5 text-[#f5ecdf]">
       <div class="mx-auto flex max-w-[1320px] items-center justify-end gap-1 text-[12px]">
         <div class="flex items-center gap-1" role="group" aria-label="Language">
@@ -842,7 +820,6 @@
         <a href="custom.html" class="py-2 transition-colors hover:text-[#247396] ${page === "custom.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('contact')">Contact Us</a>
       </nav>
       <div class="flex items-center gap-1 text-[#15465b]">
-        <button type="button" class="round-btn hover:bg-[#15465b]/10" @click="$store.ui.openSearch()" aria-label="Search products (press /)">${icon.search}</button>
         <button type="button" class="round-btn relative hover:bg-[#15465b]/10" @click="$store.wish.open=true" aria-label="Saved items">${icon.heart}<span x-show="$store.wish.count" x-text="$store.wish.count" class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#15465b] px-1 text-[10.5px] font-bold text-[#eaf3f4]" style="display:none"></span></button>
         <button type="button" class="round-btn relative hover:bg-[#15465b]/10" @click="$store.cart.open=true" aria-label="Open cart">${icon.bag}<span x-show="$store.cart.count" x-text="$store.cart.count" class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#15465b] px-1 text-[10.5px] font-bold text-[#eaf3f4]" style="display:none"></span></button>
         <button type="button" class="round-btn border border-[#15465b]/25 lg:!hidden" @click="menu=!menu" :aria-expanded="menu" aria-controls="mobile-menu" aria-label="Menu">
@@ -1004,29 +981,6 @@
         <a href="checkout.html" class="pill pill-navy mt-3 w-full justify-between">Checkout as guest <span class="chip">${KK.icon.arrow}</span></a>
       </div>
     </aside>
-
-    <!-- INSTANT SEARCH -->
-    <div x-show="$store.ui.search" class="kk-fade fixed inset-0 z-[70] bg-navy/70 backdrop-blur-sm" style="display:none" @click.self="$store.ui.search=false" @keydown.escape.window="$store.ui.search=false" role="dialog" aria-modal="true" aria-label="Search products">
-      <div class="mx-auto mt-[8vh] w-[min(720px,92vw)] overflow-hidden rounded-3xl bg-cream shadow-2xl">
-        <label class="flex items-center gap-3 border-b border-ink/10 px-5">${icon.search}<span class="sr-only">Search</span>
-          <input id="kk-search" x-model="$store.ui.q" type="search" autocomplete="off" class="h-16 flex-1 bg-transparent text-[18px] outline-none placeholder:text-ink/40" placeholder="Search mailer box, white kraft, water-resistant bag, paper tape, sample pack…">
-          <kbd class="rounded-md border border-ink/15 px-1.5 text-[12px] text-ink/50">Esc</kbd></label>
-        <div class="max-h-[60vh] overflow-y-auto p-3">
-          <template x-if="!$store.ui.q.trim()">
-            <div class="p-3"><p class="text-[11px] font-bold uppercase tracking-[.22em] text-ink/50">Popular</p>
-              <div class="mt-3 flex flex-wrap gap-2">${["mailer box", "white kraft", "water resistant", "folding carton", "sample pack", "bundle", "paper tape", "thermal label"].map((t) => `<button type="button" class="min-h-[40px] rounded-full border border-ink/15 bg-white px-4 text-[14px] hover:border-ink/40" @click="$store.ui.q='${t}'">${t}</button>`).join("")}</div></div>
-          </template>
-          <template x-for="p in $store.ui.results" :key="p.sku">
-            <a :href="'products.html#' + p.sku.toLowerCase()" class="flex items-center gap-4 rounded-2xl p-2 hover:bg-white" @click="$store.ui.search=false">
-              <span class="img-well h-14 w-20 shrink-0 overflow-hidden rounded-xl" x-html="KK.productPic(p, null)"></span>
-              <span class="min-w-0 flex-1"><span class="block font-semibold" x-text="p.title"></span><span class="block truncate text-[13px] text-ink/60" x-text="KK.typeLabel(p) + ' · ' + p.fits_guide"></span></span>
-              <span class="price text-[14px]" x-text="'from ' + KK.rm(KK.fromSen(p))"></span>
-            </a>
-          </template>
-          <p class="p-4 text-[15px] text-ink/60" x-show="$store.ui.q.trim() && !$store.ui.results.length">Nothing matches. <a href="custom.html" class="font-semibold text-ink underline">Request a custom packaging quote</a>.</p>
-        </div>
-      </div>
-    </div>
 
     <!-- QUICK VIEW -->
     <div x-show="$store.ui.quick" x-transition.opacity class="fixed inset-0 z-[70] grid place-items-center bg-navy/70 p-4 backdrop-blur-sm" style="display:none" @click.self="$store.ui.quick=null" @keydown.escape.window="$store.ui.quick=null" role="dialog" aria-modal="true" aria-label="Quick view">
