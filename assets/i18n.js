@@ -433,6 +433,15 @@
     "Spin": ["Pusing", "自动旋转"],
     "Pause spin": ["Henti pusing", "暂停旋转"],
     "Reset view": ["Set semula paparan", "重置视角"],
+    "Fold box": ["Lipat kotak", "折叠还原"],
+    "Unfold (Flat)": ["Buka rata (展开)", "展开视图"],
+    "Fold": ["Lipat", "折叠"],
+    "Unfold": ["Buka", "展开"],
+    "Unfold packaging": ["Buka lipatan pembungkusan", "展开包装"],
+    "Click any part for explanation · drag to rotate · scroll to zoom": [
+      "Klik mana-mana bahagian untuk penerangan · seret untuk pusing · skrol untuk zum",
+      "点击任意部位查看说明 · 拖动旋转 · 滚轮缩放"
+    ],
     "Drag to rotate · scroll or pinch to zoom · true-to-size proportions": [
       "Seret untuk memusing · skrol atau cubit untuk zum · perkadaran saiz sebenar",
       "拖动旋转 · 滚轮或双指缩放 · 真实尺寸比例"

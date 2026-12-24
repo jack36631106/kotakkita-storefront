@@ -28,14 +28,32 @@
               <button type="button" role="tab" :aria-selected="view==='3d'" class="min-h-[40px] rounded-full px-4 text-[14px] font-semibold" :class="view==='3d' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="view='3d'">3D view</button>
               <button type="button" role="tab" :aria-selected="view==='2d'" class="min-h-[40px] rounded-full px-4 text-[14px] font-semibold" :class="view==='2d' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="view='2d'">2D print face</button>
             </div>
-            <div class="flex gap-2" x-show="view==='3d'">
+            <div class="flex flex-wrap gap-2" x-show="view==='3d'">
+              <button type="button" class="min-h-[40px] rounded-full px-3.5 text-[14px] font-semibold transition" :class="unfold > 0.5 ? 'bg-navy text-cream' : 'border border-ink/20 bg-white text-ink'" @click="toggleUnfold()" x-text="unfold > 0.5 ? 'Fold box' : 'Unfold (Flat)'"></button>
               <button type="button" class="min-h-[40px] rounded-full border border-ink/20 bg-white px-3 text-[14px] font-semibold" @click="toggleSpin()" x-text="spin ? 'Pause spin' : 'Spin'"></button>
               <button type="button" class="min-h-[40px] rounded-full border border-ink/20 bg-white px-3 text-[14px] font-semibold" @click="reset3d()">Reset view</button>
             </div>
           </div>
-          <div x-show="view==='3d'" class="relative aspect-[4/3] w-full touch-none overflow-hidden rounded-2xl bg-gradient-to-b from-[#f3eee5] to-[#e4dccd]">
-            <div id="viewer3d" class="absolute inset-0 cursor-grab active:cursor-grabbing"></div>
-            <p class="pointer-events-none absolute bottom-2 left-3 rounded-full bg-paper/85 px-3 py-1 text-[12px] text-ink/70">Drag to rotate · scroll or pinch to zoom · true-to-size proportions</p>
+          <div x-show="view==='3d'" class="mb-3 flex items-center gap-3 rounded-xl bg-ink/[.04] px-3.5 py-2 text-[13px] font-semibold">
+            <span class="shrink-0">Fold</span>
+            <input type="range" min="0" max="1" step="0.01" x-model.number="unfold" class="w-full accent-[#15465b]" aria-label="Unfold packaging">
+            <span class="shrink-0">Unfold</span>
+            <span class="w-10 text-right tabular-nums text-ink/65" x-text="Math.round(unfold * 100) + '%'"></span>
+          </div>
+          <div x-show="view==='3d'" class="relative aspect-[4/3] w-full touch-none overflow-hidden rounded-2xl bg-[#f5f3ee]">
+            <div id="viewer3d" class="absolute inset-0 cursor-pointer"></div>
+            <p class="pointer-events-none absolute bottom-2 left-3 rounded-full bg-white/90 px-3 py-1 text-[12px] text-ink/75 shadow-sm" x-show="!selectedPart">Click any part for explanation · drag to rotate · scroll to zoom</p>
+            <div x-show="partDetail" x-transition.opacity class="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-[#15465b]/20 bg-white/95 p-4 text-ink shadow-lg backdrop-blur" style="display:none" data-no-i18n>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-[.14em] text-[#247396]" x-text="partDetail && partDetail.dimText"></p>
+                  <h3 class="font-display text-[18px] leading-tight text-navy" x-text="partDetail && partDetail.name"></h3>
+                </div>
+                <button type="button" class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink/5 text-sm font-bold hover:bg-ink/15" @click="clearPart()" aria-label="Close">×</button>
+              </div>
+              <p class="mt-1.5 text-[13.5px] leading-snug text-ink/80" x-text="partDetail && partDetail.desc"></p>
+              <p class="mt-1.5 rounded-lg bg-[#eaf3f4] px-2.5 py-1.5 text-[12.5px] font-medium text-[#15465b]" x-text="partDetail && ('💡 ' + partDetail.tip)"></p>
+            </div>
           </div>
           <div class="stage" x-show="view==='2d'" :class="ink==='white' && !kraftFace ? 'bg-ink/80' : ''">
             <div class="absolute inset-0" x-html="faceSVG"></div>
