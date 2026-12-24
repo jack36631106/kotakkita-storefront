@@ -1,4 +1,4 @@
-// Zero-dependency PDF generator for TerraPack material specification summaries.
+// Zero-dependency PDF generator for Tellus material specification summaries.
 // Usage: node scripts/make-spec-docs.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -20,7 +20,7 @@ function buildPdf(title, subtitle, sections) {
 
   // Header band
   lines.push("0.059 0.114 0.200 rg 0 740 595 102 re f");
-  push("TERRAPACK", 48, 804, "F2", 10, "0.78 0.64 0.49");
+  push("TELLUS", 48, 804, "F2", 10, "0.78 0.64 0.49");
   push(title, 48, 776, "F2", 20, "0.97 0.95 0.92");
   push(subtitle, 48, 756, "F1", 10, "0.86 0.88 0.91");
 
@@ -39,7 +39,7 @@ function buildPdf(title, subtitle, sections) {
   // Footer
   lines.push("0.88 0.86 0.82 rg 48 58 499 0.8 re f");
   push("Material Specification Summary Sheet - Sample reference document for buyer review.", 48, 42, "F1", 8.5, "0.45 0.47 0.50");
-  push("All TerraPack SKUs exclude plastic OPP lamination, vinyl film, and poly bubble wrap.", 48, 30, "F1", 8.5, "0.45 0.47 0.50");
+  push("All Tellus SKUs exclude plastic OPP lamination, vinyl film, and poly bubble wrap.", 48, 30, "F1", 8.5, "0.45 0.47 0.50");
 
   const stream = lines.join("\n");
   const objs = [

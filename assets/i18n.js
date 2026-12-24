@@ -1,5 +1,5 @@
 /* =====================================================================
-   TerraPack i18n Engine — Full EN / BM / 中文 Sitewide Translation
+   Tellus i18n Engine — Full EN / BM / 中文 Sitewide Translation
    Snapshots original English text nodes & attributes once via WeakMap,
    applies exact + dynamic pattern translations reactively across ALL
    static HTML, Alpine.js templates, JS-injected chrome, and modals.
@@ -10,37 +10,37 @@
   /* Format: [bm, zh] keyed by exact normalized English text */
   const DICT = {
     /* ---------- DOCUMENT TITLES ---------- */
-    "TerraPack — Plastic-Free Eco Packaging from 50 Pieces": [
-      "TerraPack — Pembungkusan Eko Bebas Plastik dari 50 Keping",
-      "TerraPack — 50 件起订无塑环保电商包装"
+    "Tellus — Plastic-Free Eco Packaging from 50 Pieces": [
+      "Tellus — Pembungkusan Eko Bebas Plastik dari 50 Keping",
+      "Tellus — 50 件起订无塑环保电商包装"
     ],
-    "Shop & 3D Studio — TerraPack": [
-      "Kedai & Studio 3D — TerraPack",
-      "产品商店与 3D 工作室 — TerraPack"
+    "Shop & 3D Studio — Tellus": [
+      "Kedai & Studio 3D — Tellus",
+      "产品商店与 3D 工作室 — Tellus"
     ],
-    "About Us — TerraPack": [
-      "Tentang Kami — TerraPack",
-      "关于我们 — TerraPack"
+    "About Us — Tellus": [
+      "Tentang Kami — Tellus",
+      "关于我们 — Tellus"
     ],
-    "Track Order — TerraPack": [
-      "Jejak Pesanan — TerraPack",
-      "查询订单 — TerraPack"
+    "Track Order — Tellus": [
+      "Jejak Pesanan — Tellus",
+      "查询订单 — Tellus"
     ],
-    "Contact Us & Custom Packaging Quote — TerraPack": [
-      "Hubungi Kami & Sebut Harga Khas — TerraPack",
-      "联系我们与定制包装报价 — TerraPack"
+    "Contact Us & Custom Packaging Quote — Tellus": [
+      "Hubungi Kami & Sebut Harga Khas — Tellus",
+      "联系我们与定制包装报价 — Tellus"
     ],
-    "Checkout & reorder — TerraPack": [
-      "Pembayaran & Pesan Semula — TerraPack",
-      "结账与快速复购 — TerraPack"
+    "Checkout & reorder — Tellus": [
+      "Pembayaran & Pesan Semula — Tellus",
+      "结账与快速复购 — Tellus"
     ],
-    "Policies & Terms — TerraPack": [
-      "Polisi & Terma — TerraPack",
-      "店铺政策与条款 — TerraPack"
+    "Policies & Terms — Tellus": [
+      "Polisi & Terma — Tellus",
+      "店铺政策与条款 — Tellus"
     ],
-    "Photograph credits — TerraPack": [
-      "Kredit Foto — TerraPack",
-      "图片来源署名 — TerraPack"
+    "Photograph credits — Tellus": [
+      "Kredit Foto — Tellus",
+      "图片来源署名 — Tellus"
     ],
 
     /* ---------- GLOBAL HEADER, NAV, MEGA MENU & FOOTER ---------- */
@@ -330,11 +330,11 @@
       "将纸盒与牛皮纸胶带、蜂窝缓冲纸、无 BPA 热敏面单、环保贴纸及感谢卡一站式合并发货。"
     ],
     "View Bundles & Samples": ["Lihat Pakej & Sampel", "查看套装与样品包"],
-    "Why TerraPack": ["Mengapa TerraPack", "为何选择 TerraPack"],
+    "Why Tellus": ["Mengapa Tellus", "为何选择 Tellus"],
     "Everything your parcel": ["Segala keperluan bungkusan", "让您的每一件包裹"],
     "needs to arrive right.": ["untuk tiba dengan sempurna.", "安全体面地送达。"],
     "Request custom quote": ["Minta sebut harga khas", "申请定制报价"],
-    "About TerraPack": ["Tentang TerraPack", "关于 TerraPack"],
+    "About Tellus": ["Tentang Tellus", "关于 Tellus"],
     "Better than": ["Lebih baik daripada", "超越"],
     "legacy print.": ["percetakan tradisional.", "传统印刷厂。"],
     "Practical plastic-free packaging built for Malaysian e-commerce sellers — low MOQs from 50 pcs, rain-safe paper bags, FSC cartons & bundled packing essentials.": [
@@ -577,9 +577,9 @@
       "Pratonton rekaan secara langsung dalam 3D, semak DPI automatik, dan luluskan bukti digital akhir di WhatsApp sebelum percetakan bermula.",
       "3D 实时预览印稿，自动通过 DPI 印前检测，开印前通过 WhatsApp 书面确认最终电子样稿。"
     ],
-    "TerraPack helps online sellers, indie skincare labels, apparel shops, and food brands upgrade from flimsy poly mailers and generic bulk boxes to durable, 100% recyclable kraft packaging — starting from just 50 pieces.": [
-      "TerraPack membantu penjual dalam talian, jenama penjagaan kulit indie, kedai pakaian & makanan menaik taraf daripada beg plastik nipis kepada pembungkusan kraft 100% boleh dikitar semula — bermula dari hanya 50 keping.",
-      "TerraPack 助力电商品牌、独立美妆、服饰店铺与食品商家摆脱廉价塑料快递袋，升级为耐用且 100% 可回收的牛皮纸环保包装 — 仅需 50 件起订。"
+    "Tellus helps online sellers, indie skincare labels, apparel shops, and food brands upgrade from flimsy poly mailers and generic bulk boxes to durable, 100% recyclable kraft packaging — starting from just 50 pieces.": [
+      "Tellus membantu penjual dalam talian, jenama penjagaan kulit indie, kedai pakaian & makanan menaik taraf daripada beg plastik nipis kepada pembungkusan kraft 100% boleh dikitar semula — bermula dari hanya 50 keping.",
+      "Tellus 助力电商品牌、独立美妆、服饰店铺与食品商家摆脱廉价塑料快递袋，升级为耐用且 100% 可回收的牛皮纸环保包装 — 仅需 50 件起订。"
     ],
     "We work directly with audited local converting, offset, and corrugated facilities across Melaka, Shah Alam, and the Klang Valley to deliver consistent board strength, food-grade inks, and dependable dispatch timelines across West and East Malaysia.": [
       "Kami bekerjasama terus dengan kilang kotak beralun, ofset & penukaran kertas tempatan yang diaudit di Melaka, Shah Alam dan Lembah Klang bagi memastikan ketahanan papan konsisten, dakwat selamat makanan & masa penghantaran terjamin ke Semenanjung serta Sabah/Sarawak.",
@@ -630,7 +630,7 @@
       "Perubahan diterima sebelum kelulusan bukti bertulis atau penghantaran. Hubungi pasukan kami Isn–Jum, 9pg–6ptg MYT bersama nombor pesanan anda.",
       "在书面确认样稿或发货前均可申请修改。请于周一至周五 9am–6pm MYT 携带订单号联系客服。"
     ],
-    "Enter your TerraPack order number (e.g. ": ["Masukkan nombor pesanan TerraPack anda (cth. ", "输入您的 TerraPack 订单号（例如 "],
+    "Enter your Tellus order number (e.g. ": ["Masukkan nombor pesanan Tellus anda (cth. ", "输入您的 Tellus 订单号（例如 "],
     ") to check payment verification, print proof approval, production progress, and courier tracking.": [
       ") untuk menyemak pengesahan bayaran, kelulusan bukti cetak, kemajuan pengeluaran & penjejakan kurier.",
       "）以查看付款核实、样稿确认、生产进度及物流单号。"
@@ -712,9 +712,9 @@
     ],
 
     /* ---------- POLICIES EXTRA ---------- */
-    "Last updated: December 2026 · Applicable to orders placed with TerraPack.": [
-      "Kemas kini terakhir: Disember 2026 · Terpakai kepada semua pesanan bersama TerraPack.",
-      "最后更新：2026 年 12 月 · 适用于所有在 TerraPack 下达的订单。"
+    "Last updated: December 2026 · Applicable to orders placed with Tellus.": [
+      "Kemas kini terakhir: Disember 2026 · Terpakai kepada semua pesanan bersama Tellus.",
+      "最后更新：2026 年 12 月 · 适用于所有在 Tellus 下达的订单。"
     ],
     "Plain ready-stock items typically dispatch within 2 working days (1 working day for Express). Custom-printed items dispatch within 7 working days (3 working days for Express) after written proof approval and payment confirmation.": [
       "Item stok polos biasanya dihantar dalam 2 hari bekerja (1 hari bekerja untuk Ekspres). Item bercetak khas dihantar dalam 7 hari bekerja (3 hari bekerja untuk Ekspres) selepas kelulusan bukti bertulis dan pengesahan bayaran.",
@@ -745,9 +745,9 @@
       "如收到货品存在结构缺陷、尺寸偏差超出 ±2 mm 常规瓦楞公差，或印刷与确认稿严重不符，经核实后我们将免费重印或按比例退款/抵扣。请在签收后 7 天内提供照片或视频凭证。"
     ],
     "In accordance with Malaysia's": ["Selaras dengan", "根据马来西亚"],
-    "All prices are quoted in Malaysian Ringgit (MYR). Orders are confirmed once payment is cleared and verified. TerraPack reserves the right to cancel and fully refund any order affected by stock outages or manifest pricing errors.": [
-      "Semua harga dinyatakan dalam Ringgit Malaysia (MYR). Pesanan disahkan sebaik bayaran dijelaskan & disahkan. TerraPack berhak membatalkan & memulangkan bayaran penuh sekiranya berlaku kehabisan stok atau ralat harga ketara.",
-      "所有价格均以马来西亚林吉特 (MYR) 计价。款项确认到账后订单正式生效。若遇库存短缺或明显标价错误，TerraPack 保留取消订单并全额退款的权利。"
+    "All prices are quoted in Malaysian Ringgit (MYR). Orders are confirmed once payment is cleared and verified. Tellus reserves the right to cancel and fully refund any order affected by stock outages or manifest pricing errors.": [
+      "Semua harga dinyatakan dalam Ringgit Malaysia (MYR). Pesanan disahkan sebaik bayaran dijelaskan & disahkan. Tellus berhak membatalkan & memulangkan bayaran penuh sekiranya berlaku kehabisan stok atau ralat harga ketara.",
+      "所有价格均以马来西亚林吉特 (MYR) 计价。款项确认到账后订单正式生效。若遇库存短缺或明显标价错误，Tellus 保留取消订单并全额退款的权利。"
     ],
 
     /* ---------- EXTRA UI LABELS ---------- */
@@ -885,7 +885,7 @@
     "3. Privacy Policy (PDPA Malaysia)": ["3. Polisi Privasi (PDPA Malaysia)", "3. 隐私政策 (马来西亚 PDPA)"],
     "4. Terms & Conditions": ["4. Terma & Syarat", "4. 条款与条件"],
     "Photograph credits": ["Kredit fotografi", "图片来源署名"],
-    "← Back to TerraPack": ["← Kembali ke TerraPack", "← 返回 TerraPack"]
+    "← Back to Tellus": ["← Kembali ke Tellus", "← 返回 Tellus"]
   };
 
   /* Dynamic regex rules for numbers, SKUs, prices, dates */

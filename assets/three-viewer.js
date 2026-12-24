@@ -1,5 +1,5 @@
 /* =====================================================================
-   TerraPack 3D Studio — Three.js product viewer (ES module, vendored).
+   Tellus 3D Studio — Three.js product viewer (ES module, vendored).
    - Zero shadows (clean flat-lit floating studio presentation)
    - Interactive hinged 3D unfold / flat-out (展开) mode (0 → 1)
    - Raycast click-on-part explanation hooks with visual highlight
@@ -851,7 +851,7 @@ function honeycombRoll(surface) {
 function sampleKit() {
   const g = new THREE.Group();
   const d = { w: 206, d: 154, h: 53 };
-  const sampleState = { mode: "template", ink: "dark", tpl: "center", brand: "TERRAPACK", tagline: "Eco Sample Kit", handle: "RM 19 Voucher Inside", scale: 68, posX: 0, posY: 0 };
+  const sampleState = { mode: "template", ink: "dark", tpl: "center", brand: "TELLUS", tagline: "Eco Sample Kit", handle: "RM 19 Voucher Inside", scale: 68, posX: 0, posY: 0 };
   const box = mailerBox(sampleState, null, d, KRAFT);
   box.position.x = -26;
   g.add(box);

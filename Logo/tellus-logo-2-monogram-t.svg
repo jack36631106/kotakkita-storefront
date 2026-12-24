@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Tellus — T Monogram Logo">
+  <rect width="640" height="200" rx="20" fill="#ffffff"/>
+  <defs>
+    <clipPath id="tBadge">
+      <rect width="136" height="136" rx="28"/>
+    </clipPath>
+  </defs>
+  <!-- Architectural T Folded-Box Monogram Badge -->
+  <g transform="translate(64, 32)">
+    <g clip-path="url(#tBadge)">
+      <rect width="136" height="136" fill="#0f1d33"/>
+      <!-- Kraft folded corner flap accent -->
+      <path d="M88 0 L136 0 L136 48 L112 48 C98 48 88 38 88 24 Z" fill="#c49a66"/>
+      <path d="M88 0 L136 48" stroke="#ffffff" stroke-width="2" opacity="0.32"/>
+      <!-- Bold architectural T with box-leaf bevel -->
+      <path d="M26 36 H102 L94 56 H78 V106 H58 V56 H26 Z" fill="#f5ecdf"/>
+      <!-- Subtle folded horizontal accent bar -->
+      <rect x="26" y="36" width="52" height="10" fill="#d8b483" opacity="0.6"/>
+      <circle cx="68" cy="116" r="3.5" fill="#2f6b4a"/>
+    </g>
+  </g>
+  <!-- Contemporary Wordmark -->
+  <g transform="translate(232, 110)">
+    <text font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="-1.2" fill="#0f1d33">Tellus</text>
+    <rect x="3" y="18" width="44" height="3.5" rx="2" fill="#c49a66"/>
+    <text x="58" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="4.2" fill="#6b7580">SUSTAINABLE PACKAGING</text>
+  </g>
+</svg>

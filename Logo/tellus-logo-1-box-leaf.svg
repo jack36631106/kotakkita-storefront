@@ -1,25 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="TerraPack — Box &amp; Leaf Logo">
-  <rect width="680" height="200" rx="20" fill="#faf8f4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Tellus — Box &amp; Leaf Logo">
+  <rect width="640" height="200" rx="20" fill="#faf8f4"/>
   <!-- Isometric Box + Sprouting Leaf Mark -->
-  <g transform="translate(46, 30)">
-    <!-- Left kraft face -->
+  <g transform="translate(64, 30)">
     <path d="M18 54 L70 82 L70 132 L18 104 Z" fill="#c49a66"/>
-    <!-- Right teal-navy face -->
     <path d="M70 82 L122 54 L122 104 L70 132 Z" fill="#15465b"/>
-    <!-- Top box flap plane -->
     <path d="M18 54 L70 26 L122 54 L70 82 Z" fill="#0f1d33"/>
-    <!-- Inner crease lines -->
     <path d="M44 40 L96 68" stroke="#faf8f4" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
     <path d="M18 54 L70 82 L122 54 M70 82 L70 132" fill="none" stroke="#faf8f4" stroke-width="3" stroke-linejoin="round"/>
-    <!-- Sprouting eco leaf emerging from top crease -->
     <path d="M70 46 C70 20, 92 6, 114 8 C112 30, 96 48, 70 46 Z" fill="#2f6b4a"/>
     <path d="M70 46 C68 28, 54 16, 38 18 C40 34, 52 46, 70 46 Z" fill="#5f6e58"/>
     <path d="M70 46 C84 32, 97 21, 109 13" fill="none" stroke="#faf8f4" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
     <path d="M70 46 L70 57" fill="none" stroke="#faf8f4" stroke-width="2.6" stroke-linecap="round"/>
   </g>
   <!-- Wordmark -->
-  <g transform="translate(208, 106)">
-    <text font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="600" letter-spacing="-1.5" fill="#0f1d33">Terra<tspan fill="#2f6b4a">Pack</tspan></text>
-    <text x="4" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="5.5" fill="#15465b" opacity="0.72">ECO PACKAGING · PLASTIC-FREE</text>
+  <g transform="translate(230, 108)">
+    <text font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="600" letter-spacing="0.5" fill="#0f1d33">Tel<tspan fill="#2f6b4a">lus</tspan></text>
+    <text x="4" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="5.2" fill="#15465b" opacity="0.72">ECO PACKAGING · PLASTIC-FREE</text>
   </g>
 </svg>

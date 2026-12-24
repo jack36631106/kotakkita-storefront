@@ -1,5 +1,5 @@
 // =====================================================================
-// TerraPack — Local SQLite + Node.js HTTP/REST Server (Zero-Dependency)
+// Tellus — Local SQLite + Node.js HTTP/REST Server (Zero-Dependency)
 // Replaces Supabase completely. Uses Node 24 built-in node:sqlite + node:http.
 // Run: node server.mjs   (opens http://localhost:8000)
 // =====================================================================
@@ -12,7 +12,7 @@ import { DatabaseSync } from "node:sqlite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8000);
-const DB_PATH = process.env.TERRAPACK_DB || path.join(__dirname, "sql", "terrapack.db");
+const DB_PATH = process.env.TELLUS_DB || path.join(__dirname, "sql", "tellus.db");
 const ARTWORKS_DIR = path.join(__dirname, "storage", "artworks");
 const RECEIPTS_DIR = path.join(__dirname, "storage", "payment-receipts");
 
@@ -525,7 +525,7 @@ async function handleApi(req, res, urlPath) {
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "myr",
       "line_items[0][price_data][unit_amount]": String(o.total_sen),
-      "line_items[0][price_data][product_data][name]": `TerraPack order ${o.order_number}`,
+      "line_items[0][price_data][product_data][name]": `Tellus order ${o.order_number}`,
       "line_items[0][price_data][product_data][description]": summary || "Packaging order",
       client_reference_id: o.order_number,
       "metadata[order_number]": o.order_number,
@@ -727,6 +727,6 @@ export function createServer() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const server = createServer();
   server.listen(PORT, () => {
-    console.log(`TerraPack SQL Storefront listening on http://localhost:${PORT} (SQLite: ${DB_PATH})`);
+    console.log(`Tellus SQL Storefront listening on http://localhost:${PORT} (SQLite: ${DB_PATH})`);
   });
 }
