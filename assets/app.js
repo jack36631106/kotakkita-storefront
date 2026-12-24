@@ -821,8 +821,7 @@
     @keydown.escape.window="menu=false; mega=false"
     @keydown.window="if ($event.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { $event.preventDefault(); $store.ui.openSearch(); }">
     <div class="bg-[#0f1d33] px-4 py-1.5 text-[#f5ecdf]">
-      <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 text-[12px]">
-        <span x-text="$store.lang.t('cta_sub')">Free West MY shipping from RM 300 · Plastic-free packaging · Mon–Fri 9am–6pm MYT</span>
+      <div class="mx-auto flex max-w-[1320px] items-center justify-end gap-1 text-[12px]">
         <div class="flex items-center gap-1" role="group" aria-label="Language">
           <template x-for="lg in [{c:'en',l:'EN'},{c:'bm',l:'BM'},{c:'zh',l:'中文'}]" :key="lg.c">
             <button type="button" class="rounded px-2 py-0.5 text-[11px] font-bold transition" :class="$store.lang.code===lg.c ? 'bg-[#f5ecdf] text-[#0f1d33]' : 'text-[#f5ecdf]/70 hover:text-white'" @click="$store.lang.set(lg.c)" x-text="lg.l"></button>
