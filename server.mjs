@@ -483,7 +483,7 @@ async function handleApi(req, res, urlPath) {
     };
 
     for (let attempt = 0; attempt < 5; attempt++) {
-      const orderNo = refNo("KK");
+      const orderNo = refNo("TL");
       try {
         db.prepare(
           `INSERT INTO orders (

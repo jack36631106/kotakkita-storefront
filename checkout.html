@@ -162,7 +162,7 @@
             <p class="mt-1 text-[16px] text-ink/75">Enter your order number. We'll load the same items, quantities and artwork settings into your cart.</p>
             <p class="mt-2 text-[14px] text-ink/70" x-show="hintOrder">Your last order in this browser: <button type="button" class="font-semibold text-stamp underline" @click="r.no=hintOrder" x-text="hintOrder"></button></p></div>
           <form class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" @submit.prevent="lookup()">
-            <label class="block text-[14px] font-semibold">Order number<input x-model="r.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal uppercase" placeholder="KK-261222-K8M4"></label>
+            <label class="block text-[14px] font-semibold">Order number<input x-model="r.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 bg-white px-3 text-base font-normal uppercase" placeholder="TL-261222-K8M4"></label>
             <button type="submit" class="min-h-[48px] rounded-full bg-ink px-6 font-semibold text-paper disabled:opacity-50" :disabled="r.busy">Find order</button>
             <p class="text-[15px] sm:col-span-2" :class="r.ok ? 'font-semibold text-ink' : 'text-red-800'" x-show="r.msg" x-text="r.msg"></p>
           </form>
@@ -178,7 +178,7 @@
           <div>
             <template x-if="!rv.items.length && !rv.done">
               <form class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" @submit.prevent="rvFind()">
-                <label class="block text-[14px] font-semibold">Order number<input x-model="rv.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal uppercase" placeholder="KK-261222-K8M4"></label>
+                <label class="block text-[14px] font-semibold">Order number<input x-model="rv.no" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal uppercase" placeholder="TL-261222-K8M4"></label>
                 <button type="submit" class="min-h-[48px] rounded-full bg-ink px-6 font-semibold text-paper disabled:opacity-50" :disabled="rv.busy">Find order</button>
               </form>
             </template>

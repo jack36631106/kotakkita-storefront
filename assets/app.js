@@ -180,7 +180,7 @@
       const addons_sen = artwork_touchup ? (C.artworkTouchupSen || 1500) : 0;
       const shipping = KK.shippingSen(payload.region, grams, subtotal);
       const order = {
-        order_number: KK.refNo("KK"),
+        order_number: KK.refNo("TL"),
         customer_name: payload.customer_name, company_name: payload.company_name || "",
         customer_phone: payload.customer_phone, customer_email: payload.customer_email || "",
         region: payload.region, shipping_address: payload.shipping_address,
@@ -652,9 +652,9 @@
   KK.inkTextClass = (id) => ({ white: "ink-white-text", navy: "ink-navy-text", forest: "ink-forest-text", rust: "ink-rust-text" }[id] || "ink-dark-text");
 
   const I18N = {
-    en: { about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us", cta_sub: "Free West MY shipping from RM 300 (up to 15 kg) · Gang-run eco packaging · Mon–Fri 9am–6pm MYT" },
-    bm: { about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami", cta_sub: "Penghantaran percuma Semenanjung dari RM 300 (hingga 15 kg) · Bebas plastik · Isn–Jum 9pg–6ptg MYT" },
-    zh: { about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们", cta_sub: "西马满 RM 300 免运费 (限 15 kg) · 无塑环保拼版包装 · 周一至五 9am–6pm MYT" }
+    en: { about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us" },
+    bm: { about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami" },
+    zh: { about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们" }
   };
   KK.t = (k) => {
     const lang = (window.Alpine && Alpine.store("lang") && Alpine.store("lang").code) || KK.load("kk_lang", "en");

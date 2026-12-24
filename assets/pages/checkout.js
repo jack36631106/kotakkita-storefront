@@ -40,7 +40,7 @@
         const q = new URLSearchParams(location.search);
         const no = (q.get("order") || "").toUpperCase();
         const pay = q.get("pay");
-        if (!/^(KK|EP)-\d{6}-[A-Z0-9]{4}$/.test(no)) return;
+        if (!/^(TL|KK|EP)-\d{6}-[A-Z0-9]{4}$/.test(no)) return;
         try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
         const saved = KK.findOrder(no);
         if (!saved) return;
@@ -181,7 +181,7 @@
       printInvoice() { try { window.print(); } catch (e) {} },
       async rvFind() {
         const v = this.rv; v.err = "";
-        if (!/^(KK|EP)-\d{6}-[A-Z0-9]{4}$/i.test(v.no.trim())) { v.err = "Enter an order number like KK-261222-K8M4."; return; }
+        if (!/^(TL|KK|EP)-\d{6}-[A-Z0-9]{4}$/i.test(v.no.trim())) { v.err = "Enter an order number like TL-261222-K8M4."; return; }
         v.busy = true;
         try {
           const o = await KK.db.lookupOrder(v.no.trim().toUpperCase());
@@ -206,7 +206,7 @@
       rvReset() { Object.assign(this.rv, { sku: this.rv.items[0] ? this.rv.items[0].sku : "", rating: 0, comment: "", done: false, msg: "", err: "" }); },
       async lookup() {
         const r = this.r; r.msg = ""; r.ok = false;
-        if (!/^(KK|EP)-\d{6}-[A-Z0-9]{4}$/i.test(r.no.trim())) { r.msg = "Order numbers look like KK-261222-K8M4."; return; }
+        if (!/^(TL|KK|EP)-\d{6}-[A-Z0-9]{4}$/i.test(r.no.trim())) { r.msg = "Order numbers look like TL-261222-K8M4."; return; }
         r.busy = true;
         try {
           const o = await KK.db.lookupOrder(r.no.trim().toUpperCase());

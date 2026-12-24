@@ -44,10 +44,6 @@
     ],
 
     /* ---------- GLOBAL HEADER, NAV, MEGA MENU & FOOTER ---------- */
-    "Free West MY shipping from RM 300 (up to 15 kg) · Gang-run eco packaging · Mon–Fri 9am–6pm MYT": [
-      "Penghantaran percuma Semenanjung dari RM 300 (hingga 15 kg) · Bebas plastik · Isn–Jum 9pg–6ptg MYT",
-      "西马满 RM 300 免运费 (限 15 kg) · 无塑环保拼版包装 · 周一至五 9am–6pm MYT"
-    ],
     "Eco packaging": ["Pembungkusan eko", "环保包装"],
     "About": ["Tentang Kami", "关于我们"],
     "About Us": ["Tentang Kami", "关于我们"],
